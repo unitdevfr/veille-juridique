@@ -1,5 +1,185 @@
 [
   {
+    "title": "Diverses dispositions d'adaptation au droit de l'Union européenne - texte N° 192",
+    "link": "http://www.senat.fr/leg/pjl26-192.html",
+    "source": "Sénat - Textes récents",
+    "category": "INSTITUTIONNEL",
+    "impact": "IMPORTANT",
+    "summary": "Le projet de loi DDAUE dépose au Sénat vise à adapter le droit français au droit de l'Union européenne dans plusieurs domaines économiques, financiers, sociaux et environnementaux. Ce texte structurant entraînera des évolutions réglementaires sectorielles pour les entreprises.",
+    "action_requise": "Analyser les dispositions du projet de loi pour anticiper les impacts réglementaires sur l'entreprise.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-11-28T02:03:37+00:00"
+  },
+  {
+    "title": "IA en contexte de soins : accompagner le bon usage avec le guide CNIL et HAS",
+    "link": "https://www.cnil.fr/fr/ia-en-soins-guide-has-cnil",
+    "source": "CNIL",
+    "category": "PDP",
+    "impact": "IMPORTANT",
+    "summary": "La CNIL et la HAS publient un guide commun pour encadrer l'usage de l'intelligence artificielle dans le secteur de la santé. Ce document apporte des éclairages opérationnels pour assurer la conformité au RGPD et la sécurité des données de santé lors de l'intégration d'outils d'IA.",
+    "action_requise": "Prendre connaissance des recommandations du guide et évaluer la conformité des outils d'IA traitant des données de santé.",
+    "echeance": "",
+    "cible": "DPO",
+    "pub_date": "2026-11-27T12:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans les produits NetApp (26 novembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1626/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Le CERT-FR signale plusieurs vulnérabilités affectant les produits NetApp. Elles peuvent être exploitées par un attaquant distant pour provoquer un déni de service ou porter atteinte à la confidentialité et à l'intégrité des données.",
+    "action_requise": "Appliquer les correctifs de sécurité mis à disposition par NetApp sur les équipements concernés.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-11-26T00:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans Mattermost Server (26 novembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1627/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Une vulnérabilité a été identifiée au sein de la solution Mattermost Server. Son exploitation permet d'engendrer un problème de sécurité non détaillé par l'éditeur.",
+    "action_requise": "Mettre à jour Mattermost Server vers la dernière version de sécurité disponible.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-11-26T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans GitLab (26 novembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1624/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Plusieurs vulnérabilités ont été décelées dans GitLab, permettant à un attaquant distant d'exécuter du code arbitraire, d'engendrer un déni de service ou de compromettre des données confidentielles.",
+    "action_requise": "Appliquer immédiatement les mises à jour correctives fournies par GitLab.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-11-26T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans les produits Veeam (26 novembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1629/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Des vulnérabilités affectant les produits de sauvegarde Veeam permettent à un attaquant à distance d'exécuter du code arbitraire. L'éditeur met à disposition des correctifs ainsi que des mesures de contournement provisoires.",
+    "action_requise": "Appliquer les patchs Veeam ou mettre en œuvre les mesures de contournement préconisées.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-11-26T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans HPE Aruba Networking Airwave (26 novembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1628/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "HPE Aruba Networking Airwave présente de multiples vulnérabilités. Leur exploitation permet une exécution de code arbitraire à distance, une élévation de privilèges ou un déni de service.",
+    "action_requise": "Appliquer les mises à jour de sécurité publiées par le constructeur.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-11-26T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Xen (27 novembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1631/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Des vulnérabilités découvertes dans l'hyperviseur Xen permettent à un attaquant de provoquer une élévation de privilèges, un déni de service ou d'atteindre la confidentialité des données.",
+    "action_requise": "Installer les correctifs sur les serveurs hôtes exécutant l'hyperviseur Xen.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-11-27T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans les produits IBM (27 novembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1640/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Le CERT-FR signale plusieurs vulnérabilités au sein de la gamme de produits IBM. Elles ouvrent la voie à une exécution de code à distance, un déni de service ou une fuite d'informations.",
+    "action_requise": "Identifier les solutions IBM déployées et appliquer les patchs éditeur correspondants.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-11-27T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans le noyau Linux de Debian (27 novembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1638/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "De multiples vulnérabilités ont été identifiées dans le noyau Linux des distributions Debian. Elles permettent une élévation de privilèges, un déni de service à distance et une atteinte à l'intégrité des données.",
+    "action_requise": "Mettre à jour le noyau Linux sur l'ensemble du parc de serveurs Debian.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-11-27T00:00:00+00:00"
+  },
+  {
+    "title": "L'affaire Temu : le contrôle des obligations d'évaluation et d'atténuation des risques systémiques - Le Club des Juristes",
+    "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQWXV3RldIOURjRTNCOXFWZ0k5OHlHajBfLXFPWEpfNjl0Ull5WWFWSTlzdjVXYzZOTzRkYXA5dTk4emctR2dwc2YtOWc1T3ZqcHZOVV96N1dHbDY0SWsyMVM3d0w4UVM3bU45WXdZOVJoRC0tYkJvMjRsVVNGM1F6dFMzcU51ekNSQ0tmV2tjeTRsS2ZxMWVhcnhlTHR4X0dBa2ZwVUJQUERKd3A4M0I5SldjaExNZlA4RGFRRGpoaVAzNG4xX2hSaUpJeS13Y2pUcDZFYWFGUXdabXVzYVhqUXkxeXFwSlE?oc=5",
+    "source": "Le Club des Juristes",
+    "category": "AUTRE",
+    "impact": "IMPORTANT",
+    "summary": "Analyse des obligations issues du Digital Services Act (DSA) relatives à l'évaluation et l'atténuation des risques systémiques pour les grandes plateformes. L'affaire Temu illustre la vigilance accrue des autorités européennes sur la conformité des marketplaces.",
+    "action_requise": "Vérifier la qualification des plateformes numériques internes au regard des seuils et obligations du DSA.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-11-27T13:36:01+00:00"
+  },
+  {
+    "title": "ESRS révisées : quels arbitrages pour 2026 et quels chantiers pour 2027 ? - Lefebvre Dalloz Compétences",
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMzdGTTFjR08tRDFjVi1KOFFiS1cyV1hqRHRTSnpVbGhZYkVfVXJDTnhuMnNCR1hzTUttbUhqcGNsMGJFQVhiMkdJcUVUN1pSemkzR0FCTEJ4QW9pRXhlMWx1TDdwOWJZdmZzX2hlZU0tRjgzYzZlOEtNaHZPTk9ZYk1XMEZ6WC04VlYzMlJ3T2x4djBhWFVzZHZVVFBQbm1XbklkbFZhZGdmR005dEdPVG93aEdiS1U?oc=5",
+    "source": "Lefebvre Dalloz",
+    "category": "AUTRE",
+    "impact": "IMPORTANT",
+    "summary": "Revue des révisions apportées aux normes ESRS encadrant le reporting de durabilité (CSRD) et identification des jalons opérationnels. La publication détaille les arbitrages requis pour 2026 ainsi que la préparation des chantiers pour 2027.",
+    "action_requise": "Adapter la feuille de route du reporting extra-financier selon la révision des indicateurs ESRS.",
+    "echeance": "2026",
+    "cible": "Conformité",
+    "pub_date": "2026-11-27T08:36:41+00:00"
+  },
+  {
+    "title": "Contribution exceptionnelle sur l’IS en 2026 : seuils et nouvelles règles de calcul - Lefebvre Dalloz Compétences",
+    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcnZCRFFYd01lV3piOHc1elZoa3lweWt2R1FZOGhXR2dLanMySUNEY3RyZkhnQnJ2a0lUTG9HWnQ3bklhUFFvMUxnVXlUUm40TlhMNUFQRHVFMXlIcE41cFlvSWZLNGJWUmFvaWotdjhEY1VrS1I1eTRydzhUWDhXSkxsamdWSVdsQngwMmNZVnRpUkZ4bEZ5RWs1bGJxa2Z3LXNfaDdwR29rNzNhQzZiWmRwNEdoU0cySmw2QzU3WGhQUUFZN1E?oc=5",
+    "source": "Lefebvre Dalloz",
+    "category": "AUTRE",
+    "impact": "IMPORTANT",
+    "summary": "Présentation du régime de la contribution exceptionnelle sur l'impôt sur les sociétés prévu pour 2026. L'article détaille les seuils de chiffre d'affaires déclencheurs et les règles d'assiette et de calcul.",
+    "action_requise": "Évaluer le franchissement des seuils pour estimer l'impact financier de cette contribution exceptionnelle.",
+    "echeance": "2026",
+    "cible": "Direction",
+    "pub_date": "2026-11-27T08:11:12+00:00"
+  },
+  {
+    "title": "Une semaine de jurisprudence sociale à la Cour de cassation - Open Lefebvre Dalloz",
+    "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOc281Z1pUTjFTQTY1R1AzYUpLM1dDZkFlMDRZc3JBTVFrSFpNZWhQaUhxNnRST0ZyY3YybTlQdkx1NlNoN1JKTU9zdk9uZUVoUkZLOUxVRnh1anV0X1BRUDdUUVNiZHdlb29mSElIYmFDLWJsYVJJeUhUdkxPYmZEc0dmdkp5c214QUhtODNDRzV3ZUU0ZVpIYXhSWEE4c19yOHNVVWZ5RjZRek41OGVNcW9YWHNsQy1fVXNTdTlibC1iRzNHT1dKSjc0SWo1UV9tSkpEOA?oc=5",
+    "source": "Lefebvre Dalloz",
+    "category": "AUTRE",
+    "impact": "INFORMATIF",
+    "summary": "Synthèse des récents arrêts de la chambre sociale de la Cour de cassation sur les relations de travail. Ces décisions apportent des précisions jurisprudentielles utiles pour la gestion de la conformité RH.",
+    "action_requise": "Prendre connaissance des évolutions jurisprudentielles pour valider la conformité des procédures RH.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-11-28T17:44:57+00:00"
+  },
+  {
+    "title": "Carry-back : quelles conséquences en cas de fermeture d’un établissement stable en France - Lefebvre Dalloz Compétences",
+    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZ09VUzFxVDFrMnlQOXdiQVExc3RESEZMc0JvdlBqbHlsS0w2VHhnTFc4blRMLTJ2VWUwV1YyTjc0NkF0bktoNzR0dDZTelY2U3VvLXBHU2xtZTZ4eFoxVnM4REgxS3BLZWhmelVpWnJGY0Q0VE1aLXRkTkgwNm9VUkFpSnR3bnBxWWhpU09MSjJXYldydFEwWXExeGdFa1plbUc2ZHlqb0pXXzdMdUk5OWo5d0ppaThYN29kVWVaZ1lWbVB4X0hRb3RQTXF3Zw?oc=5",
+    "source": "Lefebvre Dalloz",
+    "category": "AUTRE",
+    "impact": "INFORMATIF",
+    "summary": "Étude des conséquences fiscales du report en arrière des déficits (carry-back) lors de la cessation d'un établissement stable en France. La note précise le sort de la créance d'impôt et les conditions de sa restitution.",
+    "action_requise": "Analyser l'impact sur les créances de report en arrière des déficits en cas de restructuration d'établissements.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-11-27T08:03:09+00:00"
+  },
+  {
     "title": "Vulnérabilité dans Palo Alto Networks PAN-OS (25 novembre 2026)",
     "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1621/",
     "source": "ANSSI (CERT-FR)",
@@ -2022,140 +2202,5 @@
     "impact": "INFORMATIF",
     "summary": "L'AFJE Rhône-Alpes étend son réseau professionnel avec l'ouverture d'une nouvelle antenne en Drôme-Ardèche. Cette initiative vise à renforcer le maillage territorial et à favoriser les échanges entre les juristes d'entreprise de cette zone géographique.",
     "pub_date": "2026-11-16T11:43:51+00:00"
-  },
-  {
-    "title": "Parc éolien : le refus communal de consentir des servitudes ne suffit pas à caractériser l'urgence - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPdVJNVkVNb1RXVEVrTnBoQUlUS3JYZHAtUWgtS294ci1lYlhVTjIzSDlIbmh2ZnFKQU9tdjZERDVWN3V0UFpTZnlDc2xtQzg2UWM3N1BHQlNCZG9XWWE5UjdlV01vdkozUmswMlRJaUpGMTVIMUxqajJpbnc2NXoxX1llQjZCaXBVQXJkUXNPOVV1WGZQbGZxVlg1R2ExZ1hsN0xPLUVqNFJLVi12dC1HZm1iNUhuanl1NWVPLUhjUHNLMVJfcWgyUXktcW9jNXpzenpwVEpxUzEyNFZKOVA0OXhfZzlFb1hCVW0xbGM2SU9KZDRSaGc?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Le Conseil d'État a précisé que le refus d'une commune de consentir des servitudes de survol pour un projet éolien ne constitue pas, en soi, une situation d'urgence justifiant une procédure de référé. Cette décision rappelle que la caractérisation de l'urgence nécessite une démonstration concrète d'un préjudice grave et immédiat pour les intérêts du requérant, au-delà du simple blocage administratif.",
-    "pub_date": "2026-11-18T06:00:00+00:00"
-  },
-  {
-    "title": "Darrois Villey Maillot Brochier a conseillé BPCE - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNN0I5M1VoVXlxZXdBaV9pNDd3b1BaZGFyTWh4dUl1SjRjU1U3N0RIelN1Yk5hNnl3QkRJcm1WREx0cncxRHVERHZ3dXgxRVZTOHRyNGxOZlRIWFpDS01oV2xYemRDd2ozWW9IcThiVm0xbTAxelpQRV9IRE5CZmlpVURia1JKaUV0TFktRWdlcnNqaVNqaWhXaGtlLVU?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Le cabinet Darrois Villey Maillot Brochier a conseillé le groupe BPCE dans le cadre d'une opération financière ou juridique spécifique. Cette actualité relève de la communication institutionnelle sur les activités de conseil des cabinets d'avocats d'affaires et n'implique aucun changement réglementaire ou risque opérationnel immédiat.",
-    "pub_date": "2026-11-18T10:03:38+00:00"
-  },
-  {
-    "title": "Chammas & Marcheteau conseille les actionnaires de MediReport - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbzl5MHpYbDhsYmJKNnBTWHBGQ2g2M1U2LVJWZTJ5OUhUOFlRSEc3b3hwWmtFOUhHQ0U4YnB6NEpHakVfaS01NjZmVFVaZm1mcHQtRE1VRGlFemRrcU11Y190ZlZhTGhhYUhrNG9melVQVDQ4NHR3RE9hRWMxNVc4RkpGejczSjFOek1UTkZvbDlOdnJ6UU1GQ3JyTHhRT0pCWjdpdXBJQ1g1U1E?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Le cabinet Chammas & Marcheteau a conseillé les actionnaires de la société MediReport dans le cadre de la cession de leur participation. Cette opération de M&A relève de la pratique transactionnelle classique et ne présente pas d'enjeu juridique ou de cybersécurité particulier nécessitant une action immédiate.",
-    "pub_date": "2026-11-18T09:08:23+00:00"
-  },
-  {
-    "title": "Investissement publicitaire dans la presse en ligne d'information politique et générale : Conseil des ministres - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQMDVncUxfSDZWLTVlTjVnbGNpQlJheXdPODkzdkFoQVczNmY4X2NyaHQwa1NMUjVYcnVNMFNMcWJEcEpTQmxhOUVXYllwcjI5NlpKYmsxazJ6blFLc2NfWGlxbGdjWDlibDZ6bmg3Zm81MWIzMm1naWJMSkdLVDV4Q0dNbGtnNXBsdl9DLUxmMjA4bzVKSXY2Ti1RbGNmLWwzRXlOU19zRGg1Vkc5NVpRU1JaYXZYUkxrbVhrUmpUWS1HM3Fxb0FkSnFZT3BhWlZRa3ZMMS1QM05yUGhhbUNWVUhqR25LUVJKRm5KN3VrbU9fTEs1ekFzYmlNZjVkZw?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Le Conseil des ministres a présenté une ordonnance visant à encadrer les investissements publicitaires des entreprises dans la presse en ligne d'information politique et générale. Cette mesure s'inscrit dans une volonté de soutenir le pluralisme des médias tout en assurant une transparence accrue dans le financement du secteur de l'information.",
-    "pub_date": "2026-11-17T06:45:20+00:00"
-  },
-  {
-    "title": "Amende de 910 000 € prononcée à l’encontre de la société ENSIO SAS (numéro de SIRET : 31050577100272) - economie.gouv.fr",
-    "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOd3Y3MTNEME9kT2RYcDJwWlBxVDhrdlByUFF1TUhwSHpOcDlpcHhMWmotc1pkSUZmZGFxM3VmUlRKNkc2WHkwb1I1amRObGRwT2hORXV2c2FDMFVvT3Q0ZUVHcHdRbG9uSjd6U2dmNnc0Vm01dWJVcWVvWUozMV9neWJGUmdJVk5OM0tJbk8xOEdfemVDTlZxS1hYTmtDV0JHNVdZNmFiVHAwdy1IQnF1OFdMRDJ4eEFWSWNUbmY3RXd4ZFpDdUNkcWJWc1pDR182M1g0UkFQV1d5RXJJaDREOUFNMW5zM21ldjh4UmF0OHI4U2lXdVRVTTJ4cVZIRTVNdk93RGJCV0xNdw?oc=5",
-    "source": "DGCCRF",
-    "category": "PDP",
-    "impact": "CRITIQUE",
-    "summary": "La DGCCRF a infligé une amende administrative de 910 000 € à la société ENSIO SAS pour non-respect des délais de paiement des fournisseurs. Cette sanction souligne la sévérité des autorités dans le contrôle des pratiques commerciales restrictives et l'application des dispositions du Code de commerce.",
-    "pub_date": "2026-11-13T15:12:33+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Typo3 (17 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1553/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "L'ANSSI a émis une alerte concernant de multiples vulnérabilités dans le CMS Typo3, incluant des risques d'exécution de code à distance et de compromission de données. Il est impératif pour les administrateurs de systèmes de vérifier leurs versions et d'appliquer les correctifs de sécurité fournis par l'éditeur afin de prévenir toute exploitation malveillante.",
-    "pub_date": "2026-11-17T00:00:00+00:00"
-  },
-  {
-    "title": "Vulnérabilité dans Juniper Networks Junos OS Evolved (17 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1551/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Une vulnérabilité critique a été identifiée dans Juniper Networks Junos OS Evolved, exposant les systèmes à une exécution de code arbitraire et à un déni de service à distance. Il est impératif pour les administrateurs de consulter les bulletins de sécurité de l'éditeur et d'appliquer les correctifs nécessaires pour prévenir tout risque d'exploitation.",
-    "pub_date": "2026-11-17T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Mitel MiCollab (17 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1547/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Plusieurs vulnérabilités critiques ont été identifiées dans la solution Mitel MiCollab, exposant les systèmes à des risques d'exécution de code à distance, de déni de service et de compromission de données. Il est impératif pour les administrateurs de consulter les bulletins de sécurité officiels et d'appliquer les correctifs fournis par l'éditeur afin de maintenir la conformité et la sécurité des infrastructures.",
-    "pub_date": "2026-11-17T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Tenable Identity Exposure (17 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1550/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "L'ANSSI a émis une alerte concernant de multiples vulnérabilités affectant la solution Tenable Identity Exposure. Il est recommandé aux administrateurs de consulter les bulletins de sécurité de l'éditeur et d'appliquer les correctifs nécessaires pour prévenir toute exploitation malveillante.",
-    "pub_date": "2026-11-17T00:00:00+00:00"
-  },
-  {
-    "title": "Vulnérabilité dans Axis OS (17 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1549/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Une vulnérabilité critique a été identifiée dans Axis OS, permettant l'exécution de code arbitraire à distance. Il est impératif pour les organisations utilisant ces systèmes de surveiller les bulletins du CERT-FR et d'appliquer les correctifs de sécurité dès leur mise à disposition pour prévenir tout risque d'intrusion.",
-    "pub_date": "2026-11-17T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Microsoft SharePoint (17 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1555/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Microsoft a corrigé plusieurs vulnérabilités critiques dans SharePoint permettant l'exécution de code à distance et l'élévation de privilèges. Il est impératif pour les organisations d'appliquer les correctifs de sécurité fournis par l'éditeur afin de prévenir toute compromission des systèmes d'information.",
-    "pub_date": "2026-11-17T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans OpenSSL (17 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1554/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "L'ANSSI a émis une alerte concernant plusieurs vulnérabilités dans OpenSSL pouvant entraîner un déni de service à distance. Il est recommandé aux administrateurs systèmes d'appliquer les correctifs de sécurité dès leur mise à disposition par l'éditeur pour maintenir la disponibilité des services exposés.",
-    "pub_date": "2026-11-17T00:00:00+00:00"
-  },
-  {
-    "title": "Vulnérabilité dans GLPI (17 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1548/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Une vulnérabilité a été identifiée dans l'outil GLPI, exposant les systèmes à un risque d'atteinte à l'intégrité des données. Il est recommandé aux administrateurs de consulter les bulletins techniques du CERT-FR et d'appliquer les correctifs de sécurité dès leur mise à disposition pour prévenir toute exploitation malveillante.",
-    "pub_date": "2026-11-17T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans GitLab (17 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1552/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "GitLab a publié des correctifs pour plusieurs vulnérabilités critiques permettant des dénis de service, des fuites de données et des attaques SSRF. Il est impératif pour les organisations d'appliquer les mises à jour de sécurité fournies par l'éditeur afin de prévenir toute exploitation malveillante et de garantir la conformité aux exigences de sécurité des systèmes d'information.",
-    "pub_date": "2026-11-17T00:00:00+00:00"
-  },
-  {
-    "title": "Créer un statut légal pour les administrateurs ad hoc de mineur : dépôt à l'AN - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNbVlEVmdpNmw2bXN6a0tTSkRmalh1MUpiWkFWWmRHWG1LRWNRYTBnOTJCX0l1eHlJZG9NTmxCVjF5UWhCNzZidDIyYXN5NGEwNDh3ellIX0dwSWhld3lKcjhJUi1nendLX2tSZG9jNmd2WFEzR1NvVmh0Ul9ZTUFJcnZxLXAtaG01SEJjd2dvUFVGb0hCTXRDLU51SzZqWUwtYWIxNWNrVlJSVDgzbXlBUi1iYkJCYWlNY29aaHRIWm1WVm5Oem4zUHhXVWNMYzRvazB6eXVid3dLU2Z0MEE?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "INSTITUTIONNEL",
-    "impact": "IMPORTANT",
-    "summary": "Une proposition de loi a été déposée à l'Assemblée nationale visant à instaurer un statut légal spécifique pour les administrateurs ad hoc chargés de représenter les mineurs. Cette initiative législative cherche à clarifier et sécuriser le cadre juridique de ces intervenants afin de mieux garantir la protection des intérêts des mineurs dans les procédures judiciaires.",
-    "pub_date": "2026-11-13T06:25:09+00:00"
   }
 ]
