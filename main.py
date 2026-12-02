@@ -36,6 +36,11 @@ CATEGORY_THEMES = {
     "AUTRE": {"label": "Autres parutions", "color": "#475569", "bg": "#f8fafc", "badge": "#e2e8f0"}
 }
 
+IMPACT_BADGES_HTML = {
+    "CRITIQUE": '<span style="background-color: #dc2626; color: #ffffff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 6px; text-transform: uppercase;">Critique</span>',
+    "IMPORTANT": '<span style="background-color: #fef3c7; color: #b45309; border: 1px solid #fcd34d; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: 6px; text-transform: uppercase;">Important</span>'
+}
+
 OFFICIAL_SOURCES = {
     "Légifrance JORF",
     "Cour de cassation",
@@ -465,18 +470,27 @@ def export_to_pwa_json(new_articles, json_path=PWA_JSON_PATH, max_items=200):
     print(f"Flux PWA mis à jour ({len(merged[:max_items])} sujets dans {json_path}).", flush=True)
 
 # ==========================================
-# 7. GABARIT HTML DE L'EMAIL (UNIQUEMENT CRITIQUES)
+# 7. GABARIT HTML DE L'EMAIL (CRITIQUE & IMPORTANT)
 # ==========================================
 
-def build_html_digest(critical_articles, total_pwa_count):
+def build_html_digest(priority_articles, total_pwa_count):
     date_str = datetime.datetime.now().strftime("%d/%m/%Y")
     grouped = {}
-    for art in critical_articles:
+    for art in priority_articles:
         grouped.setdefault(art["category"], []).append(art)
 
-    other_count = max(0, total_pwa_count - len(critical_articles))
+    crit_count = sum(1 for a in priority_articles if a.get("impact") == "CRITIQUE")
+    imp_count = sum(1 for a in priority_articles if a.get("impact") == "IMPORTANT")
+
+    badges_html = ""
+    if crit_count > 0:
+        badges_html += f'<span style="background-color: #dc2626; color: #ffffff; padding: 2px 9px; border-radius: 9999px; font-weight: 700; font-size: 12px; margin-left: 6px;">{crit_count} critique{"s" if crit_count > 1 else ""}</span>'
+    if imp_count > 0:
+        badges_html += f'<span style="background-color: #fef3c7; color: #b45309; padding: 2px 9px; border-radius: 9999px; font-weight: 700; font-size: 12px; margin-left: 6px;">{imp_count} important{"s" if imp_count > 1 else ""}</span>'
+
+    other_count = max(0, total_pwa_count - len(priority_articles))
     other_note = (
-        f" ainsi que <strong>{other_count} autre{'s' if other_count > 1 else ''} publication{'s' if other_count > 1 else ''}</strong> (Important / Informatif)"
+        f" ainsi que <strong>{other_count} autre{'s' if other_count > 1 else ''} publication{'s' if other_count > 1 else ''} informative{'s' if other_count > 1 else ''}</strong>"
         if other_count > 0 else ""
     )
 
@@ -486,24 +500,23 @@ def build_html_digest(critical_articles, total_pwa_count):
     <head>
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Alerte Veille Juridique</title>
+      <title>Veille Juridique</title>
     </head>
     <body style="margin: 0; padding: 24px 12px; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;">
       <div style="max-width: 640px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0;">
         
         <div style="padding: 26px 28px 20px 28px; background-color: #0f172a; color: #ffffff;">
-          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #f87171; margin-bottom: 6px;">
-            Alerte Prioritaire
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #38bdf8; margin-bottom: 6px;">
+            Brief Quotidien • Priorités
           </div>
           <h1 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.3px; color: #ffffff;">
             Veille Juridique & Cybersécurité
           </h1>
           <div style="margin-top: 10px; font-size: 13px; color: #cbd5e1;">
             <span>📅 {date_str}</span>
-            <span style="margin: 0 8px; color: #475569;">•</span>
-            <span style="background-color: #dc2626; color: #ffffff; padding: 2px 9px; border-radius: 9999px; font-weight: 700; font-size: 12px;">
-              {len(critical_articles)} sujet{'s' if len(critical_articles) > 1 else ''} critique{'s' if len(critical_articles) > 1 else ''}
-            </span>
+            <span style="margin: 0 6px; color: #475569;">•</span>
+            <span>{len(priority_articles)} sujet{'s' if len(priority_articles) > 1 else ''}</span>
+            {badges_html}
           </div>
         </div>
 
@@ -512,7 +525,7 @@ def build_html_digest(critical_articles, total_pwa_count):
 
     for cat_key, theme in CATEGORY_THEMES.items():
         if cat_key in grouped:
-            arts = grouped[cat_key]
+            arts = sorted(grouped[cat_key], key=lambda x: IMPACT_PRIORITY.get(x.get("impact", "INFORMATIF"), 3))
             html += f"""
             <div style="margin-top: 20px; margin-bottom: 10px;">
               <div style="display: inline-block; background-color: {theme['bg']}; color: {theme['color']}; border: 1px solid {theme['badge']}; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 8px;">
@@ -523,6 +536,9 @@ def build_html_digest(critical_articles, total_pwa_count):
             """
 
             for art in arts:
+                impact_level = art.get("impact", "IMPORTANT")
+                impact_badge = IMPACT_BADGES_HTML.get(impact_level, "")
+
                 safe_source = html_lib.escape(art.get("source", ""))
                 safe_title = html_lib.escape(art.get("title", ""))
                 safe_link = html_lib.escape(art.get("link", ""))
@@ -578,7 +594,7 @@ def build_html_digest(critical_articles, total_pwa_count):
                     <span style="background-color: #f1f5f9; color: #475569; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px;">
                       {safe_source}
                     </span>
-                    <span style="background-color: #dc2626; color: #ffffff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 6px; text-transform: uppercase;">Critique</span>
+                    {impact_badge}
                     {role_badge}
                     {due_badge}
                     {rel_badge}
@@ -608,7 +624,7 @@ def build_html_digest(critical_articles, total_pwa_count):
         </div>
         <div style="padding: 18px 28px; background-color: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center;">
           <p style="margin: 0 0 10px 0; font-size: 12.5px; color: #475569; line-height: 1.5;">
-            Retrouvez ces alertes{other_note} sur votre application mobile :
+            Retrouvez ces sujets{other_note} sur votre application mobile :
           </p>
           <a href="{PWA_PUBLIC_URL}" target="_blank" style="display: inline-block; background-color: #0f172a; color: #38bdf8; text-decoration: none; font-size: 12.5px; font-weight: 600; padding: 8px 16px; border-radius: 8px;">
             Ouvrir l'application Veille Juridique →
@@ -670,17 +686,23 @@ def main():
     # 1. L'application mobile reçoit l'intégralité des sujets pertinents
     export_to_pwa_json(articles)
 
-    # 2. L'email est envoyé uniquement s'il existe au moins un sujet CRITIQUE
-    critical_articles = [a for a in articles if a.get("impact") == "CRITIQUE"]
-    if not critical_articles:
-        print(f"✅ {len(articles)} sujet(s) ajouté(s) à l'app mobile, aucun sujet CRITIQUE aujourd'hui : pas d'email envoyé.", flush=True)
+    # 2. L'email est envoyé s'il existe au moins un sujet CRITIQUE ou IMPORTANT
+    priority_articles = [a for a in articles if a.get("impact") in ("CRITIQUE", "IMPORTANT")]
+    if not priority_articles:
+        print(f"✅ {len(articles)} sujet(s) ajouté(s) à l'app mobile, aucun sujet CRITIQUE ou IMPORTANT aujourd'hui : pas d'email envoyé.", flush=True)
         return
 
-    print(f"🚨 {len(critical_articles)} sujet(s) CRITIQUE(S) détecté(s) sur {len(articles)}. Envoi de l'email...", flush=True)
-    html_report = build_html_digest(critical_articles, total_pwa_count=len(articles))
-    subject = f"Veille Juridique [CRITIQUE] - {datetime.datetime.now().strftime('%d/%m/%Y')} ({len(critical_articles)} sujet{'s' if len(critical_articles) > 1 else ''})"
+    crit_count = sum(1 for a in priority_articles if a.get("impact") == "CRITIQUE")
+    date_label = datetime.datetime.now().strftime("%d/%m/%Y")
+    if crit_count > 0:
+        subject = f"Veille Juridique - {date_label} ({len(priority_articles)} sujets dont {crit_count} critique{'s' if crit_count > 1 else ''})"
+    else:
+        subject = f"Veille Juridique - {date_label} ({len(priority_articles)} sujet{'s' if len(priority_articles) > 1 else ''} important{'s' if len(priority_articles) > 1 else ''})"
+
+    print(f"📧 {len(priority_articles)} sujet(s) prioritaire(s) retenu(s) sur {len(articles)}. Envoi de l'email...", flush=True)
+    html_report = build_html_digest(priority_articles, total_pwa_count=len(articles))
     send_email(subject, html_report)
-    print("Email critique envoyé avec succès.", flush=True)
+    print("Email envoyé avec succès.", flush=True)
 
 if __name__ == "__main__":
     main()
