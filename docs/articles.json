@@ -1,5 +1,125 @@
 [
   {
+    "title": "PRANAROM FRANCE sanctionnée pour pratiques commerciales trompeuses et mise en vente de compléments alimentaires à l’étiquetage non conforme - economie.gouv.fr",
+    "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQNVpxNnNNUjNuYy1TN1p1Y294QnJXc1dnRWRwUER2T0U1TWF0b2VlaGo2NzFjSnktTXI5VnczUFhmY0pvMmdDSGNCRnVZVjFFSWw2MjF2MjROUm95ajJ4WXpwWkZ3Q2NUbXpTNzE4NU1rdHRTRGR0bEw4RlduNjBvQTUzQ0NBLThHTFJGN2xWTmdHS0lhYTZqZVFmVHNCU0tqeFR3VF9leUZvU0wtOEZocFF5NzF4dWF1NlVQUDNIUkhVZ0ZNX0ItV2hWTnpUdU81OXVfZTdmZE9nSXJwaHM0UEI3aHkwV3FJbTJINFpxNHhOSkdGZUV0a1dXdEY?oc=5",
+    "source": "DGCCRF",
+    "category": "COSMETIQUE",
+    "impact": "CRITIQUE",
+    "summary": "La DGCCRF a sanctionné PRANAROM FRANCE pour des pratiques commerciales trompeuses et un étiquetage non conforme de compléments alimentaires. La décision rappelle le niveau d'exigence réglementaire imposé aux produits de santé, cosmétiques et compléments sur leurs allégations et leur packaging.",
+    "action_requise": "Vérifier la conformité réglementaire du packaging et la validité des allégations de l'ensemble des gammes de produits.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-03T09:30:01+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Mitel MiCollab et MiVoice Business Solution Virtual Instance (02 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "CRITIQUE",
+    "summary": "Mitel et le CERT-FR avertissent que des vulnérabilités critiques sans identifiant CVE affectant MiCollab et MiVoice Business Solution Virtual Instance font l'objet d'exploitations actives. Une réaction d'urgence est nécessaire pour contrer le risque d'intrusion majeure.",
+    "action_requise": "Appliquer immédiatement les correctifs ou mesures de contournement d'urgence préconisés par Mitel sur les passerelles téléphoniques.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-02T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans OpenSSL (02 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1656/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "De multiples vulnérabilités découvertes dans OpenSSL permettent à un attaquant de provoquer un déni de service, d'altérer l'intégrité des données ou de contourner la politique de sécurité. L'ANSSI recommande l'application des correctifs de sécurité éditeur.",
+    "action_requise": "Identifier les équipements et serveurs utilisant OpenSSL et déployer la mise à jour corrective.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-02T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Mattermost Server (02 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1657/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Plusieurs vulnérabilités ont été découvertes dans Mattermost Server, portant atteinte à la sécurité globale de l'application de messagerie. Des patchs correctifs ont été mis à disposition par l'éditeur.",
+    "action_requise": "Mettre à jour Mattermost Server vers la dernière version sécurisée.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-02T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Laravel (02 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1658/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Le framework Laravel présente plusieurs vulnérabilités exposant les applications web à des attaques en déni de service et des fuites de données. Les développeurs et administrateurs doivent procéder aux mises à jour requises.",
+    "action_requise": "Mettre à jour les dépendances du framework Laravel dans les projets d'applications web internes et exposés.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-02T00:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans FreeBSD (03 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1665/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Une vulnérabilité affectant les systèmes d'exploitation FreeBSD permet à un attaquant local d'obtenir une élévation de privilèges. Un correctif est disponible auprès de l'éditeur.",
+    "action_requise": "Appliquer la mise à jour de sécurité sur l'ensemble des serveurs hébergés sous FreeBSD.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-03T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans les produits Shibboleth (03 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1664/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Des vulnérabilités dans les solutions d'authentification Shibboleth permettent l'exécution de code arbitraire, le contournement des politiques de sécurité et l'accès non autorisé aux données. Une mise à niveau des briques d'identité est recommandée.",
+    "action_requise": "Mettre à jour les instances Shibboleth Identity Provider et Service Provider.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-03T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Redmine (03 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1667/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "L'outil de gestion de projet Redmine est touché par des vulnérabilités de déni de service, d'atteinte à la confidentialité et d'injection de code indirecte (XSS). L'ANSSI invite à mettre à jour les instances concernées.",
+    "action_requise": "Mettre à jour Redmine vers une version révisée pour neutraliser les failles XSS et de fuite d'information.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-03T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Synology Secure SignIn Service pour DSM (03 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1660/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Le service Synology Secure SignIn pour DSM souffre de plusieurs failles pouvant entraîner des dénis de service et des atteintes à l'intégrité et la confidentialité des données. La mise à jour du paquet est recommandée par l'ANSSI.",
+    "action_requise": "Mettre à jour le paquet Synology Secure SignIn Service sur les NAS et serveurs DSM.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-03T00:00:00+00:00"
+  },
+  {
+    "title": "Conférence : Confidentialité : avancement & prochaines étapes - Association Française des Juristes d'Entreprise",
+    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbGRWdmdZdmQyczRINS02b25OR1VfY200NzJsWllfcVJSVDBiOE45OE1uYkRMMmNwTkc5RmhDdWlvMzRQTl9DTHYyU2dtUk1tdWRIRGtNQ01YUElCYjVjMWtUYmxMSzFTT1JYVnRyYl80WWU5OE5McUZudkVrVm9IWU84ZDg?oc=5",
+    "source": "AFJE",
+    "category": "INSTITUTIONNEL",
+    "impact": "INFORMATIF",
+    "summary": "L'AFJE organise une conférence pour faire le point sur les avancées de la protection de la confidentialité des avis des juristes d'entreprise (legal privilege en France). L'événement présentera les prochaines étapes législatives visant à consacrer le secret professionnel du juriste.",
+    "action_requise": "Suivre l'évolution du projet de loi sur la confidentialité des avis juridiques afin de préparer l'adaptation des processus de documentation interne.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-02T23:26:25+00:00"
+  },
+  {
     "title": "Diverses dispositions relatives au secteur nucléaire - texte de la commission N° 224",
     "link": "http://www.senat.fr/leg/pjl26-224.html",
     "source": "Sénat - Textes récents",
@@ -2391,157 +2511,5 @@
     "echeance": "",
     "cible": "DPO",
     "pub_date": "2026-11-19T12:00:00+00:00"
-  },
-  {
-    "title": "The Norwegian Data Protection Authority fines Social Garden AS for publishing personal data without a lawful basis",
-    "link": "https://www.edpb.europa.eu/news/the-norwegian-data-protection-authority-fines-social-garden-as-for-publishing-personal-data_en",
-    "source": "EDPB (Comité Européen Data)",
-    "category": "PDP",
-    "impact": "IMPORTANT",
-    "summary": "Sanction contre Social Garden AS pour publication de données personnelles sans base légale, traitée via le mécanisme de guichet unique.",
-    "action_requise": "Auditer les pratiques de publication de données personnelles sur les sites web et réseaux sociaux.",
-    "echeance": "",
-    "cible": "DPO",
-    "pub_date": "2026-11-19T12:00:00+00:00"
-  },
-  {
-    "title": "Italian DPA fines a company EUR 25 500 over employee access rights and corporate email accounts",
-    "link": "https://www.edpb.europa.eu/news/italian-dpa-fines-a-company-eur-25-500-over-employee-access-rights-and-corporate-email_en",
-    "source": "EDPB (Comité Européen Data)",
-    "category": "PDP",
-    "impact": "IMPORTANT",
-    "summary": "Sanction italienne contre Techpartner S.r.l. concernant la gestion des droits d'accès des employés aux comptes de messagerie professionnelle.",
-    "action_requise": "Revoir la politique d'accès aux emails professionnels et les procédures de réponse aux droits des personnes.",
-    "echeance": "",
-    "cible": "DPO",
-    "pub_date": "2026-11-18T12:00:00+00:00"
-  },
-  {
-    "title": "Italian DPA fines radiology centre and IT provider a combined  EUR 28 000 for exposing patient health data",
-    "link": "https://www.edpb.europa.eu/news/italian-dpa-fines-radiology-centre-and-it-provider-a-combined-eur-28-000-for-exposing-patient_en",
-    "source": "EDPB (Comité Européen Data)",
-    "category": "PDP",
-    "impact": "IMPORTANT",
-    "summary": "Sanction conjointe contre un centre de radiologie et son prestataire IT pour défaut de sécurité ayant entraîné l'exposition de données de santé.",
-    "action_requise": "Renforcer les clauses de sécurité dans les contrats de sous-traitance IT et auditer les mesures de protection des données de santé.",
-    "echeance": "",
-    "cible": "RSSI",
-    "pub_date": "2026-11-18T12:00:00+00:00"
-  },
-  {
-    "title": "Italian DPA fines Business School EUR 8 000 for unlawful telemarketing and failure to handle data subject request",
-    "link": "https://www.edpb.europa.eu/news/italian-dpa-fines-business-school-eur-8-000-for-unlawful-telemarketing-and-failure-to-handle_en",
-    "source": "EDPB (Comité Européen Data)",
-    "category": "PDP",
-    "impact": "IMPORTANT",
-    "summary": "Sanction contre une école de commerce pour prospection illégale et non-respect des droits des personnes.",
-    "action_requise": "Vérifier la conformité des bases de données de prospection et les processus de gestion des demandes d'accès/suppression.",
-    "echeance": "",
-    "cible": "DPO",
-    "pub_date": "2026-11-18T12:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans les produits Moxa (20 novembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1589/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Plusieurs vulnérabilités critiques ont été identifiées sur des infrastructures et logiciels courants (Palo Alto, Linux, Moxa, Citrix, SPIP, MongoDB, Microsoft Office). Ces failles permettent des exécutions de code à distance ou des élévations de privilèges.",
-    "action_requise": "Appliquer les correctifs de sécurité (patchs) sur les équipements et logiciels concernés selon les recommandations des éditeurs.",
-    "echeance": "",
-    "cible": "RSSI",
-    "pub_date": "2026-11-20T00:00:00+00:00",
-    "related_sources": [
-      {
-        "source": "ANSSI (CERT-FR)",
-        "title": "Multiples vulnérabilités dans MongoDB (23 novembre 2026)",
-        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1606/"
-      },
-      {
-        "source": "ANSSI (CERT-FR)",
-        "title": "Multiples vulnérabilités dans le noyau Linux de Debian LTS (20 novembre 2026)",
-        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1595/"
-      },
-      {
-        "source": "ANSSI (CERT-FR)",
-        "title": "Multiples vulnérabilités dans SPIP (23 novembre 2026)",
-        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1599/"
-      },
-      {
-        "source": "ANSSI (CERT-FR)",
-        "title": "Multiples vulnérabilités dans les produits Citrix (20 novembre 2026)",
-        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1582/"
-      },
-      {
-        "source": "ANSSI (CERT-FR)",
-        "title": "Vulnérabilité dans les produits Palo Alto Networks (20 novembre 2026)",
-        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1584/"
-      },
-      {
-        "source": "ANSSI (CERT-FR)",
-        "title": "Vulnérabilité dans Microsoft Office (23 novembre 2026)",
-        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1604/"
-      }
-    ]
-  },
-  {
-    "title": "Opinion: California’s AB 496 deadline is fast approaching: How beauty brands can avoid getting caught out",
-    "link": "https://www.cosmeticsbusiness.com/opinion-california-s-ab-496-deadline-is-fast-approaching",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "IMPORTANT",
-    "summary": "L'entrée en vigueur de la loi californienne AB 496 impose l'interdiction de certains ingrédients cosmétiques. Les marques doivent vérifier la conformité de leurs formulations avant l'échéance.",
-    "action_requise": "Vérifier la composition des produits distribués en Californie par rapport à la liste des substances interdites.",
-    "echeance": "5 semaines",
-    "cible": "Conformité",
-    "pub_date": "2026-11-23T12:30:00+00:00"
-  },
-  {
-    "title": "Hausse du SMIC de 1,6% au 1er décembre : un « coup de pouce » qui interroge - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSWNBdUFjcjd3SURacDExNjh2YVEwSmxWNC1vN094WjF2UktOemtXelYxXy1EdWdVSEpVMnJmTmo0ZS10U0ZmOGJNMzJoSHB5eFk5NlF1aWVZT3lPMEdWamxyRlRIWmdZWURPNkJrMmZQaVFwa05RWjlud0swVGxnU3Qza0szWEgzc2VJUTdpNDZlcVQ5NzB2eVRDb0RUeDNqYzVEdHVtRjVzVll6bGRDdWpCcGU?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "IMPORTANT",
-    "summary": "Hausse du SMIC de 1,6% effective au 1er décembre, nécessitant une mise à jour des grilles salariales.",
-    "action_requise": "Vérifier la conformité des salaires minima et mettre à jour les bulletins de paie.",
-    "echeance": "1er décembre",
-    "cible": "Conformité",
-    "pub_date": "2026-11-17T09:46:30+00:00"
-  },
-  {
-    "title": "E-reporting : données, périodicité, contrôles… ce que précise le BOFIP du 30 septembre 2026 - Lefebvre Dalloz Compétences",
-    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdnVwTWFpMjZOdl83RDdDaDVMZFhtUUYwS1dYS3hsV29XdWc3bHpiX3BGbVI4dVVxdE51MEJ1TnZuSDdSNDRjYTZtVXVlMlNFUmZCdWJtcGM0WVNTNWFPSHYxNVNtMXFhUTIwZXhpYnJCZU5WQkxQclUwVlZzZXVDeEZCbl9MYzZfRFRSM2UyQXlxNFlQWk9yRnVSVlZ0b2UtMjVYRzBWbnhCTUswU3VyVmZVTUh1dThaUzNtbXFuS0MyWTJlZ1J5Z1VxVXRaQQ?oc=5",
-    "source": "Lefebvre Dalloz",
-    "category": "AUTRE",
-    "impact": "IMPORTANT",
-    "summary": "Précisions du BOFIP sur les modalités de l'e-reporting (données, périodicité, contrôles).",
-    "action_requise": "Adapter les processus comptables et les systèmes d'information aux nouvelles exigences de reporting.",
-    "echeance": "30 septembre 2026",
-    "cible": "Juriste",
-    "pub_date": "2026-11-19T08:55:57+00:00"
-  },
-  {
-    "title": "L’indemnité prévue en cas de non-réalisation d’une promesse unilatérale n’est pas une clause pénale - Open Lefebvre Dalloz",
-    "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQQmJmbXhEYnR3bUVLZFlKT0JRWDhsSFBzTTR1RXByaXU2aDF5dVNOMXNUUWx6WTQtQl9vUjl3Ny1jcE1Oa2tITTdKbTIyd0lKRWdXVDV0OEU0RFlhLW16N0ZmUldibGxia2dELWtzbzdGMWstR3R5VlZRRTlpdVZ5LTk0NWNTVU5MRWkzbG1hanhoMk9CSTVkdXZzSlVoeWNEM016aXNSSUNPamdNV3BKeUM1TGpqTG9aVzlMRVhVMUYxenVvZ2U4dGJleG1ya0RUY1hmbUdpMkNjVjlvcnJDT2N1R082WThPMkliZDByVXNXSGNQVzl6Yg?oc=5",
-    "source": "Lefebvre Dalloz",
-    "category": "AUTRE",
-    "impact": "IMPORTANT",
-    "summary": "Jurisprudence clarifiant que l'indemnité en cas de non-réalisation d'une promesse unilatérale n'est pas qualifiée de clause pénale.",
-    "action_requise": "Revoir la rédaction des clauses indemnitaires dans les promesses de vente ou contrats similaires.",
-    "echeance": "",
-    "cible": "Juriste",
-    "pub_date": "2026-11-23T21:58:26+00:00"
-  },
-  {
-    "title": "Confidentialité des consultations des juristes d'entreprise : le cadre légal se précise - Association Française des Juristes d'Entreprise",
-    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRXRNUHlKckVHVXVBSGVBSmVGc0JQTWRYdkFIWDNEYkgtNXVRY0lFQ1pjMXUxcHV2dHkwT3dZV2VRV3RVUXpqbXd3cFFmb0RKcnhqbTNkYjZLYkxtWGRKZG1UeVJCUFF1UmtneWdGcUxlSGlLdzA4d2pQWWxySGhTSmZ6VzVXMUVHbGRPbEFqY0huUVU3anB0X0ItVUxmWWJTVk1HUGNHaUxWSkJSR3NvRnhGTnVPdHR6dUpTUkxn?oc=5",
-    "source": "AFJE",
-    "category": "INSTITUTIONNEL",
-    "impact": "IMPORTANT",
-    "summary": "Évolution du cadre légal concernant la confidentialité des consultations des juristes d'entreprise.",
-    "action_requise": "Mettre à jour les procédures internes de protection des échanges juridiques.",
-    "echeance": "",
-    "cible": "Juriste",
-    "pub_date": "2026-11-19T04:45:27+00:00"
   }
 ]
