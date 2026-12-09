@@ -1,5 +1,132 @@
 [
   {
+    "title": "Amende de 270 000 € prononcée à l’encontre de la société COMPAGNIE IBM FRANCE (numéro de SIRET : 55211846503644) - economie.gouv.fr",
+    "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQNXAtd3RKcWtLRERNbWRkUXY4U0lYaElmTG9xVW9oQVRTNWVwRUNSN2oyMmN3SGtDTGNPcXh0VW0wRWRVWmpXZnpVY1UwQTc1RmY5cGtaQTl3SXN3OThpM2Y0QVhRU3lCUk9DR01SaWVKOUQ2OUkwMmE3UDBEY0E1RTN3WkQ4UUw5dFZGajRYM1N2R0JDbFBQVFN5cUJHcnlsX0dDSURqUkJhNHhielhiaWRFYURuRFRVS1ViSmtjeG9VU3JsX3huTGUtYzZoVG0wbWxMaUF4Wk1GelBEMEtlYlFYMjg2UHA5d0cxTElsV0hXdzBnLTI2ZUx4dndCbzdYdkhFNQ?oc=5",
+    "source": "DGCCRF",
+    "category": "INSTITUTIONNEL",
+    "impact": "CRITIQUE",
+    "summary": "La DGCCRF a notifié une amende administrative de 270 000 € à la société Compagnie IBM France. Cette mesure illustre le renforcement des sanctions en matière de contrôle du droit commercial et de respect des délais de paiement.",
+    "action_requise": "Auditer d'urgence le respect des délais légaux de paiement et la conformité des facturations fournisseurs.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-08T09:17:45+00:00"
+  },
+  {
+    "title": "Amende de 191 000 € prononcée à l’encontre de la société RALPH LAUREN FRANCE SAS (numéro de SIRET : 34287940000139) - economie.gouv.fr",
+    "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQMjhya1BIZ282TkR4VEZHQmJ3M2tORV9RNmk5QnR1WlE1ekhtdzBYdFp4Y3ZEc0VlQkdzTXc0QUhaUm5RNHVacGJIVnFocnRrOVdhaFFpbnJIdWF1YnhBdndQVnBWUXF5c2g1dm5pTV95TzBLNmNUaXJSeXBwcXB4M1lzb3owdkUwWEtQd25NWlpEaGR3OVE4d0VDcmc5LTlydi1fdFF4dGVWTTRmc0pfUVM3OHhOMm9Hdnc0NW81QUJHTG5KNkNhMlpsa3FMZ2puVDUySnpWbmE2djFrOFdlS0wybG9BRzhxQklQS0NwU21NdjVwcWR6VE9kR3NjbmhHM0EwSjVfYzc?oc=5",
+    "source": "DGCCRF",
+    "category": "INSTITUTIONNEL",
+    "impact": "CRITIQUE",
+    "summary": "La DGCCRF a prononcé une amende administrative de 191 000 € à l'encontre de Ralph Lauren France SAS. Cette sanction administrative lourde confirme la vigilance renforcée des autorités sur le respect des obligations commerciales.",
+    "action_requise": "Contrôler la conformité des pratiques commerciales et contractuelles de l'entreprise.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-07T17:20:10+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans Microsoft Azure (04 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1674/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "CRITIQUE",
+    "summary": "Une vulnérabilité critique d'élévation de privilèges (CVE-2026-139934) dans Microsoft Azure fait l'objet d'une exploitation active confirmée. L'attaque permet la prise de contrôle non autorisée de ressources cloud.",
+    "action_requise": "Appliquer immédiatement les correctifs fournis par Microsoft sur l'ensemble des tenants et ressources Azure.",
+    "echeance": "Sous 24h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-04T00:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans Microsoft Exchange Server Subscription Edition RTM (07 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Une vulnérabilité (CVE-2026-145693) dans Microsoft Exchange Server Subscription Edition RTM permet une injection de code indirecte à distance (XSS) et un contournement de sécurité. L'attaque peut être déclenchée à distance par un utilisateur non authentifié.",
+    "action_requise": "Déployer le patch de sécurité officiel émis par Microsoft sur les serveurs Exchange concernés.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-07T00:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "ANSSI (CERT-FR)",
+        "title": "Vulnérabilité dans Microsoft Exchange Server Subscription Edition RTM (07 décembre 2026)",
+        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1684/"
+      }
+    ]
+  },
+  {
+    "title": "Multiples vulnérabilités dans MongoDB (07 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1682/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "L'ANSSI fait part de multiples vulnérabilités dans le SGBD MongoDB. Certaines permettent à un attaquant distant d'exécuter du code arbitraire et de compromettre la confidentialité et l'intégrité des données.",
+    "action_requise": "Mettre à jour les instances et clusters MongoDB vers les versions corrigées recommandées.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-07T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Tenable OT (07 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1683/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Plusieurs vulnérabilités ont été identifiées au sein de la solution Tenable OT. Leur exploitation réussie peut compromettre la sécurité des réseaux industriels et opérationnels.",
+    "action_requise": "Installer les mises à jour logicielles correctives sur les sondes et consoles Tenable OT.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-07T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans HPE Aruba Networking Central On-Premises (COP) (07 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1681/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Des vulnérabilités multiples affectent HPE Aruba Networking Central On-Premises (COP), permettant l'exécution de code à distance, l'élévation de privilèges et le déni de service.",
+    "action_requise": "Mettre à niveau l'architecture réseau Aruba Central On-Premises avec le dernier correctif constructeur.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-07T00:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans Microsoft Windows (08 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1690/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Une vulnérabilité affectant Microsoft Windows permet à un utilisateur malveillant de réaliser une élévation de privilèges sur le système hôte. L'accès local est nécessaire pour conduire l'exploitation.",
+    "action_requise": "Intégrer le correctif Windows dans la prochaine campagne de déploiement des patchs de sécurité.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-08T00:00:00+00:00"
+  },
+  {
+    "title": "N° 3581 - Proposition de loi de M. Paul Midy visant à rétablir le dispositif « Jeune docteur » dans le crédit d'impôt recherche",
+    "link": "https://www.assemblee-nationale.fr/17/propositions/pion3581.asp",
+    "source": "Assemblée Nationale",
+    "category": "INSTITUTIONNEL",
+    "impact": "INFORMATIF",
+    "summary": "Proposition de loi visant à rétablir le statut avantageux « Jeune docteur » au sein du crédit d'impôt recherche (CIR). Ce texte a pour objet de stimuler l'embauche de docteurs dans les services de R&D des entreprises.",
+    "action_requise": "Évaluer les opportunités d'optimisation du CIR et les projets de recrutements R&D si la loi est adoptée.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-08T00:00:00+00:00"
+  },
+  {
+    "title": "Bulletin d'actualité CERTFR-2026-ACT-051 (07 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-051/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "INFORMATIF",
+    "summary": "Le CERT-FR a publié son bulletin hebdomadaire récapitulant les vulnérabilités marquantes de la semaine passée. Ce document synthétique aide à la conduite des analyses de risques et à la priorisation des correctifs.",
+    "action_requise": "Vérifier la prise en compte des vulnérabilités récapitulées dans le plan de correctifs hebdomadaire.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-07T00:00:00+00:00"
+  },
+  {
     "title": "Amende de 285 000 € prononcée à l’encontre de la société ETEX BUILDING FRANCE PERFORMANCE (numéro de SIRET : 56262077300704) - economie.gouv.fr",
     "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQTk5TenV2XzJlUUlKc2NMWkk1WTkyS0VrY01LNEYtTEZ4QnFZNFFfd0FYSEtMUXVZclNEdFN5YWFIT3BTbE1JTFRVN0o0NFVBak9TUm5vYkxoanBFVzkwbzUwWEZlUF9rMC1xSnFmN1BRSFRqcDItdEF2VlllQnljTkhNZWtxSWdaT3ZmV3ZqOTlURmRwU2NVelpESWhzVmVadFdETGhBelhLZUdSZFI0cWRYVGNfVmZTQ3dGcXBlUy1EekRuMnlHZUlqRnFsdWlEcUNmZ25mMkdKS01aRnpkb0dxX05HNDQ4ZDVmb3hMSUVjTms4TzRXd1diOXZCTXJYVlZMdENfUDE?oc=5",
     "source": "DGCCRF",
@@ -2352,125 +2479,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-11-30T09:41:00+00:00"
-  },
-  {
-    "title": "Your Responsible Person (RP) is vital for cosmetics compliance in the UK and EU – but what should brands actually expect from them?",
-    "link": "https://www.cosmeticsbusiness.com/your-responsible-person-rp-is-vital-for-cosmetics",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "Taylored Consultancy’s Bethany Dean explains what the role entails beyond the label",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T09:00:00+00:00"
-  },
-  {
-    "title": "Les nouvelles publications du Village de la justice la semaine dernière...",
-    "link": "http://smtp.legiteam.net/newsletters/index.php?action=message&c=4087&message=4161",
-    "source": "Village de la Justice",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Actualités juridiques - Management - Carrières Lire en ligne la...",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T09:51:53.539205+00:00"
-  },
-  {
-    "title": "CEDH : une avocate interdite de représentation devant la Cour pour usage d'IA - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQdTlORWhUbkotN0RDZDgtT1luTWNfc0lHazd1bG95MHItRGhpdERHRUlqejB6NklsZDdrVXRBaWM4ci1rMHliR2I4Y1dMaFBoTWJXTFkxRlNpRVcta0hoTXR4WlhZalpXcFlEOVBFczNyMlY3SmJsOTFCTmV2TTlWbzZRcXJXdG1COWY1d0E1TVB3UHhFSnc0QUFJLWZmcWIySVVNRHMwTzFHTUNzc3pkb0Vxcl83VjhRNnVmS3ByS2RHdDBnSHNPVFR1T2dOZlBnOUtrX0RBTUNfb2pIdmhENmtvbGpzYTA?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "CEDH : une avocate interdite de représentation devant la Cour pour usage d'IA &nbsp;&nbsp; Le Monde du Droit",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-26T00:03:32+00:00"
-  },
-  {
-    "title": "Rima Hassan : condamnée à six mois de prison avec sursis pour apologie du terrorisme - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTmwyWWdUSThEa3dibDBxUWdNUE1iWFBKMlQzWHR6c21nbWJkV3JkSWxOQWgxeHBHV1I0ZlhxQXRCLVpfclZIZmpiakxvYUc3QkZNMHhOaHJkc3VTTEpOQjM4bThkdkVnX1c3Qm11VnJ4dHFqa1pWRUZmNWNGaVkzTnkwOV9TOUhfcy1hUjd0MEVQeldzMlB4VmtRRzVWY3QyekM2c05YSDVodTEyc3hObzdQMjhUSHhQa2ZoUVhWNFhndUtoY2hTVm8waw?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Rima Hassan : condamnée à six mois de prison avec sursis pour apologie du terrorisme &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T11:16:14+00:00"
-  },
-  {
-    "title": "Procès en appel du financement libyen : l’arrêt de la cour d’appel de Paris - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQcTRSdmpQZzFvdnJiNDlDazhSMXVxcEFRSEp3SVpSaUwzUUozMXBVc0dtZXREVUx0YU1FeS1kTUUyWGlndDVRY1pHZ1VDX2Q3RDM3ajV5WW0yc1RIdlcxSlZreEtfbWtMWmZISFVaUzdZQU9Bb0VBOFF4SnUxamxPejFCU0ZtdndieVViNXFSNjdoYXVCcnZMWlpWRlNrcU1jMW1iclBsZ19JRXFucUdIcGJramd0OWt4N2R2VUQyd3dhRTNMVkNhNFY5bFh1U3RUYVpPaWRFV0w1UUU?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Procès en appel du financement libyen : l’arrêt de la cour d’appel de Paris &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T16:44:41+00:00"
-  },
-  {
-    "title": "Première condamnation d’un État pour génocide par la Cour internationale de Justice - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRmxoUnVmajJ5RDhpZVFNMGFiVm50VUl4YXBCZEkzV2lYaFNPbUZRWTg0VHRyWkhaRFlRM2gxdXBNLXNwUUNFN0tIOHZLVWxLUG5SRGtSQ3Z1cUJ2R1B2aXNwRmRJTmhYcVREdWQ4WHgyMWVZbmxlWjNLZTNyVmFldU4ySnZpVEJnQ2RoVnBtQ085SDNjYmZzbFE3SEk5RVhPNmR5WlBjdy1XbTdsZENQMGlTdFkxZVM2WmdJYUwtNFlXbThnMkNKRXdMZjY3Wl9XdkM0?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Première condamnation d’un État pour génocide par la Cour internationale de Justice &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T10:45:15+00:00"
-  },
-  {
-    "title": "12e édition du Prix Guy Carcassonne : appel à candidatures - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUUlWZUhSM2hxMU90ekdoVWxlSjBNYVBRWHBYNGV4bTc4Zjl4ZzUxMkJsNE1ENEE3Mk9kd2ZOenIybTBGa0JEekxoU3prYzlPME43ZDl5cEtUQzdVRi02R1N2blYwazVqRlI2TGx6VEZPNHYzZW9rRlA0VTNrTkQtUWJfMl94U3UtNDYzVlJYZ0thb2FKU2tOaDBtdjZjV2NFTnNoQ1QyU21ia21HMDE5eTJ0dmtIelpw?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "12e édition du Prix Guy Carcassonne : appel à candidatures &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-27T08:00:00+00:00"
-  },
-  {
-    "title": "Une commission d'experts pour élaborer le référentiel de règles éthiques - Association Française des Juristes d'Entreprise",
-    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObVFybEZ0dmhrdFJkVEgyZUF3RUo5VFRRSUdvRE1lUm5yaEN4aWZvT1VBbjh0Uy1ERmZsSEFmM09XQUpNUnVQd2Z2MFZVTFJtcUNWQTdXeFlqUFE1akJHZ3hyQXlwRll6ZXNJUlpLcm9ZQmVzSWhUTzQ5SlphQkRhbU5TT3ZuazUwLWtjWEdqWG9kQWk2b0JaR0JySkJKZm5QRmlXSVFMMzdGQVhR?oc=5",
-    "source": "AFJE",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Une commission d'experts pour élaborer le référentiel de règles éthiques &nbsp;&nbsp; Association Française des Juristes d'Entreprise",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-25T08:00:00+00:00"
-  },
-  {
-    "title": "CMS Francis Lefebvre conseille Générale Continentale Investissements - CMS.law",
-    "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNbnJWWUFmcmpsdEJxTm11eUJRWE55cUZUSklPUEQ5RnM2ZFY0RHJaVm8wRXdEc2JJSW9DT0U3TmE2UzBCbEpWMzFaejNrZ0FwU0kzd05KZ0V0R2RHVFRZODlKX21VamxLdDNLTm84REpEdnZacFZHcHVIcm9lSzJobjkwQ1lsb0Fzam01aTJGZVYwVUpMSTBqQkx5d2ZlaVdtY3E5S0Z2U0FHVEZrUkE2R3dWVVdmWndYQzZiVzBOZXRnXzFWUXBDYy1uRDJxako0dTFMN21SaWEwLUREVlFFaXQzMmNkNlBTOFZBdkVVdzNoZHN6STFHVEMwTVFVQ2tpSGRUY0k2SXIyM21Z?oc=5",
-    "source": "CMS Law",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "CMS Francis Lefebvre conseille Générale Continentale Investissements &nbsp;&nbsp; CMS.law",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T12:04:42+00:00"
-  },
-  {
-    "title": "Inscription Un Emploi Stable non désirée - Forum juridique Juritravail",
-    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZ2ZDejducElVRkhCWUdWZWpFaXVDWHh5SEsxQ3AtNXVkbEVjblFHNDdoQTdrLXpBbkliZWpPajdQUXpOTWFoTXBRWW9OTWxrdElLNG5yMnFWX2NJdy1pSmx6b240dTdRTTlYdU11VjRrQ1R0U1VkRmF0U2llMjJyRHVpNA?oc=5",
-    "source": "Juritravail",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Inscription Un Emploi Stable non désirée &nbsp;&nbsp; Forum juridique Juritravail",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T11:24:33+00:00"
   }
 ]
