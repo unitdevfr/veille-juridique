@@ -1,5 +1,271 @@
 [
   {
+    "title": "Amende de 1 680 000 € prononcée à l’encontre de la société SAUR (numéro de SIRET : 33937998405975) - economie.gouv.fr",
+    "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQVldNTjBTYzd0bjkxYUtWTUxyX3JkS0RyV3FiR283MkYya1NJU183RDNQNHJnV25zMU9nbEVYc056a2ZIaWRvZHdBRktDcC02SGNFUHNYRFd0TlRQN0NkZ2lTZHp5WjFiRjhjMXpxMEhjekhKWW91SWtaQVAwcGxma1lPMng2dUhqSkZvalhfM1huallwbFFrSi1nRTFCOVFwdm9XRk12bmxwSW9EWWdYVjFMTlc5dUwySWtfRFdBdFRLank2bmw1MnRRaGZXUHVYeXIwSklLSEl1Ri1vTWM2Y0tyeDY5S1BDRmFWZXZXQWYyT1ZxSU5OY295alJJS09uSmFSSkJB?oc=5",
+    "source": "DGCCRF",
+    "category": "ANTICOR",
+    "impact": "CRITIQUE",
+    "summary": "La DGCCRF a prononcé une amende administrative de 1 680 000 euros à l'encontre de la société SAUR. Cette sanction d'un montant élevé rappelle la sévérité des contrôles relatifs au droit de la concurrence et aux règles de facturation/paiement.",
+    "action_requise": "Auditer le respect des processus de paiement des fournisseurs et la conformité contractuelle commerciale.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-11T13:17:54+00:00"
+  },
+  {
+    "title": "N° 3611 rapport - Rapport de M. Éric Bothorel de la commission mixte paritaire chargée de proposer un texte les dispositions restant en discussion du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité.",
+    "link": "https://www.assemblee-nationale.fr/17/rapports/r3611.asp",
+    "source": "Assemblée Nationale",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité progresse au Parlement avec le dépôt du texte de commission au Sénat et du rapport de la commission mixte paritaire à l'Assemblée nationale. Ce texte vise à transposer des directives européennes majeures comme NIS 2 et REC.",
+    "action_requise": "Évaluer le niveau d'exposition de l'organisation aux nouvelles obligations de cybersécurité et de résilience opérationnelle.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-10T00:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "Sénat - Textes récents",
+        "title": "Résilience des infrastructures critiques et renforcement de la cybersécurité - texte de la commission N° 267",
+        "link": "http://www.senat.fr/leg/pjl26-267.html"
+      }
+    ]
+  },
+  {
+    "title": "CELEX:32026D2729: Décision d’exécution (PESC) 2026/2729 du Conseil du 10 décembre 2026 mettant en œuvre la décision 2010/788/PESC concernant des mesures restrictives en raison de la situation en République démocratique du Congo",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2729",
+    "source": "EUR-Lex Actualités",
+    "category": "ANTICOR",
+    "impact": "IMPORTANT",
+    "summary": "Le Conseil de l'Union européenne a mis à jour ses décisions et règlements d'exécution relatifs aux mesures restrictives (sanctions et gel d'avoirs) en raison de la situation en République démocratique du Congo.",
+    "action_requise": "Mettre à jour les outils de filtrage des sanctions et gel des avoirs avec les nouveaux individus et entités listés.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-10T23:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026R2730: Règlement d’exécution (UE) 2026/2730 du Conseil du 10 décembre 2026 mettant en œuvre le règlement (CE) n° 1183/2005 concernant des mesures restrictives en raison de la situation en République démocratique du Congo",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2730"
+      },
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026D2731: Décision (PESC) 2026/2731 du Conseil du 10 décembre 2026 modifiant la décision 2010/788/PESC concernant des mesures restrictives en raison de la situation en République démocratique du Congo",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2731"
+      }
+    ]
+  },
+  {
+    "title": "CELEX:32026R2740: Règlement d’exécution (UE) 2026/2740 du Conseil du 10 décembre 2026 mettant en œuvre l’article 12, paragraphe 1, du règlement (UE) 2017/1770 concernant des mesures restrictives en raison de la situation au Mali",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2740",
+    "source": "EUR-Lex Actualités",
+    "category": "ANTICOR",
+    "impact": "IMPORTANT",
+    "summary": "L'Union européenne a publié de nouveaux actes d'exécution modifiant et renforçant les mesures restrictives ciblées en raison de la situation au Mali.",
+    "action_requise": "Mettre à jour les outils de screening des tiers et vérifier l'exposition des activités dans la zone concernée.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-10T23:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026D2734: Décision (PESC) 2026/2734 du Conseil du 10 décembre 2026 modifiant la décision (PESC) 2017/1775 concernant des mesures restrictives en raison de la situation au Mali",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2734"
+      }
+    ]
+  },
+  {
+    "title": "Algorithmes et décisions : comment savoir si les règles relatives aux décisions automatisées s’appliquent ?",
+    "link": "https://www.cnil.fr/fr/decisions-automatisees-quelles-regles",
+    "source": "CNIL",
+    "category": "PDP",
+    "impact": "IMPORTANT",
+    "summary": "La CNIL a publié un guide sous forme de FAQ clarifiant l'application de l'article 22 du RGPD relatif aux décisions entièrement automatisées. La fiche aide à déterminer la qualification juridique des outils logiciels de tri, scoring ou orientation sans intervention humaine significative.",
+    "action_requise": "Cartographier et vérifier les traitements internes automatisés (ex: tri RH de candidatures) au regard de l'article 22 RGPD.",
+    "echeance": "",
+    "cible": "DPO",
+    "pub_date": "2026-12-11T12:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans les produits Belden (09 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1706/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Une vulnérabilité a été identifiée dans les produits Belden, permettant à un attaquant distant d'exécuter du code arbitraire sur le système vulnérable. L'ANSSI relaie cet avis de sécurité pour inciter au déploiement des correctifs des éditeurs.",
+    "action_requise": "Recenser les produits Belden installés et appliquer les derniers correctifs de sécurité applicables.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-09T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Node.js (09 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1705/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Plusieurs vulnérabilités ont été découvertes dans l'environnement d'exécution Node.js. Elles peuvent être exploitées à distance pour provoquer un déni de service, porter atteinte à la confidentialité des données ou contourner la politique de sécurité.",
+    "action_requise": "Identifier les applications utilisant Node.js et mettre à jour le runtime vers les versions corrigées.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-09T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Curl (09 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1707/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Des vulnérabilités multiples affectent l'outil et la bibliothèque Curl. Un attaquant peut les exploiter à distance afin d'engendrer un déni de service, d'accéder à des données confidentielles ou d'éluder la politique de sécurité.",
+    "action_requise": "Mettre à jour le composant Curl sur l'ensemble des serveurs et postes de travail exposés.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-09T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Laravel (09 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1708/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Le framework PHP Laravel est concerné par diverses vulnérabilités majeures. Leur exploitation permet à un attaquant à distance de déclencher un déni de service, de compromettre des données ou d'effectuer des injections XSS.",
+    "action_requise": "Appliquer sans délai les mises à jour de sécurité publiées sur le framework Laravel au sein de vos projets web.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-09T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans les produits F5 (09 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1712/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "F5 signale de multiples vulnérabilités sur l'ensemble de ses produits. Elles ouvrent la voie à une exécution de code arbitraire à distance, un déni de service ainsi qu'à des fuites d'informations confidentielles.",
+    "action_requise": "Consulter le bulletin de sécurité F5 et appliquer les correctifs officiels sur les équipements réseau concernés.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-09T00:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans Microsoft Office (09 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1709/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Une faille de sécurité touchant Microsoft Office permet à un attaquant distant d'exécuter du code arbitraire et de provoquer un déni de service. La vulnérabilité fait l'objet d'un avis d'alerte ANSSI.",
+    "action_requise": "Déployer la mise à jour corrective Microsoft Office via les canaux de mise à jour automatisés de l'entreprise.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-09T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans les produits Adobe (09 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1703/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "De multiples vulnérabilités ont été identifiées dans la gamme de produits Adobe. Un attaquant distant peut exploiter ces failles pour exécuter du code arbitraire, élever ses privilèges sur la machine ou causer un déni de service.",
+    "action_requise": "Effectuer la mise à jour des logiciels Adobe installés sur le parc informatique.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-09T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Microsoft Windows (09 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1700/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "L'ANSSI signale de multiples vulnérabilités au sein du système d'exploitation Microsoft Windows. Elles facilitent l'exécution de code à distance, la prise de privilèges et le déni de service à distance.",
+    "action_requise": "Installer les correctifs mensuels Windows Patch Tuesday sur les serveurs et postes clients.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-09T00:00:00+00:00"
+  },
+  {
+    "title": "Atelier : Où se situe l'entreprise par rapport à l'IA ACT ? - Association Française des Juristes d'Entreprise",
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZEhtZGdNa21tSFhLXzNVRGJaNi1CamZfaWFqUFJFbVk4ZmFIMm9YSzV0WHJNLTN1ZXlFaW1McVlBQlRkVjNNNElMT3ZkdmpfTFAtOFpIUkt4MTVBMk1tSGlCUmRadUhUWjU4R3dZbzFNUWtsNDE2cnFYVTgzQnpWd2oyVDR0NlpVSlR3MVdONlA0MlhNcFlrZw?oc=5",
+    "source": "AFJE",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Atelier pratique dédié au positionnement des entreprises au regard des exigences d'alignement avec l'IA Act européen. L'événement aborde les démarches de mise en conformité et d'évaluation des usages de l'IA en entreprise.",
+    "action_requise": "Évaluer le niveau de conformité des systèmes IA internes au regard des nouvelles obligations de l'IA Act.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-10T15:26:41+00:00"
+  },
+  {
+    "title": "N° 3615 volume 3 - Rapport de M. Philippe Juvin, en nouvelle lecture, sur le projet de loi de finances, adopté par le Sénat, de finances pour 2027 (n°3609).",
+    "link": "https://www.assemblee-nationale.fr/17/rapports/r3615-v3.asp",
+    "source": "Assemblée Nationale",
+    "category": "INSTITUTIONNEL",
+    "impact": "INFORMATIF",
+    "summary": "Les travaux parlementaires sur le Projet de Loi de Finances (PLF) pour 2027 se poursuivent au Sénat et à l'Assemblée nationale. Les rapports d'étape et textes de commission précisent les orientations budgétaire et fiscale à venir.",
+    "action_requise": "Suivre les évolutions fiscales et budgétaires susceptibles d'impacter l'entreprise.",
+    "echeance": "",
+    "cible": "Direction",
+    "pub_date": "2026-12-10T00:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "Assemblée Nationale",
+        "title": "N° 3615 volume 1 - Rapport de M. Philippe Juvin, en nouvelle lecture, sur le projet de loi de finances, adopté par le Sénat, de finances pour 2027 (n°3609).",
+        "link": "https://www.assemblee-nationale.fr/17/rapports/r3615-v1.asp"
+      },
+      {
+        "source": "Sénat - Textes récents",
+        "title": "Budget 2027 - texte N° 263",
+        "link": "http://www.senat.fr/leg/pjl26-263.html"
+      }
+    ]
+  },
+  {
+    "title": "Renforcement de l'attractivité de l'épargne salariale - texte de la commission N° 250",
+    "link": "http://www.senat.fr/leg/ppl26-250.html",
+    "source": "Sénat - Textes récents",
+    "category": "INSTITUTIONNEL",
+    "impact": "INFORMATIF",
+    "summary": "Une proposition de loi a été déposée au Sénat afin de renforcer l'attractivité de l'épargne salariale. Elle prévoit notamment une procédure de déblocage exceptionnelle des fonds.",
+    "action_requise": "Vérifier la portée des évolutions sur les dispositifs d'épargne salariale internes.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-10T02:03:33+00:00"
+  },
+  {
+    "title": "Moderniser et rééquilibrer le fonctionnement du titre-restaurant - texte de la commission N° 247",
+    "link": "http://www.senat.fr/leg/ppl26-247.html",
+    "source": "Sénat - Textes récents",
+    "category": "INSTITUTIONNEL",
+    "impact": "INFORMATIF",
+    "summary": "Une proposition de loi visant à moderniser et rééquilibrer le fonctionnement du titre-restaurant a été déposée au Sénat. Le texte pourrait modifier les règles d'attribution et d'utilisation de ces titres.",
+    "action_requise": "Informer les équipes RH des propositions de réforme du régime des titres-restaurants.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-09T14:16:56+00:00"
+  },
+  {
+    "title": "N° 3578 - Proposition de loi de Mme Marie Pochon visant à garantir la transparence des allégations commerciales relatives à la rémunération des producteurs",
+    "link": "https://www.assemblee-nationale.fr/17/propositions/pion3578.asp",
+    "source": "Assemblée Nationale",
+    "category": "INSTITUTIONNEL",
+    "impact": "INFORMATIF",
+    "summary": "Proposition de loi à l'Assemblée nationale visant à garantir la transparence des allégations commerciales sur la rémunération des producteurs. Ce texte encadre la communication sur l'impact équitable des achats.",
+    "action_requise": "Prendre connaissance des contraintes de transparence si l'entreprise formule des allégations sur la rémunération des producteurs.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-08T00:00:00+00:00"
+  },
+  {
+    "title": "Une semaine de jurisprudence sociale à la Cour de cassation - Open Lefebvre Dalloz",
+    "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQeDdhR2p3Zmh0OThQbVpkRk55aVFCR0pteTZ6QzlmdEFuMktTSjBONmZ6STlaUFg0cFFWVjRMak9tN1ozVzNua1N2SDdVYXctamVaV3RUVnpja3VKNHFuTXNaY09iWjZIc1JtWFNsVkp6WjFsUWJMQ2VNMncwc3VJV3dUMUhfM2JmYk9EbFljMHFfbzBBVTJheXZ5RTBXZi1uODU3ZmppR1FuajdTdm5uOGhtdHlOYWdONVR4NkNXbWFTRHNnQldPaGN1eWdIbHZVVGlZNA?oc=5",
+    "source": "Lefebvre Dalloz",
+    "category": "AUTRE",
+    "impact": "INFORMATIF",
+    "summary": "Synthèse hebdomadaire des arrêts récents rendus par la Chambre sociale de la Cour de cassation. Ce panorama permet de suivre l'évolution des positions jurisprudentielles applicables aux relations de travail.",
+    "action_requise": "Consulter le recueil jurisprudentiel pour identifier d'éventuels impacts sur les procédures RH internes.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-11T20:33:58+00:00"
+  },
+  {
     "title": "Cybersécurité : la CNIL met en demeure la direction générale des finances publiques (DGFIP)",
     "link": "https://www.cnil.fr/fr/mise-en-demeure-dgfip",
     "source": "CNIL",
@@ -2251,233 +2517,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-12-02T07:14:28+00:00"
-  },
-  {
-    "title": "Cour des comptes : les abus et les fraudes aux aides à l'apprentissage - LE MONDE DU DROIT",
-    "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOZkxwd0JSSkdqTWxtcUlIdDB1U0IzNFotY29zM2NTclBnTkppU2F4NVFNaS1XR2lTU0IyNTB3SEF1aHNPcVFZUHNaMks0SmRwZkR3SHp1RC1NajdmV3FYZmx1dEVTRTl6N29EQ0tXd2hTVXhJY3lWUzNfblNzb1NjN0p1T0pFYnpyTGJlb0NCQ2pYWVV1ell1TndCZFE0Y3Q1M0ktcGRTRE84RWZWcnZXb19NSmNSSFFUR0wybkR5d3BYcGNPRUYwLThIeW55R0ZvcFNMcThnZV90TTczem5QZ1Z5LV9QVU4zTGNWUg?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Cour des comptes : les abus et les fraudes aux aides à l'apprentissage &nbsp;&nbsp; LE MONDE DU DROIT",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T06:44:14+00:00"
-  },
-  {
-    "title": "Renforcer le droit de la concurrence et de la régulation économique outre-mer : publication de la loi - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNNEhjUWxac3NTVW5GUExoR0pmc21UOEdWVmw1X253Q2IxTG9WeHZXOHdjcU1Nc2l6TTN1aTJJbWg1MlJkcm9CcFJDVmlGdmFvMGdXYXlCZkZ3aWhUdy16YlNXQzJ1ZW1VcUdFc0RzR2RYUHRWY3dGaWppaG5mQjExUzkzaHJ3cEt1bWFudXBLaE5EX3RJN093ekZzRW9pNkFoaThGNzV1S2x5UThWY1U4RkR3UDVJOXNvTzNDQ01VeFk4ODNjamQ2MWhuWHJodURoSV94ODhqa2dlSjJadDRwWlFxMUhTLVBmcVNlQV9VSFBycjRySldXQ2NHVnZkejZrTUN5S25aZ2NlUQ?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Renforcer le droit de la concurrence et de la régulation économique outre-mer : publication de la loi &nbsp;&nbsp; Le Monde du Droit",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T06:00:57+00:00"
-  },
-  {
-    "title": "Le Conservatoire du littoral est tenu de respecter le régime des concessions de plage - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOVExyMzBZUkczdm0tYngxZ1hUVzQyeHFZVlhYQWZIZHpnUExGeVVtUGdlejB3dzJyX01TbEdGUzZBbmxSUHp6bE5GOTVTYUN6aFRsV3M5UU5JZUMwck8yYXZaSlFHNTJ6RVk3R1JBT1UydjlUeHRIbUlqRzJPQkR2MER6dkt0V0V5RTVHSy1LenFiV1ZWSEJJdnhVc2hGYVJJa19Id0MzZTdfNmh0OFZ0MlZlUF9lelVFZEx3dUdMZTB5S0dwSUttYy1FSTNTMi1lM2RqUUhEQWNrbHBWMHFEOHZwZ29wMWhrSlRF?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Le Conservatoire du littoral est tenu de respecter le régime des concessions de plage &nbsp;&nbsp; Le Monde du Droit",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T06:00:00+00:00"
-  },
-  {
-    "title": "White & Case, conseil d’Anthropic - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQRGhaY3BZZkh2akR0Q1I4TU02WnJXV2I4YjhETWhjbDNxYWd0dUFLRnhBZ1o2c3hocHI5MzZsMVVxYmQ3WVpsOHR3STVIU3dDUWs5VTZCMHdvc3k4STd6c3Z6bmJfcHh3eWtUV1Z2bGViU3A3R0tkcE9XZ0VrcUtNUHh1NA?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "White & Case, conseil d’Anthropic &nbsp;&nbsp; Le Monde du Droit",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T10:08:50+00:00"
-  },
-  {
-    "title": "CEDH : sanctions à effet dissuasif à l'égard des salariés grévistes - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOYUNhcEJpZ0xZUzYzSEVUdjJvMWIzUGI1ZVM2bm0wQzI0VFR0ZW40alNVN0hGOHhoRHZWb25KSEZqRG1XWUtFVmUtR3lKdmdsc3ZNT3RmemJfMkZ1aGVzaEdkWHJidUljM0JMYXI4Q0tDMksxRTVMRG5CS1JQMTgzcXB1Z3lwYkE1Mng3RHJuenQyc2djRHhXNVprWWhBYWVMeFpvbVZXZVo0dWtCZnViOUtFcDEybWVvRDFuR1NJRkl6RzN2NkJjdkhxZHJXOVJRdFVra0c2aVZNdUxXZzZ0VjNqODVUQQ?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "CEDH : sanctions à effet dissuasif à l'égard des salariés grévistes &nbsp;&nbsp; Le Monde du Droit",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T06:04:14+00:00"
-  },
-  {
-    "title": "Linklaters conseille Schneider Electric - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSzM4SWJIbllGYl83QnROeGRWMjRjNTIwcHg1Ny1pUWFiS2t1SmhJNmIzVE9WdXIzYTIySWVBUm5wcVVCb1V6ZWhlUDFhaC1JbWMyVXNZQzh5LTgwamJQajVCUTJVVnppNy11WU1uY0RoeDNOellINl9KaU84V3NzNDRvdFJlaXpHYXZNZzJSUmFRVzg?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Linklaters conseille Schneider Electric &nbsp;&nbsp; Le Monde du Droit",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T11:23:30+00:00"
-  },
-  {
-    "title": "Vefa : la consignation du solde du prix n'éteint pas le privilège du vendeur - Le Monde du Droit",
-    "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZUVxcWFMNm1MdGV1RzJsMkVIZWh3SzlydEViR0VDbno2ODVNQ04zR29LMi03VnNTOVY3dnAtTnR6V0R6NnVKcmNnREtqNmlfYnBoNnBxdXdUUFhVT1J2WEJJVnptWlhkalVNRkNORHpEQng4a0RGeUlvS3ZXS282WXpCcGtjeXppNUE3TGNEenFiem1tVGg2SnRJYkIwc05RM0VrdEJnZzlFUlZFMmIyYXowWjNRbHp1SngtUEtWYm56azRtQnZvdjlLb3lEZFg3aEVSZ2JYWWNDd2IxWXNUOFRsMGJWSHJPQ3B5WQ?oc=5",
-    "source": "Le Monde du Droit",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Vefa : la consignation du solde du prix n'éteint pas le privilège du vendeur &nbsp;&nbsp; Le Monde du Droit",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T06:00:00+00:00"
-  },
-  {
-    "title": "Intelligence artificielle dans le secteur public : comment sécuriser les achats et les usages de l’IA - Lefebvre Dalloz Compétences",
-    "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQc29mTWpRbWF2UzlqY0JCbVhfaWN0eWhXMWd2eGo2c3BrRDh6aFhwSkZYdnMwM3lDYjNLZHBtaEdaMXJqa3VBWVBxRTBBWktlTHlXRDZnS1NuNElEd1dOUUlkYmVOeGZzNGRnTktMVXZvcFRRWDJKeXdBZmpQM29WTWs2d2hFVDg3UGVwZlBkRnA3eGVfVjZURUdrTk91SEt6czhySE55LXhheFU3Tk5DaEF6MG5Rc21TYlJDQ3VraEhlSFM1MlBncVBLVDFHOTNKVkxuLVBoZXZqd2U2elE?oc=5",
-    "source": "Lefebvre Dalloz",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Intelligence artificielle dans le secteur public : comment sécuriser les achats et les usages de l’IA &nbsp;&nbsp; Lefebvre Dalloz Compétences",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T14:54:38+00:00"
-  },
-  {
-    "title": "Promesse synallagmatique de vente à durée déterminée : l’expiration du délai ne la rend pas caduque - Open Lefebvre Dalloz",
-    "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOWW9nYnRsZXFrUnFvY25ZSll4T2tsQzVoVEp0Vnp0dWhvRld5NG9nVjhSTThvNjRiM1BCZHJoNzBIMG9kRHZaWXY1VjIzQmg1SGw0SUp3anE2c1FZTkk4WDJTdW14THRvY1d4N0g3aHU5V2F0QVJQSWoxXzhtZ2lQTlRMQ3pGYkVBZWxySlUyNDY2UGRPVXhWVURucDFhOVl6c2tYMWdGSXk0eEN2eTVyYzhaQnF2X25KTkx0b1BDWUVtZXRGQlowMmdjRE85Z0lRLXhNYVhoRDBNM0pwSXRsSG51Z083S3lKUlY2NmxFeVpKdm1BTXk2SHlqUHJKaWFqZVRB?oc=5",
-    "source": "Lefebvre Dalloz",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Promesse synallagmatique de vente à durée déterminée : l’expiration du délai ne la rend pas caduque &nbsp;&nbsp; Open Lefebvre Dalloz",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T16:56:47+00:00"
-  },
-  {
-    "title": "CMS Francis Lefebvre conseille ARGAN dans le cadre de sa fusion avec Warehouses De Pauw (WDP) - CMS.law",
-    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOOS14WXVzU2dIX3lRSEJOQlVkWWo1NVB4VWcwT0c0cUVuNS1FLXBraEROSEhNSXY0YXlfaVFQeXg1eXRwY09tVl9yVlJPeW5GR19Od2tVUFdVMWNoSHhoamZpVTlPZ3BSYmlqelN3eXFReTlOdl9GU2xIX1BFUmdBVnR5MnlNYndqS0h6Q2NaTFNKLWRodTQ1VTBtbkExdjhXLWl6ZjludE4xdkFldWRHdEpoRno0eUtveHZiR1lGNG1Wem9HQVhraERZWQ?oc=5",
-    "source": "CMS Law",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "CMS Francis Lefebvre conseille ARGAN dans le cadre de sa fusion avec Warehouses De Pauw (WDP) &nbsp;&nbsp; CMS.law",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T13:38:15+00:00"
-  },
-  {
-    "title": "HATVP : vers un nouvel âge du contrôle déontologique ? - CMS.law",
-    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdDgzaHJoYm00SlJ6dWNaODd5YTNNMW5NazhmVk51ZnNmOFY1S3hnUDFIaXNZVHVidHp1WjZoNGlyWHhPUFVqUVVQbEdvMnlMUmNZU3d2VzNxUHlxckh1SjA3MHlVTmNRcGNlQW1ERGlYcms1cHBlbGZLM0pUOV9yVHhQT3REUjBFMTB6T29HUFY?oc=5",
-    "source": "CMS Law",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "HATVP : vers un nouvel âge du contrôle déontologique ? &nbsp;&nbsp; CMS.law",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T15:07:16+00:00"
-  },
-  {
-    "title": "Défaut de fourniture d’eau ordinaire : le restaurant d'altitude LA FOLIE DOUCE situé à MERIBEL LES ALLUES sanctionné de 10 000 euros d’amende - economie.gouv.fr",
-    "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOanBhTnhldzZoUG9uUVY0YVlGc3pkcEFPRU9VdUtyWjhKc0Q2T0Q4Y0tzcC05SVQwRE9oYVVPNGl3SmxJRVZZNnlQQVVoZWY3QWpsVFE3dUNfTWVHeUlOYWZsLWFuYlBjQ2Y4VXRhSklpSnB2empXUmp0ZGJZb2dnWEl2LUVMRl9nSlptUnl5LUNBRmRjSlVUaFVGYzZwOXhfMXlKV0pia0RaMWVzdUFxVm84eUtsWDB5LW9MemFaZUtqeDFjM19KREdsTTZ6TmFZVXlaYk0yQzFheEVvLUF1cmJudFc2cFlyNHhFeW8tbDlpUi1qZC12Zkd5WjBXLWpxTVFHaQ?oc=5",
-    "source": "DGCCRF",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Défaut de fourniture d’eau ordinaire : le restaurant d'altitude LA FOLIE DOUCE situé à MERIBEL LES ALLUES sanctionné de 10 000 euros d’amende &nbsp;&nbsp; economie.gouv.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T15:08:09+00:00"
-  },
-  {
-    "title": "Amende de 18 200 € prononcée à l'encontre du E.LECLERC, exploité par la SAS BELLEROCHE DISTRIBUTION, situé 1139 rue de Tarare à Gleize (69400) - economie.gouv.fr",
-    "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPWVFvaHFHQTd0QkVoeUIyYmxSdnlQc3JybUpROTVnMlFDWldDckFnbmJ0cVVYVGVBV0MyYTZuLWlDLXVsbkVCSUVtZHpkQ1pKYURnV0N3WjFPczkxbmk4ZlBaeTVudVl6OTBwaGRFNkE2RXh6WE03ZjRhRUthNVJpZTZmWloyOE1KRlV6LXplS1o2cFp6cjNrR1dUNzlvODNWWE5kaGMwaTk2aVlLUFRqcHM1UkkweERBS2prdVphSmRNTVhpelNOTE1BZ3VTdWlseGlJNUdCNHMyWThPMzhKLVhNMElWNVdyNi1GTnZhdDFxNFlNWm9qQjR1SV8ySnFVSTAtSHAzcFhIQQ?oc=5",
-    "source": "DGCCRF",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Amende de 18 200 € prononcée à l'encontre du E.LECLERC, exploité par la SAS BELLEROCHE DISTRIBUTION, situé 1139 rue de Tarare à Gleize (69400) &nbsp;&nbsp; economie.gouv.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T15:08:09+00:00"
-  },
-  {
-    "title": "La DGCCRF sanctionne une société pour manquements aux règles encadrant le parrainage lié aux services sur actifs numériques - economie.gouv.fr",
-    "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNbElMUFZCVGhfUXpBU1RvY0VRNFBFdTRRVW1JdVRjWXh1cC1rRUVnOVBzSGttVUR4MHdtTlh5T1JVN3RfUHVHcWVMbzY3X1YyeWR5NHZxMm9BeEUzREpkUi1TWUg1Nko0YjRQdjRZeGRQV3pmczEwZVhxbzZHeEh6OTEyZkZ5MmFoS1NaaGQ2VEFEenlyS0lSbnB3NmFhQy1NWjkybkdSTTgyZEZxUE9VTU5DcDdGYlZwZFQ3elpDa0ZtNW44dUZ4cm5ReDAyR3FTWkhINTFiQ0NOY0V6bDY2XzM4YzNrTzZibXZEYXQ5WFptR1JLcjY4T2J2SzZDTVhhN2hFUg?oc=5",
-    "source": "DGCCRF",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "La DGCCRF sanctionne une société pour manquements aux règles encadrant le parrainage lié aux services sur actifs numériques &nbsp;&nbsp; economie.gouv.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T09:23:01+00:00"
-  },
-  {
-    "title": "Transport routier de marchandises (TRM) : la DGCCRF publie un guide pédagogique sur la mise en œuvre de l’indexation énergie - economie.gouv.fr",
-    "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQblp2ODJ4YWwzTGFNOGlVczV4YjBfSWltSVFZU2pzRzdZWmNzZjVkQ1hNWnU2bGozVzRLUFBGcFlPbGs4OUxLUC04UFJYNEFyWk1EakRxd1RuME51bVBUOUVCSlpOX3E2bTgzWE5kd2QzNVZvOUZyTGFjVV8zbEZtLVROQkFRVFYya3ViVTRTWlM5UVFlWFEtU3lvLUotN3BaRmc3R09rZ20tQlBMNm1uaHpqS1c5STVPaHBiV19MTUNFUHhENUNJdmRvSk1qUDNZZndzc1pncEJEVUNVVmtDR01nb0M0bXhmS2VtOVBQS0VOZ1NlbzVSRWxlUWd0MzFxd0NSaA?oc=5",
-    "source": "DGCCRF",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Transport routier de marchandises (TRM) : la DGCCRF publie un guide pédagogique sur la mise en œuvre de l’indexation énergie &nbsp;&nbsp; economie.gouv.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T13:41:50+00:00"
-  },
-  {
-    "title": "Amende de 40 200 € à l'encontre de l'hypermarché E.LECLERC de SAINT DIZIER (52100) pour défaut d'affichage des prix. - economie.gouv.fr",
-    "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNNEdrTWxLcnMwUzhjYlJZMUFqTGhNNkJ1ZkU0S0o1RUxDOTYxNEhwZF9mM3hUUHRvTk95ZzZiZXBwODFrT1hIa1pnTUZtVEF1dlRvd1l2QXpzVFE5TTJlNURYeDlUVDcwYlJ6SzdGY19wV042MWdVQU04TkpPWXFkZW5adlNZT2N5RnMwdE4yOWlSdFhLdndIaFZZMnE1REw1dFhvcThXNTFtd1JvOXJsVTZGR3pMZW8wQVRNOG5NOWxoUmFEVzJhTnhQVHl4TEdpNFBrb1pCTzllbDN3T1o4U1BFX1VrVzFBZ0c4aFdGZExsM3dxR1F5S3phT09teWlf?oc=5",
-    "source": "DGCCRF",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Amende de 40 200 € à l'encontre de l'hypermarché E.LECLERC de SAINT DIZIER (52100) pour défaut d'affichage des prix. &nbsp;&nbsp; economie.gouv.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-27T16:17:52+00:00"
-  },
-  {
-    "title": "Sécurité des produits : les bons réflexes pour acheter vos cadeaux avant les fêtes - economie.gouv.fr",
-    "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNRFJVcEhXN0xNSlN5bng4U3E5R0NXRUEwVGd2WGZpZlFWcDFMSFJwbVRjN09OVkJpUlNNN284RTBRbnd6aTFvbTJyWk50dVBKSF9nUEtUOFVxbUFNQ20za29RMzBhNWFkdFg4QjVyMDlRM253ZTRWZzh4enpaWkp6TGtIRy1nYjgwM0hRWjRkeTdjZnVqOHJ4eDFqdkllbV9yUHNJWnBPZDEzSllKeW9PcVphQ00zQUJUWS1kOVhmdWJJZFRIMUpscEhYMmZWek0?oc=5",
-    "source": "DGCCRF",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Sécurité des produits : les bons réflexes pour acheter vos cadeaux avant les fêtes &nbsp;&nbsp; economie.gouv.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T17:18:59+00:00"
-  },
-  {
-    "title": "Reprise par les distributeurs des équipements usagés, interdictions de plastiques à usage unique : la DGCCRF conjugue protection des consommateurs et prévention des déchets - economie.gouv.fr",
-    "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPdkl6SmFCdlpwRGs2WUw5Wm16Y2VySjdlOHo5OUlaRzlNSnpNVllxbFBTY1ZWV1BIUlh1MzRNSG5GUm9Cc3pKcUJpWE5FbExFbmhLODlYdV8wMHpCZFU3X19oRVdSZ2xDbE9Pc0k0OVIzeDB6VXNKYUFPYTRWdFZiUTRBSjdBdHlEU05Kb3JmU3E5Z25XWlAwRlRKOHA1eGd1eHZnNUMwWDV1Q2ViTG5MYVpEeFF2WE0tQzZHTDFvY3FyaEdWTlFhZ3VMcVQyTjZmRk5hWWhQM1ZtWjhwREVJbmhBc3pjT3BPS0tQRTRUMzlxSUN1dS1YNkFvbHhBaTZiZWp3?oc=5",
-    "source": "DGCCRF",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Reprise par les distributeurs des équipements usagés, interdictions de plastiques à usage unique : la DGCCRF conjugue protection des consommateurs et prévention des déchets &nbsp;&nbsp; economie.gouv.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T10:32:55+00:00"
-  },
-  {
-    "title": "Tous nos articles dans la Jour : novembre 30, 2026 - Haas Avocats",
-    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB3eEpqY0FFTHpYdVBTYmw0cktxSi1ESFR6TFByMU5fTWZpTlZTUGFxdVhNOFI3eWppTTJmOWw5TWtFa2doWjJ3UGNJNmlGUklaaVE?oc=5",
-    "source": "HAAS Avocats",
-    "category": "PDP",
-    "impact": "INFORMATIF",
-    "summary": "Tous nos articles dans la Jour : novembre 30, 2026 &nbsp;&nbsp; Haas Avocats",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T12:21:30+00:00"
   }
 ]
