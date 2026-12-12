@@ -15,6 +15,7 @@ DB_PATH = "veille_history_v2.db"
 PWA_JSON_PATH = "docs/v2/articles.json"
 MAX_CANDIDATES_PER_RUN = 60
 BATCH_SIZE = 25
+MAX_PER_SOURCE = 8
 
 OFFICIAL_SOURCES = {
     "Légifrance JORF",
@@ -43,11 +44,13 @@ VALID_CATEGORIES = {
 
 IMPACT_PRIORITY = {"CRITIQUE": 1, "IMPORTANT": 2, "INFORMATIF": 3}
 
+# Appliqué au titre seul, sur des mots entiers, pour ne pas écarter un sujet de fond
 NOISE_KEYWORDS = [
-    "webinaire", "webinar", "colloque", "symposium", "replay",
-    "offre d'emploi", "recrutement", "petit-dejeuner", "petit dejeuner",
+    "webinaire", "webinar", "colloque", "symposium",
+    "offre d'emploi", "petit-dejeuner", "petit dejeuner",
     "salon professionnel", "conference annuelle", "matinale juridique"
 ]
+NOISE_PATTERN = re.compile(r"\b(?:" + "|".join(re.escape(k) for k in NOISE_KEYWORDS) + r")s?\b")
 
 ACTIVE_GEMINI_ENDPOINT = None
 
@@ -132,9 +135,8 @@ def normalize_text(text):
     ascii_str = "".join(c for c in nfkd if not unicodedata.combining(c)).lower()
     return re.sub(r"\s+", " ", ascii_str).strip()
 
-def is_noise_article(title, summary):
-    haystack = normalize_text(f"{title} {summary[:250]}")
-    return any(kw in haystack for kw in NOISE_KEYWORDS)
+def is_noise_article(title):
+    return NOISE_PATTERN.search(normalize_text(title).replace("\u2019", "'")) is not None
 
 def load_sources():
     sources = []
@@ -156,6 +158,23 @@ def load_sources():
 # 4. COLLECTE DES CANDIDATS (7 JOURS)
 # ==========================================
 
+def balance_candidates(candidates, limit):
+    """Un article par source à tour de rôle, sources officielles en premier.
+    Les articles non retenus ne sont pas marqués vus : ils repassent à la prochaine exécution."""
+    by_source = {}
+    for item in candidates:
+        by_source.setdefault(item["source"], []).append(item)
+    queues = sorted(by_source.values(), key=lambda q: q[0]["source"] not in OFFICIAL_SOURCES)
+
+    selected = []
+    for rank in range(max((len(q) for q in queues), default=0)):
+        for queue in queues:
+            if rank < len(queue) and len(selected) < limit:
+                selected.append(queue[rank])
+    if len(candidates) > len(selected):
+        print(f"⏹️ {len(candidates) - len(selected)} article(s) reporté(s) (plafond de {limit}).", flush=True)
+    return selected
+
 def collect_candidates():
     sources = load_sources()
     candidates = []
@@ -165,18 +184,15 @@ def collect_candidates():
     noise_skipped = 0
 
     for s in sources:
-        if len(candidates) >= MAX_CANDIDATES_PER_RUN:
-            print(f"⏹️ Plafond de {MAX_CANDIDATES_PER_RUN} candidats atteint pour cette passe.", flush=True)
-            break
-
         print(f"Scrutage : {s['source']}...", flush=True)
+        source_count = 0
         try:
             resp = requests.get(s["url"], headers=rss_headers, timeout=15)
             resp.raise_for_status()
             feed = feedparser.parse(resp.content)
 
             for entry in feed.entries:
-                if len(candidates) >= MAX_CANDIDATES_PER_RUN:
+                if source_count >= MAX_PER_SOURCE:
                     break
 
                 link = getattr(entry, "link", None)
@@ -203,12 +219,13 @@ def collect_candidates():
                     except Exception:
                         pass
 
-                if is_noise_article(title, summary_raw):
+                if is_noise_article(title):
                     mark_article_seen(link, title, pub_date_raw)
                     noise_skipped += 1
                     continue
 
                 seen_in_run.add(link)
+                source_count += 1
                 candidates.append({
                     "title": title,
                     "link": link,
@@ -225,7 +242,7 @@ def collect_candidates():
     if noise_skipped > 0:
         print(f"🧹 {noise_skipped} annonce(s) événementielle(s) écartée(s).", flush=True)
 
-    return candidates
+    return balance_candidates(candidates, MAX_CANDIDATES_PER_RUN)
 
 # ==========================================
 # 5. ANALYSE GLOBALE PAR LOT & REGROUPEMENT SÉMANTIQUE
@@ -336,6 +353,8 @@ LISTE DES PUBLICATIONS :
 def process_candidates(candidates):
     """Découpe les candidats en lots et construit les objets finaux."""
     final_articles = []
+    unanalyzed = []
+    rejected_links = set()
 
     for start in range(0, len(candidates), BATCH_SIZE):
         batch = candidates[start:start + BATCH_SIZE]
@@ -361,6 +380,7 @@ def process_candidates(candidates):
                     handled_indices.add(i)
 
                 if sujet.get("pertinent") is False:
+                    rejected_links.update(batch[i]["link"] for i in valid_indices)
                     print(f"   ↳ [Écarté par IA] {batch[valid_indices[0]]['title'][:55]}...", flush=True)
                     continue
 
@@ -405,6 +425,7 @@ def process_candidates(candidates):
         # Filet de sécurité pour tout article non couvert en cas d'erreur sur le lot
         for idx, item in enumerate(batch):
             if idx not in handled_indices:
+                unanalyzed.append(item)
                 fallback_cat = item["default_category"] if item["default_category"] in VALID_CATEGORIES else "AUTRE"
                 final_articles.append({
                     "title": item["title"],
@@ -413,6 +434,7 @@ def process_candidates(candidates):
                     "category": fallback_cat,
                     "impact": "INFORMATIF",
                     "summary": item["summary_raw"][:280],
+                    "non_analyse": True,
                     "action_requise": "",
                     "echeance": "",
                     "cible": "",
@@ -420,20 +442,23 @@ def process_candidates(candidates):
                 })
 
         # Enregistrement dans la base SQLite V2
+        # Un article non analysé reste "non vu" : il sera repris à la prochaine exécution
+        pending = {item["link"] for item in unanalyzed}
         for item in batch:
-            mark_article_seen(item["link"], item["title"], item["pub_date_raw"])
+            if item["link"] not in pending:
+                mark_article_seen(item["link"], item["title"], item["pub_date_raw"])
 
         if start + BATCH_SIZE < len(candidates):
             time.sleep(5)
 
     final_articles.sort(key=lambda x: IMPACT_PRIORITY.get(x.get("impact", "INFORMATIF"), 3))
-    return final_articles
+    return final_articles, unanalyzed, rejected_links
 
 # ==========================================
 # 6. EXPORT JSON POUR LE SITE V2
 # ==========================================
 
-def export_to_pwa_json(new_articles, json_path=PWA_JSON_PATH, max_items=200):
+def export_to_pwa_json(new_articles, json_path=PWA_JSON_PATH, max_items=200, rejected_links=()):
     os.makedirs(os.path.dirname(json_path), exist_ok=True)
     existing = []
     if os.path.exists(json_path):
@@ -448,6 +473,7 @@ def export_to_pwa_json(new_articles, json_path=PWA_JSON_PATH, max_items=200):
         for rel in art.get("related_sources", []):
             seen_links.add(rel["link"])
 
+    seen_links.update(rejected_links)
     merged = new_articles + [art for art in existing if art.get("link") not in seen_links]
 
     with open(json_path, "w", encoding="utf-8") as f:
@@ -469,13 +495,15 @@ def main():
         return
 
     print(f"📦 {len(candidates)} candidat(s) collecté(s). Lancement de l'analyse par lot...", flush=True)
-    articles = process_candidates(candidates)
+    articles, unanalyzed, rejected_links = process_candidates(candidates)
 
-    if not articles:
+    if not articles and not rejected_links:
         print("Aucun sujet pertinent retenu après filtrage IA.", flush=True)
         return
 
-    export_to_pwa_json(articles)
+    export_to_pwa_json(articles, rejected_links=rejected_links)
+    if unanalyzed:
+        print(f"⚠️ {len(unanalyzed)} publication(s) non analysée(s), reprises à la prochaine exécution.", flush=True)
     print(f"🎯 Terminé : {len(articles)} sujet(s) publiés sur la V2.", flush=True)
 
 if __name__ == "__main__":
