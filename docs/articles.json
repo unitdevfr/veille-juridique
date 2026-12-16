@@ -1,5 +1,158 @@
 [
   {
+    "title": "Vulnérabilité dans Microsoft Windows (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1722/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "CRITIQUE",
+    "summary": "Vulnérabilité CVE-2026-105519 dans Microsoft Windows activement exploitée permettant l'exécution de code à distance.",
+    "action_requise": "Déployer les correctifs de sécurité Microsoft en urgence sur l'ensemble du parc Windows.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00"
+  },
+  {
+    "title": "EDPB adopts opinion on processing of personal data about criminal offences and approves French DPA “GDPR processor” certification criteria as European data protection seal",
+    "link": "https://www.edpb.europa.eu/news/edpb-adopts-opinion-on-processing-of-personal-data-about-criminal-offences-and-approves-french_en",
+    "source": "EDPB (Comité Européen Data)",
+    "category": "PDP",
+    "impact": "IMPORTANT",
+    "summary": "L'EDPB a adopté un avis sur l'article 10 du RGPD concernant le traitement des données relatives aux infractions pénales et a validé des critères de certification pour les sous-traitants.",
+    "action_requise": "Vérifier la conformité des processus de traitement des données pénales et évaluer l'intérêt de la certification pour les activités de sous-traitance.",
+    "echeance": "",
+    "cible": "DPO",
+    "pub_date": "2026-12-16T12:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans les produits Microsoft (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1732/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Découverte de multiples vulnérabilités dans les produits Microsoft, incluant des risques d'élévation de privilèges et de contournement de sécurité.",
+    "action_requise": "Appliquer les correctifs de sécurité Microsoft dès que possible sur l'ensemble du parc informatique.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "ANSSI (CERT-FR)",
+        "title": "Multiples vulnérabilités dans Microsoft Windows (11 décembre 2026)",
+        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1731/"
+      }
+    ]
+  },
+  {
+    "title": "Multiples vulnérabilités dans Siemens Desigo CC (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1723/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Vulnérabilités critiques dans Siemens Desigo CC permettant l'exécution de code à distance et l'exfiltration de données.",
+    "action_requise": "Identifier les instances de Siemens Desigo CC et appliquer les mises à jour correctives immédiatement.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Samba (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1727/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Vulnérabilités dans Samba permettant l'exécution de code à distance et le déni de service.",
+    "action_requise": "Mettre à jour les serveurs Samba vers les versions corrigées pour prévenir toute exploitation.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans les produits IBM (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1736/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Découverte de vulnérabilités critiques dans les produits IBM permettant l'exécution de code à distance.",
+    "action_requise": "Vérifier le parc applicatif IBM et appliquer les correctifs de sécurité disponibles.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00"
+  },
+  {
+    "title": "CELEX:32026D2785: Décision (PESC) 2026/2785 du Conseil du 14 décembre 2026 modifiant la décision 2014/145/PESC concernant des mesures restrictives eu égard aux actions compromettant ou menaçant l’intégrité territoriale, la souveraineté et l’indépendance de l’Ukraine",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2785",
+    "source": "EUR-Lex Actualités",
+    "category": "INSTITUTIONNEL",
+    "impact": "IMPORTANT",
+    "summary": "Mise à jour des mesures restrictives européennes (sanctions) liées à l'Ukraine et aux menaces extérieures.",
+    "action_requise": "Vérifier la conformité des partenaires et clients avec les nouvelles listes de sanctions.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-14T23:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026R2796: Règlement (PESC) 2026/2796 du Conseil du 14 décembre 2026 concernant des mesures restrictives en vue de lutter contre les menaces graves que constituent certaines actions ou politiques organisées ayant leur origine à l’extérieur de l’Union européenne",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2796"
+      }
+    ]
+  },
+  {
+    "title": "Multiples vulnérabilités dans PostgreSQL (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1728/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Vulnérabilités dans PostgreSQL pouvant mener à une élévation de privilèges.",
+    "action_requise": "Auditer les instances PostgreSQL et mettre à jour vers les versions sécurisées.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans le noyau Linux de Red Hat (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1735/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Vulnérabilités dans le noyau Linux de Red Hat permettant l'exécution de code à distance.",
+    "action_requise": "Mettre à jour les systèmes Red Hat concernés par les correctifs du noyau.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00"
+  },
+  {
+    "title": "Anti-pollution hair care: How robust testing substantiates protection claims",
+    "link": "https://www.cosmeticsbusiness.com/anti-pollution-hair-care-robust-testing-substantiates-protection-claims",
+    "source": "Cosmetics Business",
+    "category": "COSMETIQUE",
+    "impact": "IMPORTANT",
+    "summary": "Importance croissante de la robustesse des preuves scientifiques pour les allégations anti-pollution.",
+    "action_requise": "Revoir les dossiers de preuves des allégations marketing pour conformité réglementaire.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-16T10:21:00+00:00"
+  },
+  {
+    "title": "Financement de la sécurité sociale pour 2027 - texte N° 281",
+    "link": "http://www.senat.fr/leg/pjl26-281.html",
+    "source": "Sénat - Textes récents",
+    "category": "INSTITUTIONNEL",
+    "impact": "INFORMATIF",
+    "summary": "Dépôt des projets de loi de finances et de financement de la sécurité sociale pour 2027. Ces textes définissent les orientations budgétaires et sociales de l'État pour l'année à venir.",
+    "action_requise": "Surveiller les mesures fiscales et sociales impactant la masse salariale et la fiscalité d'entreprise.",
+    "echeance": "",
+    "cible": "Direction",
+    "pub_date": "2026-12-16T14:40:17+00:00",
+    "related_sources": [
+      {
+        "source": "Sénat - Textes récents",
+        "title": "Budget 2027 - texte N° 283",
+        "link": "http://www.senat.fr/leg/pjl26-283.html"
+      }
+    ]
+  },
+  {
     "title": "Vulnérabilité dans Cisco Secure Email Gateway (10 décembre 2026)",
     "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1719/",
     "source": "ANSSI (CERT-FR)",
@@ -2399,137 +2552,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-12-02T12:12:00+00:00"
-  },
-  {
-    "title": "Vieve’s holiday pop-up to land in three Scottish cities",
-    "link": "https://www.cosmeticsbusiness.com/vieve-holiday-pop-up-lands-in-scotland",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "Scottish make-up brand Vieve is heading to its home turf this holiday season, bringing its festive pop-up to Aberdeen, Inverness and Livingston throughout December",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T12:11:00+00:00"
-  },
-  {
-    "title": "RDG Scotland launches inaugural Scottish Cosmetic Innovation Showcase",
-    "link": "https://www.cosmeticsbusiness.com/rdg-scotland-launches-inaugural-scottish-cosmetic-innovation-showcase",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "The Society for Cosmetic Science (SCS) UK & Ireland will hold its inaugural Scottish Cosmetic Innovation Showcase at the stunning Royal College in Glasgow on 22nd April 2027",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T12:02:00+00:00"
-  },
-  {
-    "title": "L'Oréal CFO on Armani: Italian luxury fashion house must keep 'independence’",
-    "link": "https://www.cosmeticsbusiness.com/l-or%C3%A9al-cfo-on-armani-must-keep-independence",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "Giorgio Armani, the fashion designer who passed away in September 2025 aged 91, had named L'Oréal, LVMH and eyewear company EssilorLuxottica as preferred buyers of the stake in the Italian fashion house. L’Oréal’s CFO has said that Armani’s autonomy must be maintained",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T12:00:00+00:00"
-  },
-  {
-    "title": "SAS KER KIBELL - cosmed.fr",
-    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBJVmxVVFJDSklZRGZUSEowNUpHdkE4cmMycTJENG5SaUhvQjI2bGJFSEJaUzREaEZ3LUpaU09DU0NnVFA4alR4UEx1bi1FanNNWUp6amZNWURRUQ?oc=5",
-    "source": "COSMED",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "SAS KER KIBELL &nbsp;&nbsp; cosmed.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T14:33:43+00:00"
-  },
-  {
-    "title": "AT/MP : quel impact de la réforme de l’incapacité permanente sur la tarification ? - Open Lefebvre Dalloz",
-    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQQncyUU1XcjVaNEkxLW9KM0pZMlYzRHN1US1MTnlGbGxhazh4UUZCWjFwZUU4cVFDaFdCc0lWc01HTjhtVnNBTWdOTGlxMkFFMWhsdkxxSnZKWWk0QlllLVFPOWtXWHZNNFVZZ21WUmxEWU1PamV1cFE5bDJkN1Y5RlZEc1NFSFFNRlRVZWxfbmJrOXVhODUwdHhreGl5SXhjMklRTXlTS01sMV9Ob084NUMyb2RmSWdpMDZ5RDdNcjQ1ZUEwVmpDeGZXUWdXSDdlQ1ZaOGtYMjBFX3pSQk0teXVtUQ?oc=5",
-    "source": "Lefebvre Dalloz",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "AT/MP : quel impact de la réforme de l’incapacité permanente sur la tarification ? &nbsp;&nbsp; Open Lefebvre Dalloz",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T16:31:18+00:00"
-  },
-  {
-    "title": "Employeurs, qu'avez-vous manqué en novembre 2026 ? Le point sur les nouvelles réformes - Juritravail",
-    "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaFNsaHZHWXc3eGFRQmhoRWxZR3kyaEQ4TGNITTlDb1ZVbVc4ZHFwZVJkb2F6WXJNT0UzelBCQ21lTURQZEdpbk9ZVXZwM3hYZHBFbFlaSkVESWNwY0tOQ09uQjZ4T3A2cGIya1pDZEVoTXJNd0xsbG9meVNXcUtlNGRBRkc0a1EzZHlQSUx6b3dLYm44WjVsUFhsdVhrcmlmc0tlandlQWFDLS1wZk9HTGlpU2Rab1RKQzFvZTlIbnFGRTJ5T0ZPRDBB?oc=5",
-    "source": "Juritravail",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Employeurs, qu'avez-vous manqué en novembre 2026 ? Le point sur les nouvelles réformes &nbsp;&nbsp; Juritravail",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T10:42:19+00:00"
-  },
-  {
-    "title": "Barème de capitalisation : comment les pertes futures d'un salariés accidenté sont converties en capital ? - Juritravail",
-    "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQbmhJYjdBN2IwME5OM1MwYk9YSjQ5NkRqWXhWUlRkR3FReTZjTm8yajR5N0xWZUpINHRXMUhPWGxyVGhXbnJEYTFzUzlSLWh5bmxRUUFpM1ItVUFUWDJIWlF0UGotdDhLZVNPdlBYUHBoQ01EaVgyWmFSQ2NYVGNBWUFVYjlCaHFnVzdPcVNPN0JsWmp5NW1LaXZWMjczTVdsSHA4RlZKbW1QUWVBNjZSYjFiTjMyNVU2N2ZPd1J6N3dXSUxuQTBnWDJKeU5DUDlMOHZIcEhQdkdVZV94bFBNRzJn?oc=5",
-    "source": "Juritravail",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Barème de capitalisation : comment les pertes futures d'un salariés accidenté sont converties en capital ? &nbsp;&nbsp; Juritravail",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T08:38:00+00:00"
-  },
-  {
-    "title": "Présence de distributeurs automatiques de billets dans les communes - texte N° 207",
-    "link": "http://www.senat.fr/leg/ppl26-207.html",
-    "source": "Sénat - Textes récents",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Proposition de loi relative à la présence de distributeurs automatiques de billets dans les communes : texte N° 207 résultat des travaux de la commission le 1er décembre 2026",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T02:03:42+00:00"
-  },
-  {
-    "title": "Pension alimentaire - texte N° 204",
-    "link": "http://www.senat.fr/leg/ppl26-204.html",
-    "source": "Sénat - Textes récents",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Proposition de loi relative à la charge fiscale de la pension alimentaire : texte N° 204 résultat des travaux de la commission le 1er décembre 2026",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T16:48:01+00:00"
-  },
-  {
-    "title": "Sécuriser l'action des décideurs publics - texte N° 199",
-    "link": "http://www.senat.fr/leg/ppl26-199.html",
-    "source": "Sénat - Textes récents",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Proposition de loi visant à sécuriser l'action des décideurs publics : texte N° 199 de M. Hervé MARSEILLE, déposé au Sénat le 26 novembre 2026",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T14:41:57+00:00"
-  },
-  {
-    "title": "Pérénniser la gestion décentralisée des fonds européens pour 2028-2034 - texte N° 191",
-    "link": "http://www.senat.fr/leg/ppl26-191.html",
-    "source": "Sénat - Textes récents",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Proposition de loi visant à assurer la pérennité d'une gestion décentralisée des fonds européens pour la période de programmation 2028-2034 : texte N° 191 de M. Renaud MUSELIER, déposé au Sénat le 24 novembre 2026",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T14:41:57+00:00"
   }
 ]
