@@ -1,5 +1,120 @@
 [
   {
+    "title": "Vulnérabilité dans Cisco Secure Email Gateway (10 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1719/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "CRITIQUE",
+    "summary": "Vulnérabilité activement exploitée dans Cisco Secure Email Gateway permettant l'exécution de code à distance.",
+    "action_requise": "Mettre à jour immédiatement les équipements Cisco et rechercher les indicateurs de compromission.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-10T00:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans Cisco Secure Email Gateway (10 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "CRITIQUE",
+    "summary": "Vulnérabilité critique (CVE-2026-131530) dans Cisco Secure Email Gateway permettant l'exécution de code arbitraire à distance avec les droits root.",
+    "action_requise": "Appliquer immédiatement les correctifs de sécurité Cisco ou isoler les passerelles exposées.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-10T00:00:00+00:00"
+  },
+  {
+    "title": "Medical student fined EUR 20 000 for unlawful processing of health data and failure to respond to an access request",
+    "link": "https://www.edpb.europa.eu/news/medical-student-fined-eur-20-000-for-unlawful-processing-of-health-data-and-failure-to-respond_en",
+    "source": "EDPB (Comité Européen Data)",
+    "category": "PDP",
+    "impact": "IMPORTANT",
+    "summary": "Sanction de 20 000 EUR infligée à un étudiant en médecine pour traitement illicite de données de santé et non-réponse à une demande d'accès.",
+    "action_requise": "Vérifier la procédure de traitement des demandes d'exercice des droits (DSAR).",
+    "echeance": "20 octobre 2026",
+    "cible": "DPO",
+    "pub_date": "2026-12-15T12:00:00+00:00"
+  },
+  {
+    "title": "noyb takes Luxembourgish and Austrian DPAs to court for shielding Amazon",
+    "link": "https://noyb.eu/en/noyb-takes-luxembourgish-and-austrian-dpas-court-shielding-amazon",
+    "source": "NOYB",
+    "category": "PDP",
+    "impact": "IMPORTANT",
+    "summary": "Contentieux initié par NOYB contre les autorités de protection des données luxembourgeoise et autrichienne concernant la gestion des droits d'accès (Art. 15 RGPD).",
+    "action_requise": "Surveiller l'évolution jurisprudentielle sur les délais de traitement des plaintes.",
+    "echeance": "",
+    "cible": "DPO",
+    "pub_date": "2026-12-15T06:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Apache HTTP Server (10 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1714/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Découverte de vulnérabilités critiques dans Apache HTTP Server permettant l'exécution de code à distance.",
+    "action_requise": "Appliquer les correctifs de sécurité fournis par l'éditeur.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-10T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans LibreNMS (10 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1715/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Vulnérabilités dans LibreNMS exposant la confidentialité des données et permettant des injections XSS.",
+    "action_requise": "Mettre à jour l'instance LibreNMS vers la version corrigée.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-10T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Traefik (10 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1717/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Vulnérabilités dans Traefik permettant un contournement de la politique de sécurité.",
+    "action_requise": "Auditer la configuration et appliquer les correctifs de sécurité.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-10T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Xen (10 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1713/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Découverte de multiples vulnérabilités dans l'hyperviseur Xen pouvant mener à une élévation de privilèges ou un déni de service.",
+    "action_requise": "Vérifier les versions de Xen déployées et appliquer les correctifs de sécurité fournis par l'éditeur.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-10T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans le noyau Linux d'Ubuntu (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1733/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Vulnérabilités dans les noyaux Linux de Debian et Ubuntu exposant les systèmes à des risques d'élévation de privilèges et d'exécution de code.",
+    "action_requise": "Mettre à jour les noyaux Linux sur les serveurs et postes de travail concernés.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "ANSSI (CERT-FR)",
+        "title": "Multiples vulnérabilités dans le noyau Linux de Debian (11 décembre 2026)",
+        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1725/"
+      }
+    ]
+  },
+  {
     "title": "Multiples vulnérabilités dans les produits Ivanti (09 décembre 2026)",
     "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1704/",
     "source": "ANSSI (CERT-FR)",
@@ -2416,113 +2531,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-12-01T14:41:57+00:00"
-  },
-  {
-    "title": "La société TDS FRANCE (titresdesejour.fr) enjointe de cesser ses pratiques commerciales trompeuses - economie.gouv.fr",
-    "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNVUdxbXludVhMNFJTSFVWUWhKbGlBWThFTmdmSVNwWVV2UWtwVHlMNVNLZVR1WGxsMC1rVVVXel9xLVJjaUpLdFlFd3JKYjRBWlNLUlViVDIxelJGOWhENzJVQXFqUGZmTWdlbkZJSEZSV0ZOaGdwNm9fSWdaUEFZbE9lbk5RMFc0SXJQYTlKbkV2OEk4aGpjZmxUYTJfSzFXVEFtaUtmQzZFV0U3ak9Ra09yN09TOC05SUs2OE9OS1FSdFVaM2lwVkszYUx2bXN5QUtTdy1FV1c5NnE0bTdXSEhvaDFUQ0FDS251dTMyZHB6aEMtYl9hdmNFeDVBeWF3eEdTT2tTX1Q?oc=5",
-    "source": "DGCCRF",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "La société TDS FRANCE (titresdesejour.fr) enjointe de cesser ses pratiques commerciales trompeuses &nbsp;&nbsp; economie.gouv.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T09:32:38+00:00"
-  },
-  {
-    "title": "CELEX:32024L1640R(04)",
-    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32024L1640R(04)",
-    "source": "EUR-Lex Actualités",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Le rectificatif ne concerne pas la version française.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T23:00:00+00:00"
-  },
-  {
-    "title": "CELEX:32014R0536R(16)",
-    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32014R0536R(16)",
-    "source": "EUR-Lex Actualités",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Le rectificatif ne concerne pas la version française.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T23:00:00+00:00"
-  },
-  {
-    "title": "CELEX:32026D0569: Décision (UE) 2026/569 du Conseil du 19 novembre 2026 concernant les règles de sécurité aux fins de la protection des informations classifiées de l’Union européenne et abrogeant la décision 2013/488/UE",
-    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D0569",
-    "source": "EUR-Lex Actualités",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T23:00:00+00:00"
-  },
-  {
-    "title": "CELEX:32000L0014R(03)",
-    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32000L0014R(03)",
-    "source": "EUR-Lex Actualités",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Le rectificatif ne concerne pas la version française.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T23:00:00+00:00"
-  },
-  {
-    "title": "CELEX:32026D2664: Décision (PESC) 2026/2664 du Conseil du 1er décembre 2026 modifiant la décision (PESC) 2020/1999 concernant des mesures restrictives en réaction aux graves violations des droits de l’homme et aux graves atteintes à ces droits",
-    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2664",
-    "source": "EUR-Lex Actualités",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T23:00:00+00:00"
-  },
-  {
-    "title": "CELEX:32026R2665: Règlement d’exécution (UE) 2026/2665 du Conseil du 1er décembre 2026 mettant en œuvre le règlement (UE) 2020/1998 concernant des mesures restrictives en réaction aux graves violations des droits de l’homme et aux graves atteintes à ces droits",
-    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2665",
-    "source": "EUR-Lex Actualités",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T23:00:00+00:00"
-  },
-  {
-    "title": "CELEX:32022L2380R(02)",
-    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32022L2380R(02)",
-    "source": "EUR-Lex Actualités",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Le rectificatif ne concerne pas la version française.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T23:00:00+00:00"
-  },
-  {
-    "title": "CELEX:31994R2965R(01)",
-    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:31994R2965R(01)",
-    "source": "EUR-Lex Actualités",
-    "category": "INSTITUTIONNEL",
-    "impact": "INFORMATIF",
-    "summary": "Le rectificatif ne concerne pas la version française.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T23:00:00+00:00"
   }
 ]
