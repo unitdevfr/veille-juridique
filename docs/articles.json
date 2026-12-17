@@ -1,5 +1,132 @@
 [
   {
+    "title": "Multiples vulnérabilités dans les produits Citrix (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1724/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "CRITIQUE",
+    "summary": "Vulnérabilités critiques dans les produits Citrix permettant l'exécution de code arbitraire à distance (RCE).",
+    "action_requise": "Appliquer les correctifs de sécurité en urgence sur les infrastructures Citrix.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans GitLab (15 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1738/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "CRITIQUE",
+    "summary": "Vulnérabilité critique dans GitLab permettant une exécution de code arbitraire à distance (RCE).",
+    "action_requise": "Appliquer immédiatement les correctifs de sécurité sur les instances GitLab exposées.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-15T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans le noyau Linux de SUSE (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1734/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Découverte de vulnérabilités dans les noyaux Linux (Debian LTS et SUSE) permettant une élévation de privilèges et une atteinte à la confidentialité des données.",
+    "action_requise": "Appliquer les correctifs de sécurité fournis par les éditeurs respectifs.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "ANSSI (CERT-FR)",
+        "title": "Multiples vulnérabilités dans le noyau Linux de Debian LTS (11 décembre 2026)",
+        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1726/"
+      }
+    ]
+  },
+  {
+    "title": "CELEX:32026R2829: Règlement d’exécution (UE) 2026/2829 du Conseil du 17 décembre 2026 mettant en œuvre le règlement (UE) n° 269/2014 concernant des mesures restrictives eu égard aux actions compromettant ou menaçant l’intégrité territoriale, la souveraineté et l’indépendance de l’Ukraine",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2829",
+    "source": "EUR-Lex Actualités",
+    "category": "INSTITUTIONNEL",
+    "impact": "IMPORTANT",
+    "summary": "Mise en œuvre de nouvelles mesures restrictives (sanctions) de l'UE à l'encontre de la Russie et de la Biélorussie.",
+    "action_requise": "Vérifier la mise à jour des listes de filtrage des tiers et partenaires commerciaux.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-16T23:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026D2848: Décision (PESC) 2026/2848 du Conseil du 17 décembre 2026 concernant des mesures restrictives eu égard aux actions de la Russie déstabilisant la situation en Ukraine",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2848"
+      },
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026D2847: Décision (PESC) 2026/2847 du Conseil du 17 décembre 2026 modifiant la décision 2014/512/PESC concernant des mesures restrictives eu égard aux actions de la Russie déstabilisant la situation en Ukraine",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2847"
+      },
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026D2844: Décision d’exécution (PESC) 2026/2844 du Conseil du 17 décembre 2026 mettant en œuvre la décision 2012/642/PESC concernant des mesures restrictives en raison de la situation en Biélorussie et de l’implication de la Biélorussie dans l’agression russe contre l’Ukraine",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2844"
+      }
+    ]
+  },
+  {
+    "title": "Vulnérabilité dans Stormshield Network Security (11 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1729/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Vulnérabilités identifiées dans Traefik (contournement de sécurité) et Stormshield Network Security (XSS).",
+    "action_requise": "Mettre à jour les équipements et logiciels concernés.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-11T00:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "ANSSI (CERT-FR)",
+        "title": "Vulnérabilité dans Traefik (11 décembre 2026)",
+        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1730/"
+      }
+    ]
+  },
+  {
+    "title": "Multiples vulnérabilités dans Xen (14 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1737/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Découverte de multiples vulnérabilités dans l'hyperviseur Xen permettant de provoquer un déni de service à distance.",
+    "action_requise": "Vérifier la présence de Xen dans l'infrastructure et appliquer les correctifs de sécurité fournis par l'éditeur.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-14T00:00:00+00:00"
+  },
+  {
+    "title": "CELEX:32026R2784: Règlement d’exécution (UE) 2026/2784 du Conseil du 14 décembre 2026 mettant en œuvre le règlement (UE) n° 269/2014 concernant des mesures restrictives eu égard aux actions compromettant ou menaçant l’intégrité territoriale, la souveraineté et l’indépendance de l’Ukraine",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2784",
+    "source": "EUR-Lex Actualités",
+    "category": "ANTICOR",
+    "impact": "IMPORTANT",
+    "summary": "Mise à jour des mesures restrictives (sanctions) de l'UE concernant l'intégrité territoriale de l'Ukraine.",
+    "action_requise": "Mettre à jour les listes de filtrage des tiers et partenaires commerciaux pour assurer la conformité aux sanctions.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-14T23:00:00+00:00"
+  },
+  {
+    "title": "Bulletin d'actualité CERTFR-2026-ACT-052 (14 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "INFORMATIF",
+    "summary": "Bulletin d'actualité hebdomadaire du CERT-FR synthétisant les vulnérabilités significatives de la semaine.",
+    "action_requise": "Passer en revue le bulletin pour vérifier l'exposition aux failles mentionnées.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-14T00:00:00+00:00"
+  },
+  {
     "title": "Vulnérabilité dans Microsoft Windows (11 décembre 2026)",
     "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1722/",
     "source": "ANSSI (CERT-FR)",
@@ -2456,101 +2583,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-12-02T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Google Chrome (02 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1653/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "INFORMATIF",
-    "summary": "De multiples vulnérabilités ont été découvertes dans Google Chrome. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié par l'éditeur.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans les produits Elastic (02 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1659/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "INFORMATIF",
-    "summary": "De multiples vulnérabilités ont été découvertes dans les produits Elastic. Certaines d'entre elles permettent à un attaquant de provoquer un déni de service à distance, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T00:00:00+00:00"
-  },
-  {
-    "title": "EUIPO Guidelines - EUIPO Guidelines",
-    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOGpRZGVRWUdHWi04dFJCX3hQd3QyeFV1eWQyaTVOMWtIWkRGRVB0VzBTbTg4S0E5bzdlTmVYOENhMjNnU2JoU2NwclYtXzVLMnRDQ3BRd2pzV3BKaWpVQkI5UWY0alllVGV0VnByeGhxTHozcEJudmRFSVRjd3FqVEswUnB3QkxDNDZiODYwTW80SlNxVk5jQWt0VjRDSEg1NldN?oc=5",
-    "source": "EUIPO",
-    "category": "PI",
-    "impact": "INFORMATIF",
-    "summary": "EUIPO Guidelines &nbsp;&nbsp; EUIPO Guidelines",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T22:00:41+00:00"
-  },
-  {
-    "title": "Cosmetics Business picks: 5 beauty trends that defined 2026",
-    "link": "https://www.cosmeticsbusiness.com/cosmetics-business-picks-5-beauty-trends-that-defined-2026",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "Vegan PDRNs, hair longevity, and the stratospheric rise of the hair and body mist category are some of the beauty trends from the past 12 months that stood out for the Cosmetics Business editorial team. Here’s why…",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T09:00:00+00:00"
-  },
-  {
-    "title": "Cosmetics Business predicts the top 5 beauty trends for 2027 in new report",
-    "link": "https://www.cosmeticsbusiness.com/cosmetics-business-predicts-the-top-5-beauty-trends-2",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "Supercharged skin care ampoules, the rise of K-wellness and unpredictable beauty launches: 2027 trends are swapping algorithmic fatigue for human connection and creativity",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T22:05:00+00:00"
-  },
-  {
-    "title": "L’Oréal’s first Gucci Beauty launch is coming in 2027",
-    "link": "https://www.cosmeticsbusiness.com/loreal-first-gucci-beauty-launch-2027-licence-coty-end",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "L’Oréal CFO Christophe Babule has revealed that the French beauty giant is already working on a new fragrance for Gucci, ahead of gaining the Kering-owned fashion brand’s beauty license from Coty",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T12:41:00+00:00"
-  },
-  {
-    "title": "Cosmetics Business picks: best beauty product collaborations of 2026",
-    "link": "https://www.cosmeticsbusiness.com/cbpicks-best-beauty-product-collaborations-2026",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "From cross-brand collaborations by Lemme and Starface, Hailey and Justin Bieber teaming up to launch Rhode’s spotwear, and food and beverage buddy-ups by Bubble and Sephora, to film and television crossovers from Half Magic and Floral Street, these are the best beauty product col",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T12:26:00+00:00"
-  },
-  {
-    "title": "Sephora promotes Artemis Patrick to President and CEO, Americas",
-    "link": "https://www.cosmeticsbusiness.com/sephora-promotes-artemis-patrick-to-president-and-ceo-americas",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "Artemis Patrick, a 21-year veteran with the LVMH-owned beauty retailer, has been promoted to President and CEO, Americas, and will work with Sephora’s Latin America Managing Director Andrea Orcioli",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T12:12:00+00:00"
   }
 ]
