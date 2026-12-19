@@ -358,13 +358,14 @@ def main():
     title = os.environ.get("NEWSLETTER_TITLE", "Veille IA")
     hours = int(os.environ.get("HOURS_BACK", "48"))
     dry_run = os.environ.get("DRY_RUN", "") == "1"
+    test = os.environ.get("TEST_MODE", "").lower() in ("1", "true")
     date_txt = date_fr(now)
 
     log(f"== {title} — {date_txt} ==")
     sources = load_sources()
     log(f"{len(sources)} flux à lire")
     state = load_state()
-    items = collect(sources, hours, state.keys())
+    items = collect(sources, hours, [] if test else state.keys())
     log(f"{len(items)} article(s) retenu(s)")
 
     if not items:
@@ -384,13 +385,17 @@ def main():
 
     page = wrap_html(title, date_txt, body)
     ARCHIVE_DIR.mkdir(exist_ok=True)
-    (ARCHIVE_DIR / f"{now:%Y-%m-%d}.html").write_text(page, encoding="utf-8")
+    if not test:
+        (ARCHIVE_DIR / f"{now:%Y-%m-%d}.html").write_text(page, encoding="utf-8")
 
     if dry_run:
         (ROOT / "apercu.html").write_text(page, encoding="utf-8")
         log("DRY_RUN : pas d'envoi, aperçu dans apercu.html")
     else:
-        send_mail(f"{title} — {date_txt}", page, html_to_text(body))
+        send_mail(f"{'[TEST] ' if test else ''}{title} — {date_txt}", page, html_to_text(body))
+    if test:
+        log("Mode test : historique non modifié")
+        return 0
     save_state(state, [i["lien"] for i in items] + [title_key(i["titre"]) for i in items],
                now.date())
     return 0

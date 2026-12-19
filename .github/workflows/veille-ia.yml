@@ -4,7 +4,12 @@ on:
   schedule:
     # Tous les jours à 6h23 UTC = 7h23 à Paris en hiver (8h23 en été)
     - cron: "23 6 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Envoi de test (édition complète, sans toucher à l'historique)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,6 +41,7 @@ jobs:
           # Destinataires propres à la veille IA (sinon : l'adresse EMAIL_SENDER)
           MAIL_TO: ${{ secrets.VEILLE_IA_TO }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          TEST_MODE: ${{ inputs.test }}
         run: python -u newsletter.py
 
       - name: Archiver l'édition du jour
