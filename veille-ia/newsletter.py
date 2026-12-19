@@ -210,7 +210,9 @@ Rédige la newsletter du {date}, en français, lisible en 3 à 5 minutes, avec c
 Règles strictes :
 - Utilise UNIQUEMENT les articles fournis. N'invente aucun fait, chiffre, date ni lien.
 - Chaque item : un titre court en gras, 2 phrases en français (traduis si besoin), puis un lien
-  « Lire l'article » vers l'URL exacte fournie, et le nom de la source.
+  « Lire l'article » et le nom de la source.
+- Les liens : chaque article a un identifiant court (champ "id", par exemple A7). Dans href, mets
+  UNIQUEMENT cet identifiant, exactement : <a href="A7">Lire l'article</a>. Jamais d'adresse web.
 - Choisis les articles les plus importants ; regroupe les doublons ; ignore ceux hors sujet (pas d'IA).
 - Si une rubrique n'a aucun article pertinent, écris simplement « Rien de marquant aujourd'hui. »
 - Paraphrase, pas de longues citations.
@@ -221,11 +223,46 @@ avec <h2> pour les rubriques, <p>, <ul>/<li>, <strong> et <a href="...">. Pas de
 
 
 def articles_for_prompt(items):
+    # Gemini reçoit un identifiant court (A1, A2…) au lieu de l'adresse : recopier une
+    # adresse de 400 caractères produit des liens cassés. Les vraies adresses sont remises
+    # ensuite par resolve_links().
     return json.dumps([
-        {"categorie": i["categorie"], "titre": i["titre"], "source": i["source"],
+        {"id": f"A{n}", "categorie": i["categorie"], "titre": i["titre"], "source": i["source"],
          "date": i["date"].astimezone(PARIS).strftime("%d/%m %H:%M") if i["date"] else "",
-         "resume": i["resume"], "url": i["lien"]}
-        for i in items], ensure_ascii=False, indent=1)
+         "resume": i["resume"]}
+        for n, i in enumerate(items, 1)], ensure_ascii=False, indent=1)
+
+
+_A_TAG = re.compile(r'<a\b[^>]*?href\s*=\s*["\']([^"\']*)["\'][^>]*>(.*?)</a>', re.S | re.I)
+_ID = re.compile(r'^\W*(A\d+)\W*$', re.I)
+
+
+def resolve_links(fragment, items):
+    """Remplace les identifiants (A7) par les vraies adresses.
+
+    Un lien qui ne correspond à aucun article fourni (adresse inventée ou recopiée)
+    est retiré : on garde le texte, sans lien. Renvoie (fragment, articles cités).
+    """
+    by_id = {f"A{n}": it for n, it in enumerate(items, 1)}
+    by_url = {it["lien"]: it for it in items}
+    used, dropped = [], []
+
+    def sub(m):
+        href, label = m.group(1).strip(), m.group(2)
+        ident = _ID.match(href)
+        it = by_id.get(ident.group(1).upper()) if ident else by_url.get(html.unescape(href))
+        if it is None:
+            dropped.append(href)
+            return label
+        if it not in used:
+            used.append(it)
+        return f'<a href="{html.escape(it["lien"], quote=True)}">{label}</a>'
+
+    fragment = _A_TAG.sub(sub, fragment)
+    if dropped:
+        log(f"  ! {len(dropped)} lien(s) inconnu(s) retiré(s) : {dropped[:5]}")
+    log(f"  {len(used)} article(s) cité(s) dans la newsletter")
+    return fragment, used
 
 
 GEMINI_URL = os.environ.get(
@@ -261,6 +298,8 @@ def call_gemini(prompt, api_key):
 
 
 def simple_digest(items):
+    """Liste de secours. Renvoie (fragment, articles listés)."""
+    listed = []
     parts = ['<p><em>Résumé automatique indisponible aujourd\'hui : voici la liste des articles.</em></p>']
     for cat, label in CATEGORIES.items():
         sel = [i for i in items if i["categorie"] == cat][:10]
@@ -269,11 +308,12 @@ def simple_digest(items):
             parts.append("<p>Rien de marquant aujourd'hui.</p>")
             continue
         parts.append("<ul>")
+        listed += sel
         for i in sel:
             parts.append(f'<li><a href="{html.escape(i["lien"], quote=True)}">'
                          f'{html.escape(i["titre"])}</a> — {html.escape(i["source"])}</li>')
         parts.append("</ul>")
-    return "\n".join(parts)
+    return "\n".join(parts), listed
 
 
 def wrap_html(title, date_txt, body):
@@ -368,6 +408,7 @@ def main():
     items = collect(sources, hours, [] if test else state.keys())
     log(f"{len(items)} article(s) retenu(s)")
 
+    sent = []  # articles réellement présents dans l'édition
     if not items:
         body = "<p>Aucun nouvel article dans les sources aujourd'hui.</p>"
     else:
@@ -377,11 +418,14 @@ def main():
             try:
                 prompt = PROMPT.format(titre=title, date=date_txt,
                                        articles=articles_for_prompt(items))
-                body = call_gemini(prompt, api_key)
+                body, sent = resolve_links(call_gemini(prompt, api_key), items)
+                if not sent:
+                    raise RuntimeError("aucun lien valide dans la réponse de Gemini")
             except Exception as exc:
                 log(f"  ! pas de résumé IA, liste simple envoyée ({exc})")
+                body = None
         if not body:
-            body = simple_digest(items)
+            body, sent = simple_digest(items)
 
     page = wrap_html(title, date_txt, body)
     ARCHIVE_DIR.mkdir(exist_ok=True)
@@ -396,7 +440,9 @@ def main():
     if test:
         log("Mode test : historique non modifié")
         return 0
-    save_state(state, [i["lien"] for i in items] + [title_key(i["titre"]) for i in items],
+    # Seuls les articles cités sont marqués « déjà envoyés » : ceux que Gemini a écartés
+    # restent candidats le lendemain (tant qu'ils ont moins de HOURS_BACK heures).
+    save_state(state, [i["lien"] for i in sent] + [title_key(i["titre"]) for i in sent],
                now.date())
     return 0
 
