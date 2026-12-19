@@ -77,3 +77,13 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      - name: Prévenir par e-mail en cas d'échec
+        if: failure() && (inputs.theme == '' || inputs.theme == matrix.theme)
+        env:
+          GMAIL_USER: ${{ secrets.EMAIL_SENDER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets[matrix.destinataires] }}
+          THEME: ${{ matrix.theme }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -u newsletter/alerte.py

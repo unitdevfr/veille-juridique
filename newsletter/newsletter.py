@@ -268,6 +268,20 @@ def week_recap(theme, day):
     return "\n\n".join(parts)[-RECAP_MAX_CHARS:]
 
 
+def recent_topics(theme, day, days=3, limit=40):
+    """Titres (en gras) des éditions des derniers jours, pour éviter les redites."""
+    topics = []
+    for n in range(1, days + 1):
+        f = theme.archive_path(day - timedelta(days=n))
+        if not f.exists():
+            continue
+        for t in re.findall(r"<strong[^>]*>(.*?)</strong>", f.read_text(encoding="utf-8"), re.S):
+            t = _clean(t, 150).strip(" :.")
+            if len(t) > 3 and t not in topics:
+                topics.append(t)
+    return topics[:limit]
+
+
 # ---------------------------------------------------------------- rédaction
 
 PROMPT = """Tu es le rédacteur de la newsletter quotidienne « {titre} » sur {sujet},
@@ -275,7 +289,7 @@ pour {lecteur}.
 
 Voici les articles publiés récemment (JSON). Chaque article a une catégorie : {cats}.
 {articles}
-{recap_block}
+{recap_block}{deja_block}
 Rédige la newsletter du {date}, en français, lisible en {duree}, avec ces rubriques :
 {rubriques}
 
@@ -285,6 +299,8 @@ Règles strictes :
   « Lire l'article » et le nom de la source.
 - Les liens : chaque article a un identifiant court (champ "id", par exemple A7). Dans href, mets
   UNIQUEMENT cet identifiant, exactement : <a href="A7">Lire l'article</a>. Jamais d'adresse web.
+- Ne reprends pas un sujet déjà traité dans les éditions précédentes (liste ci-dessus), sauf s'il y a
+  un fait vraiment nouveau : dans ce cas, dis en une phrase ce qui a changé.
 - Choisis les articles les plus importants ; regroupe les doublons ; ignore ceux sans rapport
   avec {sujet}.
 - Si une rubrique n'a aucun article pertinent, écris simplement « Rien de marquant aujourd'hui. »
@@ -295,7 +311,7 @@ avec <h2> pour les rubriques, <p>, <ul>/<li>, <strong> et <a href="...">. Pas de
 """
 
 
-def build_prompt(theme, items, date_txt, kind, recap):
+def build_prompt(theme, items, date_txt, kind, recap, deja=()):
     if kind == "courte":
         rubriques = ["« L'essentiel » : 2 phrases maximum.",
                      "« À retenir ce week-end » : 3 à 4 items au total, les plus importants, "
@@ -310,10 +326,14 @@ def build_prompt(theme, items, date_txt, kind, recap):
                          "d'après les éditions précédentes fournies. Pas de lien dans cette rubrique.")
         recap_block = ("\nVoici le texte des éditions de la semaine écoulée (pour la rubrique "
                        "« La semaine en bref » uniquement) :\n" + recap + "\n")
+    deja_block = ""
+    if deja:
+        deja_block = ("\nSujets déjà traités dans les éditions des jours précédents (à ne pas répéter) :\n"
+                      + "\n".join(f"- {t}" for t in deja) + "\n")
     return PROMPT.format(
         titre=theme.config["titre"], sujet=theme.config["sujet"],
         lecteur=theme.config["lecteur"], cats=", ".join(theme.categories),
-        articles=articles_for_prompt(items), recap_block=recap_block,
+        articles=articles_for_prompt(items), recap_block=recap_block, deja_block=deja_block,
         date=date_txt, duree=duree,
         rubriques="\n".join(f"{n}. {r}" for n, r in enumerate(rubriques, 1)))
 
@@ -567,7 +587,10 @@ def main(argv):
         if api_key:
             try:
                 recap = week_recap(theme, today) if kind == "lundi" else ""
-                prompt = build_prompt(theme, items, date_txt, kind, recap)
+                deja = recent_topics(theme, today)
+                if deja:
+                    log(f"  {len(deja)} sujet(s) déjà traité(s) ces derniers jours transmis à Gemini")
+                prompt = build_prompt(theme, items, date_txt, kind, recap, deja)
                 body, sent = resolve_links(call_gemini(prompt, api_key), items)
                 if not sent:
                     raise RuntimeError("aucun lien valide dans la réponse de Gemini")
