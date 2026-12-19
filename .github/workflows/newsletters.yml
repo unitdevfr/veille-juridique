@@ -1,6 +1,6 @@
 name: Newsletters de veille
 
-# Une newsletter par dossier de thème (veille-ia, …).
+# Une newsletter par dossier de thème (veille-ia, veille-rh, …).
 # Pour en ajouter une : créez le dossier (config.json + sources.txt, en copiant veille-ia)
 # puis ajoutez une ligne dans « matrix » plus bas. Voir newsletter/README.md.
 
@@ -41,6 +41,8 @@ jobs:
           # theme : dossier du thème     destinataires : nom du secret (adresses séparées par des virgules)
           - theme: veille-ia
             destinataires: VEILLE_IA_TO
+          - theme: veille-rh
+            destinataires: VEILLE_RH_TO
     steps:
       - uses: actions/checkout@v4
         if: inputs.theme == '' || inputs.theme == matrix.theme
