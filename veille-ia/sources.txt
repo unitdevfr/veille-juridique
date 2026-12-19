@@ -1,0 +1,25 @@
+# Sources de la newsletter Veille IA
+# Une source par ligne :   catégorie | adresse du flux RSS
+# Catégories possibles :   actu  |  outils  |  travail
+# Une ligne qui commence par # est ignorée (pratique pour désactiver une source).
+# Astuce : toute recherche Google Actualités devient un flux RSS :
+#   https://news.google.com/rss/search?q=VOS+MOTS+CLES+when:2d&hl=fr&gl=FR&ceid=FR:fr
+
+# --- Actualités générales
+actu | https://news.google.com/rss/search?q=%22intelligence+artificielle%22+when:2d&hl=fr&gl=FR&ceid=FR:fr
+actu | https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+actu | https://techcrunch.com/category/artificial-intelligence/feed/
+actu | https://www.actuia.com/feed/
+
+# --- Nouveaux modèles et outils
+outils | https://openai.com/news/rss.xml
+outils | https://blog.google/technology/ai/rss/
+outils | https://deepmind.google/blog/rss.xml
+outils | https://huggingface.co/blog/feed.xml
+outils | https://news.google.com/rss/search?q=(Anthropic+OR+Claude+OR+Mistral+OR+Gemini+OR+ChatGPT)+nouveau+mod%C3%A8le+when:2d&hl=fr&gl=FR&ceid=FR:fr
+outils | https://news.google.com/rss/search?q=Microsoft+Copilot+OR+%22Gemini+for+Workspace%22+when:2d&hl=fr&gl=FR&ceid=FR:fr
+
+# --- IA au travail (compta, RH, ESAT, médico-social)
+travail | https://news.google.com/rss/search?q=IA+comptabilit%C3%A9+OR+%22expert-comptable%22+intelligence+artificielle+when:3d&hl=fr&gl=FR&ceid=FR:fr
+travail | https://news.google.com/rss/search?q=IA+%22ressources+humaines%22+OR+RH+intelligence+artificielle+when:3d&hl=fr&gl=FR&ceid=FR:fr
+travail | https://news.google.com/rss/search?q=intelligence+artificielle+ESAT+OR+m%C3%A9dico-social+OR+associations+when:7d&hl=fr&gl=FR&ceid=FR:fr
