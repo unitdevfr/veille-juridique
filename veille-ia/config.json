@@ -1,0 +1,20 @@
+{
+  "titre": "Veille IA",
+  "lecteur": "un lecteur francophone qui travaille dans une structure médico-sociale (ESAT, comptabilité analytique, RH, suivi du temps de travail)",
+  "sujet": "l'intelligence artificielle",
+  "categories": {
+    "actu": "Actualités",
+    "outils": "Nouveaux modèles et outils",
+    "travail": "IA au travail"
+  },
+  "rubriques": [
+    "« L'essentiel » : 3 phrases maximum sur ce qui compte aujourd'hui.",
+    "« Actualités » : 3 à 5 items (catégorie actu).",
+    "« Nouveaux modèles et outils » : 2 à 4 items (catégorie outils).",
+    "« IA au travail » : 1 à 3 items (catégorie travail), chacun avec une idée concrète applicable en compta, RH ou ESAT.",
+    "« À tester aujourd'hui » : une suggestion pratique et simple."
+  ],
+  "heure_envoi": 7,
+  "week_end": "courte",
+  "recap_lundi": true
+}

@@ -1,24 +1,37 @@
 #!/usr/bin/env python3
-"""Newsletter quotidienne « Veille IA ».
+"""Moteur commun des newsletters de veille (IA, puis d'autres sujets).
 
-1. Lit les flux RSS/Atom listés dans sources.txt
-2. Garde les articles récents (par défaut : dernières 48 h) et pas déjà envoyés
+Usage :  python newsletter/newsletter.py <dossier-du-thème>      ex. : veille-ia
+
+Chaque thème est un dossier à la racine du dépôt qui contient :
+  config.json        titre, lecteur, sujet, catégories, rubriques, options (voir veille-ia/)
+  sources.txt        une ligne « catégorie | adresse du flux RSS »
+  deja_envoyes.json  historique (créé automatiquement)
+Les éditions sont archivées dans docs/<thème>/ (une page par jour + index.html),
+donc visibles sur le site GitHub Pages du dépôt.
+
+Étapes :
+1. Lit les flux RSS/Atom de sources.txt
+2. Garde les articles récents et pas déjà envoyés
 3. Fait rédiger la newsletter en français par Gemini (si GEMINI_API_KEY est défini),
    sinon envoie une simple liste de titres et de liens
-4. Envoie l'e-mail (Gmail) et archive l'édition dans archives/
+4. Envoie l'e-mail (Gmail) et archive l'édition
 
 Uniquement la bibliothèque standard de Python : rien à installer.
 
-Variables d'environnement (à mettre dans les « Secrets » du dépôt GitHub) :
+Variables d'environnement :
   GMAIL_USER          adresse Gmail qui envoie
   GMAIL_APP_PASSWORD  mot de passe d'application Gmail (16 caractères)
   MAIL_TO             destinataire(s), séparés par des virgules (défaut : GMAIL_USER)
   GEMINI_API_KEY      clé API Gemini (facultatif mais recommandé)
 Options facultatives :
   GEMINI_MODEL        modèle Gemini (défaut : gemini-3.5-flash, puis d'autres en secours)
-  HOURS_BACK          fenêtre de recherche en heures (défaut : 48)
-  NEWSLETTER_TITLE    titre (défaut : Veille IA)
-  DRY_RUN=1           n'envoie pas l'e-mail (aperçu dans apercu.html)
+  HOURS_BACK          fenêtre de recherche en heures (défaut : 48, 72 le lundi)
+  SCHEDULED=1         lancement automatique : n'envoie qu'à partir de heure_envoi (heure de
+                      Paris) et une seule fois par jour (voir le workflow)
+  TEST_MODE=1         envoi de test : édition complète, sans archive ni historique
+  DRY_RUN=1           n'envoie pas l'e-mail (aperçu dans <thème>/apercu.html)
+  PAGES_URL           adresse du site GitHub Pages (défaut : déduite de GITHUB_REPOSITORY)
 """
 
 import email.utils
@@ -32,26 +45,30 @@ import sys
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parent
-SOURCES_FILE = ROOT / "sources.txt"
-STATE_FILE = ROOT / "deja_envoyes.json"
-ARCHIVE_DIR = ROOT / "archives"
+REPO_ROOT = Path(__file__).resolve().parent.parent
 PARIS = ZoneInfo("Europe/Paris")
 
-CATEGORIES = {
-    "actu": "Actualités",
-    "outils": "Nouveaux modèles et outils",
-    "travail": "IA au travail",
+DEFAULT_CONFIG = {
+    "titre": "Veille",
+    "lecteur": "un lecteur francophone",
+    "sujet": "l'actualité",
+    "categories": {"actu": "Actualités"},
+    "rubriques": ["« L'essentiel » : 3 phrases maximum sur ce qui compte aujourd'hui.",
+                  "« Actualités » : 3 à 6 items."],
+    "heure_envoi": 7,          # heure de Paris (lancement automatique uniquement)
+    "week_end": "courte",      # "normale", "courte" ou "aucune"
+    "recap_lundi": True,       # le lundi : 72 h d'articles + « La semaine en bref »
 }
 MAX_PER_FEED = 8
 MAX_ITEMS_TOTAL = 70
-USER_AGENT = "Mozilla/5.0 (compatible; VeilleIA/1.0; +https://github.com)"
+RECAP_MAX_CHARS = 9000
+USER_AGENT = "Mozilla/5.0 (compatible; VeilleNewsletter/2.0; +https://github.com)"
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre"]
@@ -66,11 +83,43 @@ def date_fr(d):
     return f"{JOURS[d.weekday()]} {d.day} {MOIS[d.month - 1]} {d.year}"
 
 
+class Theme:
+    """Un dossier de thème : configuration, sources, historique, archives."""
+
+    def __init__(self, name):
+        path = Path(name)
+        self.dir = path if path.is_absolute() else REPO_ROOT / path
+        if not self.dir.is_dir():
+            raise SystemExit(f"Dossier de thème introuvable : {self.dir}")
+        self.name = self.dir.name
+        self.config = dict(DEFAULT_CONFIG)
+        cfg_file = self.dir / "config.json"
+        if cfg_file.exists():
+            self.config.update(json.loads(cfg_file.read_text(encoding="utf-8")))
+        self.categories = self.config["categories"]
+        self.sources_file = self.dir / "sources.txt"
+        self.state_file = self.dir / "deja_envoyes.json"
+        self.archive_dir = REPO_ROOT / "docs" / self.name
+
+    @property
+    def pages_url(self):
+        url = os.environ.get("PAGES_URL", "").strip()
+        if not url:
+            repo = os.environ.get("GITHUB_REPOSITORY", "")
+            if "/" in repo:
+                owner, name = repo.split("/", 1)
+                url = f"https://{owner.lower()}.github.io/{name}/"
+        return f"{url.rstrip('/')}/{self.name}/" if url else ""
+
+    def archive_path(self, day):
+        return self.archive_dir / f"{day:%Y-%m-%d}.html"
+
+
 # ---------------------------------------------------------------- sources
 
-def load_sources(path=SOURCES_FILE):
+def load_sources(theme):
     sources = []
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for n, line in enumerate(theme.sources_file.read_text(encoding="utf-8").splitlines(), 1):
         line = line.strip()
         if not line or line.startswith("#"):
             continue
@@ -78,8 +127,8 @@ def load_sources(path=SOURCES_FILE):
             log(f"  ! ligne {n} ignorée (format attendu : categorie | url)")
             continue
         cat, url = (p.strip() for p in line.split("|", 1))
-        if cat not in CATEGORIES:
-            log(f"  ! ligne {n} : catégorie « {cat} » inconnue (actu, outils, travail)")
+        if cat not in theme.categories:
+            log(f"  ! ligne {n} : catégorie « {cat} » inconnue ({', '.join(theme.categories)})")
             continue
         sources.append((cat, url))
     return sources
@@ -145,12 +194,12 @@ def parse_feed(data, category, feed_url):
                 if (child.text or "").strip():
                     link = child.text.strip()
                     break
-        date = _parse_date(_child_text(e, "pubdate", "published", "updated", "date"))
+        date_ = _parse_date(_child_text(e, "pubdate", "published", "updated", "date"))
         summary = _clean(_child_text(e, "description", "summary", "content", "encoded"))
         source = _child_text(e, "source") or feed_title
         if title and link:
             items.append({"categorie": category, "titre": title, "lien": link,
-                          "date": date, "resume": summary,
+                          "date": date_, "resume": summary,
                           "source": _clean(source, 80)})
     return items
 
@@ -192,20 +241,43 @@ def collect(sources, hours_back, already_sent):
     return out[:MAX_ITEMS_TOTAL]
 
 
+# ---------------------------------------------------------------- édition du jour
+
+def edition_kind(theme, day):
+    """'normale', 'courte' (week-end) ou 'lundi' (récap de la semaine)."""
+    if day.weekday() >= 5 and theme.config["week_end"] == "courte":
+        return "courte"
+    if day.weekday() == 0 and theme.config["recap_lundi"]:
+        return "lundi"
+    return "normale"
+
+
+def week_recap(theme, day):
+    """Texte des éditions des 7 derniers jours (pour « La semaine en bref »)."""
+    parts = []
+    for n in range(7, 0, -1):
+        d = day - timedelta(days=n)
+        f = theme.archive_path(d)
+        if f.exists():
+            body = f.read_text(encoding="utf-8")
+            body = re.sub(r"(?s).*?<h1[^>]*>.*?</h1>", "", body, count=1)
+            body = re.sub(r"(?s)<style.*?</style>", "", body)
+            text = re.sub(r"\s*\(https?://[^)]+\)", "", html_to_text(body))
+            text = re.sub(r"(?s)Généré automatiquement.*", "", text).strip()
+            parts.append(f"--- {date_fr(d)} ---\n{text}")
+    return "\n\n".join(parts)[-RECAP_MAX_CHARS:]
+
+
 # ---------------------------------------------------------------- rédaction
 
-PROMPT = """Tu es le rédacteur de la newsletter quotidienne « {titre} » pour un lecteur francophone
-qui travaille dans une structure médico-sociale (ESAT, comptabilité analytique, RH, suivi du temps de travail).
+PROMPT = """Tu es le rédacteur de la newsletter quotidienne « {titre} » sur {sujet},
+pour {lecteur}.
 
-Voici les articles publiés récemment (JSON). Chaque article a une catégorie : actu, outils ou travail.
+Voici les articles publiés récemment (JSON). Chaque article a une catégorie : {cats}.
 {articles}
-
-Rédige la newsletter du {date}, en français, lisible en 3 à 5 minutes, avec ces rubriques :
-1. « L'essentiel » : 3 phrases maximum sur ce qui compte aujourd'hui.
-2. « Actualités » : 3 à 5 items.
-3. « Nouveaux modèles et outils » : 2 à 4 items.
-4. « IA au travail » : 1 à 3 items, chacun avec une idée concrète applicable en compta, RH ou ESAT.
-5. « À tester aujourd'hui » : une suggestion pratique et simple.
+{recap_block}
+Rédige la newsletter du {date}, en français, lisible en {duree}, avec ces rubriques :
+{rubriques}
 
 Règles strictes :
 - Utilise UNIQUEMENT les articles fournis. N'invente aucun fait, chiffre, date ni lien.
@@ -213,13 +285,37 @@ Règles strictes :
   « Lire l'article » et le nom de la source.
 - Les liens : chaque article a un identifiant court (champ "id", par exemple A7). Dans href, mets
   UNIQUEMENT cet identifiant, exactement : <a href="A7">Lire l'article</a>. Jamais d'adresse web.
-- Choisis les articles les plus importants ; regroupe les doublons ; ignore ceux hors sujet (pas d'IA).
+- Choisis les articles les plus importants ; regroupe les doublons ; ignore ceux sans rapport
+  avec {sujet}.
 - Si une rubrique n'a aucun article pertinent, écris simplement « Rien de marquant aujourd'hui. »
 - Paraphrase, pas de longues citations.
 
 Format de sortie : uniquement un fragment HTML (pas de <html>, <head> ni <body>, pas de ``` ),
 avec <h2> pour les rubriques, <p>, <ul>/<li>, <strong> et <a href="...">. Pas de CSS, pas de titre principal.
 """
+
+
+def build_prompt(theme, items, date_txt, kind, recap):
+    if kind == "courte":
+        rubriques = ["« L'essentiel » : 2 phrases maximum.",
+                     "« À retenir ce week-end » : 3 à 4 items au total, les plus importants, "
+                     "toutes catégories confondues."]
+        duree = "1 à 2 minutes (édition du week-end)"
+    else:
+        rubriques = list(theme.config["rubriques"])
+        duree = "3 à 5 minutes"
+    recap_block = ""
+    if kind == "lundi" and recap:
+        rubriques.append("« La semaine en bref » : 3 à 5 puces qui résument la semaine écoulée, "
+                         "d'après les éditions précédentes fournies. Pas de lien dans cette rubrique.")
+        recap_block = ("\nVoici le texte des éditions de la semaine écoulée (pour la rubrique "
+                       "« La semaine en bref » uniquement) :\n" + recap + "\n")
+    return PROMPT.format(
+        titre=theme.config["titre"], sujet=theme.config["sujet"],
+        lecteur=theme.config["lecteur"], cats=", ".join(theme.categories),
+        articles=articles_for_prompt(items), recap_block=recap_block,
+        date=date_txt, duree=duree,
+        rubriques="\n".join(f"{n}. {r}" for n, r in enumerate(rubriques, 1)))
 
 
 def articles_for_prompt(items):
@@ -297,13 +393,13 @@ def call_gemini(prompt, api_key):
     raise RuntimeError(last_error or "Gemini indisponible")
 
 
-def simple_digest(items):
+def simple_digest(theme, items):
     """Liste de secours. Renvoie (fragment, articles listés)."""
     listed = []
     parts = ['<p><em>Résumé automatique indisponible aujourd\'hui : voici la liste des articles.</em></p>']
-    for cat, label in CATEGORIES.items():
+    for cat, label in theme.categories.items():
         sel = [i for i in items if i["categorie"] == cat][:10]
-        parts.append(f"<h2>{label}</h2>")
+        parts.append(f"<h2>{html.escape(label)}</h2>")
         if not sel:
             parts.append("<p>Rien de marquant aujourd'hui.</p>")
             continue
@@ -316,10 +412,13 @@ def simple_digest(items):
     return "\n".join(parts), listed
 
 
-def wrap_html(title, date_txt, body):
+def wrap_html(title, date_txt, body, archives_url=""):
+    archives = (f' Toutes les éditions : <a href="{html.escape(archives_url, quote=True)}">'
+                f'{html.escape(archives_url)}</a>' if archives_url else "")
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>{html.escape(title)} — {html.escape(date_txt)}</title></head>
 <body style="margin:0;padding:0;background:#f4f4f6;">
 <div style="max-width:640px;margin:0 auto;padding:24px 20px;background:#ffffff;
@@ -329,8 +428,35 @@ font-family:Georgia,'Times New Roman',serif;color:#1d1d1f;line-height:1.55;font-
 <style>h2{{font-family:Arial,sans-serif;font-size:18px;border-top:1px solid #e3e3e8;padding-top:16px;margin-top:24px}} a{{color:#1a5fb4}}</style>
 {body}
 <p style="font-family:Arial,sans-serif;font-size:12px;color:#8a8a92;margin-top:32px;">
-Généré automatiquement à partir de flux RSS. Vérifiez les informations importantes à la source.</p>
+Généré automatiquement à partir de flux RSS. Vérifiez les informations importantes à la source.{archives}</p>
 </div></body></html>"""
+
+
+def write_index(theme):
+    """docs/<thème>/index.html : la liste de toutes les éditions."""
+    files = sorted((f for f in theme.archive_dir.glob("????-??-??.html")), reverse=True)
+    rows = []
+    for f in files:
+        try:
+            d = date.fromisoformat(f.stem)
+        except ValueError:
+            continue
+        rows.append(f'<li><a href="{f.name}">{date_fr(d).capitalize()}</a></li>')
+    title = html.escape(theme.config["titre"])
+    (theme.archive_dir / "index.html").write_text(f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>{title} — toutes les éditions</title>
+<style>body{{margin:0;background:#f4f4f6;font-family:Arial,sans-serif;color:#1d1d1f}}
+main{{max-width:640px;margin:0 auto;padding:24px 20px;background:#fff;min-height:100vh}}
+h1{{font-size:26px;margin:0 0 4px}} p{{color:#6b6b74;margin:0 0 20px}}
+ul{{list-style:none;padding:0;margin:0}} li{{border-top:1px solid #e3e3e8}}
+a{{display:block;padding:14px 4px;color:#1a5fb4;text-decoration:none;font-size:17px}}</style>
+</head><body><main><h1>{title}</h1><p>{len(rows)} édition(s)</p>
+<ul>
+{chr(10).join(rows)}
+</ul></main></body></html>""", encoding="utf-8")
 
 
 def html_to_text(fragment):
@@ -344,7 +470,7 @@ def html_to_text(fragment):
 
 # ---------------------------------------------------------------- envoi
 
-def send_mail(subject, html_body, text_body):
+def send_mail(sender_name, subject, html_body, text_body):
     user = os.environ["GMAIL_USER"].strip()
     password = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
     to = [a.strip() for a in os.environ.get("MAIL_TO", "").split(",") if a.strip()] or [user]
@@ -353,7 +479,7 @@ def send_mail(subject, html_body, text_body):
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
-    msg["From"] = email.utils.formataddr(("Veille IA", user))
+    msg["From"] = email.utils.formataddr((sender_name, user))
     msg["To"] = ", ".join(to)
     msg["Date"] = email.utils.formatdate(localtime=True)
     msg.attach(MIMEText(text_body, "plain", "utf-8"))
@@ -375,36 +501,60 @@ def send_mail(subject, html_body, text_body):
 
 # ---------------------------------------------------------------- état
 
-def load_state():
+def load_state(theme):
     try:
-        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        data = json.loads(theme.state_file.read_text(encoding="utf-8"))
         return data if isinstance(data, dict) else {}
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
 
 
-def save_state(state, new_links, today):
+def save_state(theme, state, new_keys, today):
     limit = (today - timedelta(days=10)).isoformat()
     state = {k: v for k, v in state.items() if v >= limit}
-    for link in new_links:
-        state[link] = today.isoformat()
-    STATE_FILE.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
+    for key in new_keys:
+        state[key] = today.isoformat()
+    theme.state_file.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- main
 
-def main():
-    now = datetime.now(PARIS)
-    title = os.environ.get("NEWSLETTER_TITLE", "Veille IA")
-    hours = int(os.environ.get("HOURS_BACK", "48"))
-    dry_run = os.environ.get("DRY_RUN", "") == "1"
-    test = os.environ.get("TEST_MODE", "").lower() in ("1", "true")
-    date_txt = date_fr(now)
+def _flag(name):
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "oui")
 
-    log(f"== {title} — {date_txt} ==")
-    sources = load_sources()
-    log(f"{len(sources)} flux à lire")
-    state = load_state()
+
+def main(argv):
+    if len(argv) < 2:
+        raise SystemExit("Usage : python newsletter/newsletter.py <dossier-du-thème>")
+    theme = Theme(argv[1])
+    now = datetime.now(PARIS)
+    today = now.date()
+    title = theme.config["titre"]
+    dry_run = _flag("DRY_RUN")
+    test = _flag("TEST_MODE")
+    scheduled = _flag("SCHEDULED") and not test
+    date_txt = date_fr(now)
+    kind = edition_kind(theme, today)
+
+    log(f"== {title} — {date_txt} (édition {kind}) ==")
+
+    if scheduled:
+        if theme.config["week_end"] == "aucune" and today.weekday() >= 5:
+            log("Pas d'édition le week-end (config.json : week_end = aucune)")
+            return 0
+        if now.hour < int(theme.config["heure_envoi"]):
+            log(f"Trop tôt ({now:%H:%M} à Paris) : envoi à partir de "
+                f"{theme.config['heure_envoi']} h, au lancement suivant")
+            return 0
+        if theme.archive_path(today).exists():
+            log("Édition du jour déjà envoyée : rien à faire")
+            return 0
+
+    default_hours = 72 if kind == "lundi" else 48
+    hours = int(os.environ.get("HOURS_BACK") or default_hours)
+    sources = load_sources(theme)
+    log(f"{len(sources)} flux à lire (articles des {hours} dernières heures)")
+    state = load_state(theme)
     items = collect(sources, hours, [] if test else state.keys())
     log(f"{len(items)} article(s) retenu(s)")
 
@@ -416,8 +566,8 @@ def main():
         body = None
         if api_key:
             try:
-                prompt = PROMPT.format(titre=title, date=date_txt,
-                                       articles=articles_for_prompt(items))
+                recap = week_recap(theme, today) if kind == "lundi" else ""
+                prompt = build_prompt(theme, items, date_txt, kind, recap)
                 body, sent = resolve_links(call_gemini(prompt, api_key), items)
                 if not sent:
                     raise RuntimeError("aucun lien valide dans la réponse de Gemini")
@@ -425,27 +575,29 @@ def main():
                 log(f"  ! pas de résumé IA, liste simple envoyée ({exc})")
                 body = None
         if not body:
-            body, sent = simple_digest(items)
+            body, sent = simple_digest(theme, items)
 
-    page = wrap_html(title, date_txt, body)
-    ARCHIVE_DIR.mkdir(exist_ok=True)
+    page = wrap_html(title, date_txt, body, theme.pages_url)
     if not test:
-        (ARCHIVE_DIR / f"{now:%Y-%m-%d}.html").write_text(page, encoding="utf-8")
+        theme.archive_dir.mkdir(parents=True, exist_ok=True)
+        theme.archive_path(today).write_text(page, encoding="utf-8")
+        write_index(theme)
 
     if dry_run:
-        (ROOT / "apercu.html").write_text(page, encoding="utf-8")
-        log("DRY_RUN : pas d'envoi, aperçu dans apercu.html")
+        (theme.dir / "apercu.html").write_text(page, encoding="utf-8")
+        log(f"DRY_RUN : pas d'envoi, aperçu dans {theme.name}/apercu.html")
     else:
-        send_mail(f"{'[TEST] ' if test else ''}{title} — {date_txt}", page, html_to_text(body))
+        subject = f"{'[TEST] ' if test else ''}{title} — {date_txt}"
+        send_mail(title, subject, page, html_to_text(body))
     if test:
-        log("Mode test : historique non modifié")
+        log("Mode test : archives et historique non modifiés")
         return 0
     # Seuls les articles cités sont marqués « déjà envoyés » : ceux que Gemini a écartés
-    # restent candidats le lendemain (tant qu'ils ont moins de HOURS_BACK heures).
-    save_state(state, [i["lien"] for i in sent] + [title_key(i["titre"]) for i in sent],
-               now.date())
+    # restent candidats le lendemain (tant qu'ils sont dans la fenêtre HOURS_BACK).
+    save_state(theme, state, [i["lien"] for i in sent] + [title_key(i["titre"]) for i in sent],
+               today)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))

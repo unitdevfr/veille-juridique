@@ -1,0 +1,39 @@
+# Moteur des newsletters de veille
+
+`newsletter.py` fabrique et envoie une newsletter pour un **dossier de thème**
+(par exemple `veille-ia/`). Le workflow `.github/workflows/newsletters.yml` le lance
+chaque matin pour chaque thème.
+
+## Ajouter une nouvelle newsletter (ex. : RH)
+
+1. **Copier le dossier** `veille-ia/` en `veille-rh/` (garder `config.json` et `sources.txt`,
+   supprimer `deja_envoyes.json`).
+2. **Adapter `config.json`** :
+   - `titre` : nom de la newsletter (objet de l'e-mail et expéditeur)
+   - `sujet` : de quoi elle parle (ex. « les ressources humaines et le droit du travail »)
+   - `lecteur` : pour qui elle est écrite
+   - `categories` : les familles de sources (`code` → titre de rubrique)
+   - `rubriques` : la liste des rubriques et leur consigne, dans l'ordre
+   - `heure_envoi` (heure de Paris), `week_end` (`courte`, `normale`, `aucune`), `recap_lundi`
+3. **Remplir `sources.txt`** : une ligne `catégorie | adresse du flux RSS`.
+   Toute recherche Google Actualités devient un flux :
+   `https://news.google.com/rss/search?q=MOTS+CLES+when:2d&hl=fr&gl=FR&ceid=FR:fr`
+4. **Déclarer le thème** dans `.github/workflows/newsletters.yml`, sous `matrix: include:` :
+
+   ```yaml
+             - theme: veille-rh
+               destinataires: VEILLE_RH_TO
+   ```
+
+5. *(Facultatif)* créer le secret `VEILLE_RH_TO` avec les adresses des destinataires.
+   Sans lui, l'e-mail part vers l'adresse `EMAIL_SENDER`.
+6. Tester : *Actions* → *Newsletters de veille* → *Run workflow*, thème `veille-rh`, case « test » cochée.
+
+Les éditions sont archivées dans `docs/<thème>/`, avec une page `index.html` qui les liste.
+
+## Essai en local
+
+```bash
+DRY_RUN=1 GEMINI_API_KEY=... python newsletter/newsletter.py veille-ia
+# → aperçu dans veille-ia/apercu.html, aucun e-mail envoyé
+```

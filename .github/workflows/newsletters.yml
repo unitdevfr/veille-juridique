@@ -1,0 +1,79 @@
+name: Newsletters de veille
+
+# Une newsletter par dossier de thème (veille-ia, …).
+# Pour en ajouter une : créez le dossier (config.json + sources.txt, en copiant veille-ia)
+# puis ajoutez une ligne dans « matrix » plus bas. Voir newsletter/README.md.
+
+on:
+  schedule:
+    # Deux lancements : 5h23 et 6h23 UTC. Le script n'envoie qu'à partir de l'heure
+    # « heure_envoi » de config.json (7 h à Paris) et une seule fois par jour :
+    # l'e-mail arrive donc vers 7h23 toute l'année, hiver comme été.
+    - cron: "23 5 * * *"
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Dossier de la newsletter à lancer (vide = toutes)"
+        type: string
+        default: ""
+      test:
+        description: "Envoi de test (édition complète, sans toucher aux archives ni à l'historique)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: newsletters
+  cancel-in-progress: false
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1   # une à la fois, pour que les archives s'enregistrent sans conflit
+      matrix:
+        include:
+          # theme : dossier du thème     destinataires : nom du secret (adresses séparées par des virgules)
+          - theme: veille-ia
+            destinataires: VEILLE_IA_TO
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.theme == '' || inputs.theme == matrix.theme
+
+      - uses: actions/setup-python@v5
+        if: inputs.theme == '' || inputs.theme == matrix.theme
+        with:
+          python-version: "3.12"
+
+      - name: Préparer et envoyer la newsletter
+        if: inputs.theme == '' || inputs.theme == matrix.theme
+        env:
+          # Réutilise les secrets de la veille juridique
+          GMAIL_USER: ${{ secrets.EMAIL_SENDER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Destinataires propres à chaque newsletter (sinon : l'adresse EMAIL_SENDER)
+          MAIL_TO: ${{ secrets[matrix.destinataires] }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          TEST_MODE: ${{ inputs.test }}
+          SCHEDULED: ${{ github.event_name == 'schedule' }}
+        run: python -u newsletter/newsletter.py "${{ matrix.theme }}"
+
+      - name: Archiver l'édition du jour
+        if: inputs.theme == '' || inputs.theme == matrix.theme
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          for p in "docs/${{ matrix.theme }}" "${{ matrix.theme }}/deja_envoyes.json"; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
+          if ! git diff --staged --quiet; then
+            git commit -m "${{ matrix.theme }} : édition du $(TZ=Europe/Paris date +%F)"
+            git pull --rebase
+            git push
+          fi
