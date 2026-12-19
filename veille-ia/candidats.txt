@@ -1,0 +1,33 @@
+# Sources candidates (test temporaire)
+# --- Médias français généralistes / tech
+actu | https://www.numerama.com/feed/
+actu | https://www.01net.com/feed/
+actu | https://www.usine-digitale.fr/rss
+actu | https://www.lebigdata.fr/feed
+actu | https://www.blogdumoderateur.com/feed/
+actu | https://siecledigital.fr/feed/
+actu | https://www.journaldunet.com/rss/
+actu | https://www.zdnet.fr/feeds/rss/actualites/
+actu | https://www.frandroid.com/feed
+actu | https://www.lemondeinformatique.fr/flux-rss/thematique/intelligence-artificielle/rss.xml
+actu | https://www.lemonde.fr/pixels/rss_full.xml
+actu | https://www.cnil.fr/fr/rss.xml
+actu | https://news.google.com/rss/search?q=%22intelligence+artificielle%22+(site:lemonde.fr+OR+site:lesechos.fr+OR+site:numerama.com+OR+site:usine-digitale.fr+OR+site:01net.com+OR+site:franceinfo.fr+OR+site:latribune.fr)+when:2d&hl=fr&gl=FR&ceid=FR:fr
+# --- Blogs officiels
+outils | https://blogs.microsoft.com/ai/feed/
+outils | https://www.anthropic.com/rss.xml
+outils | https://www.anthropic.com/news/rss.xml
+outils | https://mistral.ai/news/rss.xml
+outils | https://ai.meta.com/blog/rss/
+outils | https://news.google.com/rss/search?q=(Anthropic+OR+Mistral+AI)+when:3d&hl=fr&gl=FR&ceid=FR:fr
+# --- Compta / RH / médico-social
+travail | https://www.compta-online.com/rss.xml
+travail | https://www.focusrh.com/rss
+travail | https://www.parlonsrh.com/feed/
+travail | https://www.myrhline.com/feed
+travail | https://www.exclusiverh.com/rss
+travail | https://www.directions.fr/rss
+travail | https://www.gazette-sante-social.fr/rss
+travail | https://www.faire-face.fr/feed/
+travail | https://news.google.com/rss/search?q=(IA+OR+%22intelligence+artificielle%22)+(paie+OR+%22expert-comptable%22+OR+comptabilit%C3%A9)+when:7d&hl=fr&gl=FR&ceid=FR:fr
+travail | https://news.google.com/rss/search?q=(IA+OR+%22intelligence+artificielle%22)+(handicap+OR+%22travail+social%22+OR+ESAT)+when:7d&hl=fr&gl=FR&ceid=FR:fr
