@@ -12,10 +12,10 @@ esat | https://news.google.com/rss/search?q=ESAT+OR+%22%C3%A9tablissement+et+ser
 # Droits des travailleurs d'ESAT : santé, transport, titres-restaurant, rémunération garantie, aide au poste
 esat | https://news.google.com/rss/search?q=%22travailleurs+handicap%C3%A9s%22+(ESAT+OR+%22milieu+prot%C3%A9g%C3%A9%22)+(mutuelle+OR+%22compl%C3%A9mentaire+sant%C3%A9%22+OR+d%C3%A9cret+OR+%22aide+au+poste%22+OR+%22r%C3%A9mun%C3%A9ration+garantie%22+OR+droits)+when:7d&hl=fr&gl=FR&ceid=FR:fr | prioritaire
 # Presse spécialisée médico-social et handicap
-esat | https://news.google.com/rss/search?q=(handicap+OR+m%C3%A9dico-social+OR+ESAT)+(site:hospimedia.fr+OR+site:lemediasocial.fr+OR+site:ash.tm.fr+OR+site:faire-face.fr+OR+site:informations.handicap.fr+OR+site:unapei.org+OR+site:nexem.fr+OR+site:fehap.fr+OR+site:uniopss.asso.fr+OR+site:andicat.org)+when:3d&hl=fr&gl=FR&ceid=FR:fr
+esat | https://news.google.com/rss/search?q=site:hospimedia.fr+OR+site:lemediasocial.fr+OR+site:ash.tm.fr+OR+site:faire-face.fr+OR+site:informations.handicap.fr+OR+site:unapei.org+OR+site:nexem.fr+OR+site:fehap.fr+OR+site:uniopss.asso.fr+OR+site:andicat.org+when:2d&hl=fr&gl=FR&ceid=FR:fr
 
 # --- Droit du travail
-droit | https://news.google.com/rss/search?q=(%22droit+du+travail%22+OR+employeur+OR+salari%C3%A9s+OR+%22Code+du+travail%22)+(site:service-public.fr+OR+site:travail-emploi.gouv.fr+OR+site:legifrance.gouv.fr+OR+site:actuel-rh.fr+OR+site:editions-tissot.fr+OR+site:previssima.fr+OR+site:lefebvre-dalloz.fr+OR+site:rhmatin.com)+when:3d&hl=fr&gl=FR&ceid=FR:fr | prioritaire
+droit | https://news.google.com/rss/search?q=site:actuel-rh.fr+OR+site:editions-tissot.fr+OR+site:previssima.fr+OR+site:rhmatin.com+OR+site:lefebvre-dalloz.fr+OR+site:travail-emploi.gouv.fr+OR+site:juritravail.com+when:2d&hl=fr&gl=FR&ceid=FR:fr | prioritaire
 droit | https://news.google.com/rss/search?q=(d%C3%A9cret+OR+arr%C3%AAt%C3%A9+OR+loi)+(employeurs+OR+salari%C3%A9s)+%22Journal+officiel%22+when:2d&hl=fr&gl=FR&ceid=FR:fr
 droit | https://news.google.com/rss/search?q=%22Cour+de+cassation%22+(salari%C3%A9+OR+licenciement+OR+%22temps+de+travail%22+OR+cong%C3%A9s)+when:3d&hl=fr&gl=FR&ceid=FR:fr
 
@@ -25,4 +25,7 @@ paie | https://news.google.com/rss/search?q=(%22compl%C3%A9mentaire+sant%C3%A9%2
 paie | https://news.google.com/rss/search?q=(paie+OR+%22bulletin+de+paie%22)+(site:previssima.fr+OR+site:editions-tissot.fr+OR+site:actuel-rh.fr+OR+site:urssaf.fr+OR+site:service-public.fr+OR+site:net-entreprises.fr)+when:7d&hl=fr&gl=FR&ceid=FR:fr
 
 # --- Convention collective et branche (secteur sanitaire, social et médico-social)
-branche | https://news.google.com/rss/search?q=(%22CCN+66%22+OR+%22convention+collective+66%22+OR+%22CCN+51%22+OR+%22convention+collective+unique%22+OR+BASS+OR+Axess+OR+%22avenant+43%22)+(m%C3%A9dico-social+OR+branche+OR+salari%C3%A9s)+when:7d&hl=fr&gl=FR&ceid=FR:fr
+branche | https://news.google.com/rss/search?q=(%22convention+collective%22+OR+%22accord+de+branche%22+OR+%22CCN+66%22+OR+%22CCN+51%22+OR+BASS)+(m%C3%A9dico-social+OR+Nexem+OR+Axess+OR+FEHAP+OR+%22secteur+social%22)+when:7d&hl=fr&gl=FR&ceid=FR:fr
+
+# --- Ajustées après l'audit du 19/12/2026 : presse médico-sociale et droit du travail limitées aux sites
+# (sans mots-clés, trop restrictifs) ; recherche « branche » élargie.

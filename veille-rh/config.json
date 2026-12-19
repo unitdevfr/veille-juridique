@@ -21,7 +21,18 @@
   "week_end": "aucune",
   "recap_lundi": true,
   "exclure": {
-    "medias": [],
+    "medias": [
+      "Hassan KOHEN",
+      "Reda KOHEN",
+      "Vietnam.vn",
+      "MCE TV",
+      "Selectra",
+      "JeChange",
+      "Meilleurtaux",
+      "Marie Claire",
+      "Boutique UNAPEI",
+      "Presse Agence"
+    ],
     "mots": []
   }
 }
