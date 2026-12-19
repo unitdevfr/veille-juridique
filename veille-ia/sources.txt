@@ -1,25 +1,38 @@
 # Sources de la newsletter Veille IA
-# Une source par ligne :   catégorie | adresse du flux RSS
+# Une source par ligne :   catégorie | adresse du flux RSS | prioritaire (facultatif)
 # Catégories possibles :   actu  |  outils  |  travail
+# « prioritaire » = source sûre : Gemini la préfère à importance égale.
 # Une ligne qui commence par # est ignorée (pratique pour désactiver une source).
-# Astuce : toute recherche Google Actualités devient un flux RSS :
+# Médias ou mots à écarter : rubrique « exclure » de config.json.
+# Vérifier les sources : onglet Actions → Audit des sources → Run workflow.
+# Astuce : toute recherche Google Actualités devient un flux RSS, et « site: » la limite à des médias :
 #   https://news.google.com/rss/search?q=VOS+MOTS+CLES+when:2d&hl=fr&gl=FR&ceid=FR:fr
 
 # --- Actualités générales
-actu | https://news.google.com/rss/search?q=%22intelligence+artificielle%22+when:2d&hl=fr&gl=FR&ceid=FR:fr
-actu | https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+# Google Actualités limité à de grands médias français (Le Monde, Les Echos, franceinfo…)
+actu | https://news.google.com/rss/search?q=%22intelligence+artificielle%22+(site:lemonde.fr+OR+site:lesechos.fr+OR+site:numerama.com+OR+site:usine-digitale.fr+OR+site:01net.com+OR+site:franceinfo.fr+OR+site:latribune.fr)+when:2d&hl=fr&gl=FR&ceid=FR:fr | prioritaire
+actu | https://www.lemondeinformatique.fr/flux-rss/thematique/intelligence-artificielle/rss.xml | prioritaire
+actu | https://www.actuia.com/feed/ | prioritaire
+actu | https://www.lebigdata.fr/feed
 actu | https://techcrunch.com/category/artificial-intelligence/feed/
-actu | https://www.actuia.com/feed/
 
 # --- Nouveaux modèles et outils
-outils | https://openai.com/news/rss.xml
-outils | https://blog.google/technology/ai/rss/
-outils | https://deepmind.google/blog/rss.xml
-outils | https://huggingface.co/blog/feed.xml
-outils | https://news.google.com/rss/search?q=(Anthropic+OR+Claude+OR+Mistral+OR+Gemini+OR+ChatGPT)+nouveau+mod%C3%A8le+when:2d&hl=fr&gl=FR&ceid=FR:fr
+outils | https://openai.com/news/rss.xml | prioritaire
+outils | https://blog.google/technology/ai/rss/ | prioritaire
+# Claude, ChatGPT, Gemini, Copilot, Mistral vus par des sites tech français reconnus
+outils | https://news.google.com/rss/search?q=(Claude+OR+ChatGPT+OR+Gemini+OR+Copilot+OR+Mistral)+(site:lemondeinformatique.fr+OR+site:numerama.com+OR+site:01net.com+OR+site:clubic.com+OR+site:frandroid.com+OR+site:blogdumoderateur.com+OR+site:zdnet.fr+OR+site:lebigdata.fr)+when:2d&hl=fr&gl=FR&ceid=FR:fr
+# Anthropic et Mistral n'ont pas de flux RSS officiel
+outils | https://news.google.com/rss/search?q=(Anthropic+OR+%22Mistral+AI%22)+when:3d&hl=fr&gl=FR&ceid=FR:fr
 outils | https://news.google.com/rss/search?q=Microsoft+Copilot+OR+%22Gemini+for+Workspace%22+when:2d&hl=fr&gl=FR&ceid=FR:fr
 
 # --- IA au travail (compta, RH, ESAT, médico-social)
+# Presse spécialisée compta / RH (peu d'articles, mais fiables)
+travail | https://news.google.com/rss/search?q=(IA+OR+%22intelligence+artificielle%22)+(site:compta-online.com+OR+site:culture-rh.com+OR+site:lemondeduchiffre.fr+OR+site:lefebvre-dalloz.fr+OR+site:actuel-rh.fr+OR+site:actuel-expert-comptable.fr+OR+site:previssima.fr+OR+site:rhmatin.com)+when:7d&hl=fr&gl=FR&ceid=FR:fr | prioritaire
 travail | https://news.google.com/rss/search?q=IA+comptabilit%C3%A9+OR+%22expert-comptable%22+intelligence+artificielle+when:3d&hl=fr&gl=FR&ceid=FR:fr
 travail | https://news.google.com/rss/search?q=IA+%22ressources+humaines%22+OR+RH+intelligence+artificielle+when:3d&hl=fr&gl=FR&ceid=FR:fr
 travail | https://news.google.com/rss/search?q=intelligence+artificielle+ESAT+OR+m%C3%A9dico-social+OR+associations+when:7d&hl=fr&gl=FR&ceid=FR:fr
+
+# --- Retirées après l'audit du 19/12/2026
+# deepmind.google/blog/rss.xml (flux cassé) · The Verge et Hugging Face (anglais, trop grand public
+# ou trop technique) · Google Actualités « intelligence artificielle » sans filtre (trop de bruit)
+# · Google Actualités « nouveau modèle » (sites de faible qualité)

@@ -41,7 +41,7 @@ def audit(sources_path, categories):
         line = line.strip()
         if not line or line.startswith("#") or "|" not in line:
             continue
-        cat, url = (p.strip() for p in line.split("|", 1))
+        cat, url = [p.strip() for p in line.split("|")][:2]
         row = {"cat": cat, "url": url, "etat": "ok", "n": 0, "h48": 0, "j7": 0,
                "dernier": "", "en": 0, "medias": "", "exemples": []}
         try:

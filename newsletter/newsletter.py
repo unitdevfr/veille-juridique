@@ -64,6 +64,7 @@ DEFAULT_CONFIG = {
     "heure_envoi": 7,          # heure de Paris (lancement automatique uniquement)
     "week_end": "courte",      # "normale", "courte" ou "aucune"
     "recap_lundi": True,       # le lundi : 72 h d'articles + « La semaine en bref »
+    "exclure": {"medias": [], "mots": []},  # médias et mots à écarter avant Gemini
 }
 MAX_PER_FEED = 8
 MAX_ITEMS_TOTAL = 70
@@ -126,11 +127,13 @@ def load_sources(theme):
         if "|" not in line:
             log(f"  ! ligne {n} ignorée (format attendu : categorie | url)")
             continue
-        cat, url = (p.strip() for p in line.split("|", 1))
+        parts = [p.strip() for p in line.split("|")]
+        cat, url = parts[0], parts[1]
+        prio = len(parts) > 2 and parts[2].lower() in ("prioritaire", "fiable")
         if cat not in theme.categories:
             log(f"  ! ligne {n} : catégorie « {cat} » inconnue ({', '.join(theme.categories)})")
             continue
-        sources.append((cat, url))
+        sources.append((cat, url, prio))
     return sources
 
 
@@ -214,10 +217,27 @@ def title_key(title):
     return "t:" + re.sub(r"\W+", "", title.lower().split(" - ")[0])[:80]
 
 
-def collect(sources, hours_back, already_sent):
+def media_name(item):
+    """Nom du média : après le dernier « - » du titre (Google Actualités), sinon le flux."""
+    t = item["titre"]
+    return t.rsplit(" - ", 1)[-1].strip() if " - " in t else item["source"]
+
+
+def is_excluded(item, exclusions):
+    medias = [m.lower() for m in exclusions.get("medias", [])]
+    mots = [m.lower() for m in exclusions.get("mots", [])]
+    media = media_name(item).lower()
+    if any(m == media or m in item["lien"].lower() for m in medias):
+        return True
+    text = f"{item['titre']} {item['resume']}".lower()
+    return any(re.search(rf"\b{re.escape(m)}\b", text) for m in mots)
+
+
+def collect(sources, hours_back, already_sent, exclusions=None):
     since = datetime.now(timezone.utc) - timedelta(hours=hours_back)
     seen_links, seen_titles, out = set(already_sent), set(already_sent), []
-    for cat, url in sources:
+    excluded = 0
+    for cat, url, prio in sources:
         try:
             items = parse_feed(fetch(url), cat, url)
         except Exception as exc:  # un flux en panne ne bloque pas les autres
@@ -227,6 +247,10 @@ def collect(sources, hours_back, already_sent):
         for it in items:
             if it["date"] and it["date"] < since:
                 continue
+            if exclusions and is_excluded(it, exclusions):
+                excluded += 1
+                continue
+            it["prioritaire"] = prio
             key = title_key(it["titre"])
             if it["lien"] in seen_links or key in seen_titles:
                 continue
@@ -236,7 +260,9 @@ def collect(sources, hours_back, already_sent):
             kept += 1
             if kept >= MAX_PER_FEED:
                 break
-        log(f"  {kept:2d} article(s) : {url}")
+        log(f"  {kept:2d} article(s){' [prioritaire]' if prio else ''} : {url}")
+    if excluded:
+        log(f"  {excluded} article(s) écarté(s) par les exclusions de config.json")
     out.sort(key=lambda i: i["date"] or since, reverse=True)
     return out[:MAX_ITEMS_TOTAL]
 
@@ -301,6 +327,8 @@ Règles strictes :
   UNIQUEMENT cet identifiant, exactement : <a href="A7">Lire l'article</a>. Jamais d'adresse web.
 - Ne reprends pas un sujet déjà traité dans les éditions précédentes (liste ci-dessus), sauf s'il y a
   un fait vraiment nouveau : dans ce cas, dis en une phrase ce qui a changé.
+- Les articles marqués "source_reconnue" viennent de sources sûres : à importance égale, préfère-les.
+  Méfie-toi d'une source inconnue qui annonce un fait spectaculaire que rien d'autre ne confirme.
 - Choisis les articles les plus importants ; regroupe les doublons ; ignore ceux sans rapport
   avec {sujet}.
 - Si une rubrique n'a aucun article pertinent, écris simplement « Rien de marquant aujourd'hui. »
@@ -342,11 +370,15 @@ def articles_for_prompt(items):
     # Gemini reçoit un identifiant court (A1, A2…) au lieu de l'adresse : recopier une
     # adresse de 400 caractères produit des liens cassés. Les vraies adresses sont remises
     # ensuite par resolve_links().
-    return json.dumps([
-        {"id": f"A{n}", "categorie": i["categorie"], "titre": i["titre"], "source": i["source"],
-         "date": i["date"].astimezone(PARIS).strftime("%d/%m %H:%M") if i["date"] else "",
-         "resume": i["resume"]}
-        for n, i in enumerate(items, 1)], ensure_ascii=False, indent=1)
+    out = []
+    for n, i in enumerate(items, 1):
+        d = {"id": f"A{n}", "categorie": i["categorie"], "titre": i["titre"], "source": i["source"],
+             "date": i["date"].astimezone(PARIS).strftime("%d/%m %H:%M") if i["date"] else "",
+             "resume": i["resume"]}
+        if i.get("prioritaire"):
+            d["source_reconnue"] = True
+        out.append(d)
+    return json.dumps(out, ensure_ascii=False, indent=1)
 
 
 _A_TAG = re.compile(r'<a\b[^>]*?href\s*=\s*["\']([^"\']*)["\'][^>]*>(.*?)</a>', re.S | re.I)
@@ -575,7 +607,8 @@ def main(argv):
     sources = load_sources(theme)
     log(f"{len(sources)} flux à lire (articles des {hours} dernières heures)")
     state = load_state(theme)
-    items = collect(sources, hours, [] if test else state.keys())
+    items = collect(sources, hours, [] if test else state.keys(),
+                    theme.config.get("exclure"))
     log(f"{len(items)} article(s) retenu(s)")
 
     sent = []  # articles réellement présents dans l'édition

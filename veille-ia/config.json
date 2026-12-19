@@ -16,5 +16,25 @@
   ],
   "heure_envoi": 7,
   "week_end": "courte",
-  "recap_lundi": true
+  "recap_lundi": true,
+  "exclure": {
+    "medias": [
+      "Vietnam.vn",
+      "OrcaRouter",
+      "Fello AI",
+      "TIKR.com",
+      "TradingView",
+      "Zonebourse Suisse",
+      "Paris Sportifs LeFigaro",
+      "Meteora Web",
+      "Martin Cid Magazine",
+      "NeoTeo",
+      "KarloBag.eu",
+      "Stéphane Larue News",
+      "Pasquale Pillitteri",
+      "재경일보",
+      "Bitcoin.fr"
+    ],
+    "mots": []
+  }
 }
