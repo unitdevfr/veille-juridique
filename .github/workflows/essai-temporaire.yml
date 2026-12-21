@@ -1,0 +1,25 @@
+name: Essai temporaire (aperçu sans e-mail)
+on:
+  push:
+    branches: [veille-ia-declarations]
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -u newsletter/audit_sources.py veille-ia candidats.txt
+      - run: python -u newsletter/audit_sources.py veille-ia
+      - name: Apercu
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          DRY_RUN: "1"
+          TEST_MODE: "1"
+        run: |
+          python -u newsletter/newsletter.py veille-ia
+          echo "=====APERCU"; cat veille-ia/apercu.html

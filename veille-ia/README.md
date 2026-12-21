@@ -14,8 +14,10 @@ et réutilise les secrets de la veille juridique (`EMAIL_SENDER`, `EMAIL_PASSWOR
 - **Horaire** : vers 7h23 à Paris, hiver comme été (`heure_envoi` dans `config.json`).
 - **Week-end** : édition courte (`week_end` : `courte`, `normale` ou `aucune`).
 - **Lundi** : articles des 72 dernières heures + rubrique « La semaine en bref » (`recap_lundi`).
-- **Sources** : `sources.txt` — une ligne `catégorie | flux RSS` (`actu`, `outils`, `travail`).
-- **Lecteur, rubriques** : `config.json`.
+- **Sources** : `sources.txt` — une ligne `catégorie | flux RSS` (`actu`, `outils`, `voix`).
+- **Lecteur, rubriques, règles** (`consignes`) : `config.json`.
+- **« Ils ont dit »** : les 20 personnes suivies sont dans `config.json` (`personnalites`) et leurs
+  recherches dans `sources.txt` (catégorie `voix`). Pour changer un nom, modifier les deux.
 - **Archives** : `docs/veille-ia/` — consultables sur
   https://unitdevfr.github.io/veille-juridique/veille-ia/ (lien en bas de chaque e-mail).
 

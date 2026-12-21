@@ -1,6 +1,6 @@
 # Sources de la newsletter Veille IA
 # Une source par ligne :   catégorie | adresse du flux RSS | prioritaire (facultatif)
-# Catégories possibles :   actu  |  outils  |  travail
+# Catégories possibles :   actu  |  outils  |  voix
 # « prioritaire » = source sûre : Gemini la préfère à importance égale.
 # Une ligne qui commence par # est ignorée (pratique pour désactiver une source).
 # Médias ou mots à écarter : rubrique « exclure » de config.json.
@@ -25,14 +25,25 @@ outils | https://news.google.com/rss/search?q=(Claude+OR+ChatGPT+OR+Gemini+OR+Co
 outils | https://news.google.com/rss/search?q=(Anthropic+OR+%22Mistral+AI%22)+when:3d&hl=fr&gl=FR&ceid=FR:fr
 outils | https://news.google.com/rss/search?q=Microsoft+Copilot+OR+%22Gemini+for+Workspace%22+when:2d&hl=fr&gl=FR&ceid=FR:fr
 
-# --- IA au travail (compta, RH, ESAT, médico-social)
-# Presse spécialisée compta / RH (peu d'articles, mais fiables)
-travail | https://news.google.com/rss/search?q=(IA+OR+%22intelligence+artificielle%22)+(site:compta-online.com+OR+site:culture-rh.com+OR+site:lemondeduchiffre.fr+OR+site:lefebvre-dalloz.fr+OR+site:actuel-rh.fr+OR+site:actuel-expert-comptable.fr+OR+site:previssima.fr+OR+site:rhmatin.com)+when:7d&hl=fr&gl=FR&ceid=FR:fr | prioritaire
-travail | https://news.google.com/rss/search?q=IA+comptabilit%C3%A9+OR+%22expert-comptable%22+intelligence+artificielle+when:3d&hl=fr&gl=FR&ceid=FR:fr
-travail | https://news.google.com/rss/search?q=IA+%22ressources+humaines%22+OR+RH+intelligence+artificielle+when:3d&hl=fr&gl=FR&ceid=FR:fr
-travail | https://news.google.com/rss/search?q=intelligence+artificielle+ESAT+OR+m%C3%A9dico-social+OR+associations+when:7d&hl=fr&gl=FR&ceid=FR:fr
+# --- Ils ont dit : déclarations des 20 personnalités suivies (liste dans config.json, « personnalites »)
+# Pour changer un nom : le modifier ici ET dans config.json.
+# Presse française
+voix | https://news.google.com/rss/search?q=(%22Yann+LeCun%22)+(IA+OR+%22intelligence+artificielle%22)+when:2d&hl=fr&gl=FR&ceid=FR:fr
+voix | https://news.google.com/rss/search?q=(%22Arthur+Mensch%22+OR+%22Cl%C3%A9ment+Delangue%22)+(IA+OR+%22intelligence+artificielle%22)+when:2d&hl=fr&gl=FR&ceid=FR:fr
+voix | https://news.google.com/rss/search?q=(%22Elon+Musk%22+OR+%22Sam+Altman%22+OR+%22Dario+Amodei%22)+(IA+OR+%22intelligence+artificielle%22)+when:2d&hl=fr&gl=FR&ceid=FR:fr
+voix | https://news.google.com/rss/search?q=(%22Demis+Hassabis%22+OR+%22Jensen+Huang%22+OR+%22Satya+Nadella%22+OR+%22Mark+Zuckerberg%22+OR+%22Mustafa+Suleyman%22)+(IA+OR+%22intelligence+artificielle%22)+when:2d&hl=fr&gl=FR&ceid=FR:fr
+voix | https://news.google.com/rss/search?q=(%22Geoffrey+Hinton%22+OR+%22Yoshua+Bengio%22+OR+%22Fei-Fei+Li%22+OR+%22Ilya+Sutskever%22+OR+%22Andrej+Karpathy%22+OR+%22Andrew+Ng%22)+(IA+OR+%22intelligence+artificielle%22)+when:2d&hl=fr&gl=FR&ceid=FR:fr
+# Presse anglophone (traduite par Gemini)
+voix | https://news.google.com/rss/search?q=(%22Elon+Musk%22+OR+%22Sam+Altman%22)+AI+(says+OR+said+OR+warns+OR+argues+OR+interview)+when:2d&hl=en-US&gl=US&ceid=US:en
+voix | https://news.google.com/rss/search?q=(%22Dario+Amodei%22+OR+%22Demis+Hassabis%22)+AI+(says+OR+said+OR+warns+OR+argues+OR+interview)+when:2d&hl=en-US&gl=US&ceid=US:en
+voix | https://news.google.com/rss/search?q=(%22Jensen+Huang%22+OR+%22Satya+Nadella%22)+AI+(says+OR+said+OR+warns+OR+argues+OR+interview)+when:2d&hl=en-US&gl=US&ceid=US:en
+voix | https://news.google.com/rss/search?q=(%22Mark+Zuckerberg%22+OR+%22Mustafa+Suleyman%22+OR+%22Jakub+Pachocki%22)+AI+(says+OR+said+OR+warns+OR+argues+OR+interview)+when:2d&hl=en-US&gl=US&ceid=US:en
+voix | https://news.google.com/rss/search?q=(%22Yann+LeCun%22)+AI+(says+OR+said+OR+warns+OR+argues+OR+interview)+when:2d&hl=en-US&gl=US&ceid=US:en
+voix | https://news.google.com/rss/search?q=(%22Geoffrey+Hinton%22+OR+%22Yoshua+Bengio%22+OR+%22Stuart+Russell%22+OR+%22Timnit+Gebru%22)+AI+(says+OR+said+OR+warns+OR+argues+OR+interview)+when:2d&hl=en-US&gl=US&ceid=US:en
+voix | https://news.google.com/rss/search?q=(%22Fei-Fei+Li%22+OR+%22Ilya+Sutskever%22+OR+%22Andrej+Karpathy%22+OR+%22Andrew+Ng%22)+AI+(says+OR+said+OR+warns+OR+argues+OR+interview)+when:2d&hl=en-US&gl=US&ceid=US:en
 
 # --- Retirées après l'audit du 19/12/2026
 # deepmind.google/blog/rss.xml (flux cassé) · The Verge et Hugging Face (anglais, trop grand public
 # ou trop technique) · Google Actualités « intelligence artificielle » sans filtre (trop de bruit)
 # · Google Actualités « nouveau modèle » (sites de faible qualité)
+# --- Retirée le 21/12/2026 : catégorie « travail » (compta, RH, ESAT), couverte par la Veille RH

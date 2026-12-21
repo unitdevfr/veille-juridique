@@ -14,6 +14,8 @@ chaque matin pour chaque thème.
    - `lecteur` : pour qui elle est écrite
    - `categories` : les familles de sources (`code` → titre de rubrique)
    - `rubriques` : la liste des rubriques et leur consigne, dans l'ordre
+   - facultatif : `consignes` (règles de rédaction), `personnalites` (déclarations suivies),
+     `rubriques_week_end` (rubriques de l'édition courte)
    - `heure_envoi` (heure de Paris), `week_end` (`courte`, `normale`, `aucune`), `recap_lundi`
 3. **Remplir `sources.txt`** : une ligne `catégorie | adresse du flux RSS`.
    Toute recherche Google Actualités devient un flux :

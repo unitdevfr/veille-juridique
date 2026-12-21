@@ -64,6 +64,9 @@ DEFAULT_CONFIG = {
     "categories": {"actu": "Actualités"},
     "rubriques": ["« L'essentiel » : 3 phrases maximum sur ce qui compte aujourd'hui.",
                   "« Actualités » : 3 à 6 items."],
+    "rubriques_week_end": [],  # rubriques de l'édition courte (vide = rubriques par défaut)
+    "consignes": [],           # règles de rédaction propres à la newsletter
+    "personnalites": [],       # personnes dont on suit les déclarations : « Nom (rôle) »
     "heure_envoi": 7,          # heure de Paris (lancement automatique uniquement)
     "week_end": "courte",      # "normale", "courte" ou "aucune"
     "recap_lundi": True,       # le lundi : 72 h d'articles + « La semaine en bref »
@@ -385,7 +388,7 @@ Règles strictes :
   avec {sujet}.
 - Si une rubrique n'a aucun article pertinent, écris simplement « Rien de marquant {periode}. »
 - Paraphrase, pas de longues citations.
-
+{consignes}
 Format de sortie : uniquement un fragment HTML (pas de <html>, <head> ni <body>, pas de ``` ),
 avec <h2> pour les rubriques, <p>, <ul>/<li>, <strong> et <a href="...">. Pas de CSS, pas de titre principal.
 """
@@ -393,7 +396,8 @@ avec <h2> pour les rubriques, <p>, <ul>/<li>, <strong> et <a href="...">. Pas de
 
 def build_prompt(theme, items, date_txt, kind, recap, deja=()):
     if kind == "courte":
-        rubriques = ["« L'essentiel » : 2 phrases maximum.",
+        rubriques = list(theme.config["rubriques_week_end"]) or [
+                     "« L'essentiel » : 2 phrases maximum.",
                      "« À retenir ce week-end » : 3 à 4 items au total, les plus importants, "
                      "toutes catégories confondues."]
         duree = "1 à 2 minutes (édition du week-end)"
@@ -410,7 +414,12 @@ def build_prompt(theme, items, date_txt, kind, recap, deja=()):
     if deja:
         deja_block = ("\nSujets déjà traités dans les éditions des jours précédents (à ne pas répéter) :\n"
                       + "\n".join(f"- {t}" for t in deja) + "\n")
+    consignes = list(theme.config["consignes"])
+    if theme.config["personnalites"]:
+        consignes.append("Personnalités suivies (liste fermée, avec leur fonction actuelle) : "
+                         + " ; ".join(theme.config["personnalites"]) + ".")
     return PROMPT.format(
+        consignes="".join(f"- {c}\n" for c in consignes),
         titre=theme.config["titre"], sujet=theme.config["sujet"],
         lecteur=theme.config["lecteur"], cats=", ".join(theme.categories),
         articles=articles_for_prompt(items), recap_block=recap_block, deja_block=deja_block,
