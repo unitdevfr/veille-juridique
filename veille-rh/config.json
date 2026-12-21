@@ -9,7 +9,7 @@
   "jour_envoi": "lundi",
   "duree": "5 à 8 minutes",
   "max_par_flux": 15,
-  "max_articles": 110,
+  "max_articles": 80,
   "categories": {
     "rh": "RH",
     "esat": "RH ESAT",

@@ -471,31 +471,43 @@ GEMINI_URL = os.environ.get(
     "GEMINI_ENDPOINT", "https://generativelanguage.googleapis.com/v1beta/models")
 
 
+LAST_RETRY_HOUR = 13  # à partir de cette heure (Paris), la liste de secours part quand même
+GEMINI_TIMEOUT = int(os.environ.get("GEMINI_TIMEOUT", "180"))  # secondes par essai
+GEMINI_ROUNDS = (0, 90, 240)  # attente avant chaque tour de tous les modèles (Gemini saturé)
+
+
 def call_gemini(prompt, api_key):
     models = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(),
                           "gemini-3.5-flash", "gemini-3.1-flash-lite",
-                          "gemini-flash-latest", "gemini-2.5-flash"] if m]
+                          "gemini-flash-latest"] if m]
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"temperature": 0.4}}).encode()
     last_error = None
-    for model in dict.fromkeys(models):
-        req = urllib.request.Request(
-            f"{GEMINI_URL}/{model}:generateContent", data=body, method="POST",
-            headers={"Content-Type": "application/json", "x-goog-api-key": api_key})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                data = json.loads(r.read())
-            text = "".join(p.get("text", "") for p in
-                           data["candidates"][0]["content"]["parts"])
-            text = re.sub(r"^\s*```(?:html)?\s*|\s*```\s*$", "", text.strip())
-            if text:
-                log(f"  rédigé par {model}")
-                return text
-        except urllib.error.HTTPError as exc:
-            last_error = f"{model} : HTTP {exc.code} {exc.read()[:300]!r}"
-        except Exception as exc:
-            last_error = f"{model} : {exc!r}"
-        log(f"  ! Gemini a échoué ({last_error})")
+    for n, pause in enumerate(GEMINI_ROUNDS, 1):
+        if pause:
+            log(f"  … Gemini indisponible, nouveau tour dans {pause} s ({n}/{len(GEMINI_ROUNDS)})")
+            time.sleep(pause)
+        for model in dict.fromkeys(models):
+            req = urllib.request.Request(
+                f"{GEMINI_URL}/{model}:generateContent", data=body, method="POST",
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key})
+            try:
+                with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT) as r:
+                    data = json.loads(r.read())
+                text = "".join(p.get("text", "") for p in
+                               data["candidates"][0]["content"]["parts"])
+                text = re.sub(r"^\s*```(?:html)?\s*|\s*```\s*$", "", text.strip())
+                if text:
+                    log(f"  rédigé par {model}")
+                    return text
+                last_error = f"{model} : réponse vide"
+            except urllib.error.HTTPError as exc:
+                last_error = f"{model} : HTTP {exc.code} {exc.read()[:200]!r}"
+                if exc.code == 404:  # modèle retiré : inutile de le réessayer
+                    models = [m for m in models if m != model]
+            except Exception as exc:
+                last_error = f"{model} : {exc!r}"
+            log(f"  ! Gemini a échoué ({last_error})")
     raise RuntimeError(last_error or "Gemini indisponible")
 
 
@@ -787,6 +799,11 @@ def main(argv):
                 if not sent:
                     raise RuntimeError("aucun lien valide dans la réponse de Gemini")
             except Exception as exc:
+                # En lancement automatique, tant qu'il reste des lancements dans la journée,
+                # on n'envoie pas la liste de secours : le lancement suivant réessaie Gemini.
+                if os.environ.get("SCHEDULED") and not test and now.hour < LAST_RETRY_HOUR:
+                    raise SystemExit(f"Gemini indisponible ({exc}) : pas d'envoi, "
+                                     "nouvel essai au prochain lancement")
                 log(f"  ! pas de résumé IA, liste simple envoyée ({exc})")
                 body = None
         if not body:

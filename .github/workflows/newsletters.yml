@@ -11,6 +11,10 @@ on:
     # l'e-mail arrive donc vers 7h23 toute l'année, hiver comme été.
     - cron: "23 5 * * *"
     - cron: "23 6 * * *"
+    # Lancements de rattrapage (10h23 et 13h23 à Paris) : ils n'envoient rien si l'édition
+    # du jour est déjà partie, et réessaient si Gemini était indisponible le matin.
+    - cron: "23 9 * * *"
+    - cron: "23 12 * * *"
   workflow_dispatch:
     inputs:
       theme:
@@ -32,7 +36,7 @@ concurrency:
 jobs:
   envoyer:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 1   # une à la fois, pour que les archives s'enregistrent sans conflit
