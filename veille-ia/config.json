@@ -1,18 +1,49 @@
 {
   "titre": "Veille IA",
-  "lecteur": "un lecteur francophone qui travaille dans une structure médico-sociale (ESAT, comptabilité analytique, RH, suivi du temps de travail)",
+  "lecteur": "un lecteur francophone curieux de l'intelligence artificielle, qui n'est pas développeur",
   "sujet": "l'intelligence artificielle",
   "categories": {
     "actu": "Actualités",
-    "outils": "Nouveaux modèles et outils",
-    "travail": "IA au travail"
+    "voix": "Ils ont dit",
+    "outils": "Nouveaux modèles et outils"
   },
   "rubriques": [
     "« L'essentiel » : 3 phrases maximum sur ce qui compte aujourd'hui.",
-    "« Actualités » : 3 à 5 items (catégorie actu).",
+    "« Actualités » : 3 à 5 items, sans répéter ce qui est dans « Ils ont dit ».",
+    "« Ils ont dit » : 3 à 6 items, un item par personne, uniquement parmi les personnalités suivies, et seulement si un article fourni (quelle que soit sa catégorie) rapporte ce qu'elle a elle-même dit ou écrit récemment sur l'IA. En gras : le nom, avec sa fonction ; puis l'idée en 1 à 2 phrases, attribuée à la personne (« Il estime que… », « Elle critique… »), sans rien ajouter à ce que disent le titre et le résumé de l'article. Après le nom de la source, écris « article du JJ/MM » : c'est la date de l'article, ne la présente jamais comme celle de la déclaration. Si l'article évoque une réaction collective, n'attribue à une personne que ce qui lui est nommément attribué. Varie les points de vue. N'inclus ni les articles qui parlent d'une personne sans rapporter ses propos, ni la vie privée, la fortune ou la Bourse. Ne cite pas les absents.",
     "« Nouveaux modèles et outils » : 2 à 4 items (catégorie outils).",
-    "« IA au travail » : 1 à 3 items (catégorie travail), chacun avec une idée concrète applicable en compta, RH ou ESAT.",
-    "« À tester aujourd'hui » : une suggestion pratique et simple."
+    "« À tester aujourd'hui » : une suggestion pratique et simple avec un outil d'IA."
+  ],
+  "rubriques_week_end": [
+    "« L'essentiel » : 2 phrases maximum.",
+    "« À retenir ce week-end » : 3 à 4 items au total, les plus importants.",
+    "« Ils ont dit » : 2 à 3 items, un item par personne, uniquement parmi les personnalités suivies, et seulement si un article fourni (quelle que soit sa catégorie) rapporte ce qu'elle a elle-même dit ou écrit récemment sur l'IA. En gras : le nom, avec sa fonction ; puis l'idée en 1 à 2 phrases, attribuée à la personne (« Il estime que… », « Elle critique… »), sans rien ajouter à ce que disent le titre et le résumé de l'article. Après le nom de la source, écris « article du JJ/MM » : c'est la date de l'article, ne la présente jamais comme celle de la déclaration. Si l'article évoque une réaction collective, n'attribue à une personne que ce qui lui est nommément attribué. Varie les points de vue. N'inclus ni les articles qui parlent d'une personne sans rapporter ses propos, ni la vie privée, la fortune ou la Bourse. Ne cite pas les absents."
+  ],
+  "consignes": [
+    "Uniquement de l'IA : écarte tout article dont l'intelligence artificielle n'est pas le sujet principal (cybersécurité, fuite de données, high-tech, bourse, logiciels de gestion ou RH où l'IA n'est qu'évoquée), même si une rubrique reste courte. Cette règle vaut aussi pour « La semaine en bref ».",
+    "Pas d'article ni de conseil centré sur la comptabilité, les ressources humaines ou les ESAT : une autre newsletter les couvre."
+  ],
+  "personnalites": [
+    "Elon Musk (SpaceX, xAI, Tesla)",
+    "Sam Altman (PDG d'OpenAI)",
+    "Dario Amodei (PDG d'Anthropic)",
+    "Demis Hassabis (président de Google DeepMind)",
+    "Jensen Huang (PDG de Nvidia)",
+    "Satya Nadella (PDG de Microsoft)",
+    "Mustafa Suleyman (PDG de Microsoft AI)",
+    "Mark Zuckerberg (PDG de Meta)",
+    "Arthur Mensch (PDG de Mistral AI)",
+    "Clément Delangue (PDG de Hugging Face)",
+    "Yann LeCun (président d'AMI Labs, prix Turing)",
+    "Geoffrey Hinton (prix Nobel, prix Turing)",
+    "Yoshua Bengio (LawZero, prix Turing)",
+    "Fei-Fei Li (directrice scientifique d'AMD, Stanford)",
+    "Ilya Sutskever (PDG de SSI)",
+    "Andrej Karpathy (Anthropic)",
+    "Jakub Pachocki (directeur scientifique d'OpenAI)",
+    "Andrew Ng (DeepLearning.AI)",
+    "Stuart Russell (université de Berkeley)",
+    "Timnit Gebru (institut DAIR)"
   ],
   "heure_envoi": 7,
   "week_end": "courte",
@@ -36,5 +67,6 @@
       "Bitcoin.fr"
     ],
     "mots": []
-  }
+  },
+  "max_articles": 140
 }
