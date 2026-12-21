@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - run: python -u newsletter/audit_sources.py veille-ia candidats.txt
       - name: Apercu
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -21,10 +22,3 @@ jobs:
         run: |
           python -u newsletter/newsletter.py veille-ia
           echo "=====APERCU"; cat veille-ia/apercu.html
-          echo "=====WEEKEND"
-          python -u -c "
-          import sys; sys.path.insert(0,'newsletter')
-          import newsletter as nl
-          nl.edition_kind=lambda *a:'courte'
-          nl.main(['x','veille-ia'])"
-          cat veille-ia/apercu.html

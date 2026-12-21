@@ -1,2 +1,7 @@
-voix | https://www.bing.com/news/search?q=%22Yann+LeCun%22&format=rss&setlang=fr&cc=FR
-voix | https://www.bing.com/news/search?q=%22Sam+Altman%22+says&format=rss&setlang=en&cc=US
+voix | https://www.bing.com/news/search?q=%22Yann+LeCun%22+IA&format=rss&setlang=fr&cc=FR
+voix | https://www.bing.com/news/search?q=%22Arthur+Mensch%22+IA&format=rss&setlang=fr&cc=FR
+voix | https://www.bing.com/news/search?q=%28%22Elon+Musk%22+OR+%22Sam+Altman%22%29+AI+says&format=rss&setlang=en&cc=US
+voix | https://www.bing.com/news/search?q=%28%22Dario+Amodei%22+OR+%22Demis+Hassabis%22%29+AI+says&format=rss&setlang=en&cc=US
+voix | https://www.bing.com/news/search?q=%28%22Jensen+Huang%22+OR+%22Satya+Nadella%22+OR+%22Mustafa+Suleyman%22+OR+%22Mark+Zuckerberg%22%29+AI+says&format=rss&setlang=en&cc=US
+voix | https://www.bing.com/news/search?q=%28%22Geoffrey+Hinton%22+OR+%22Yoshua+Bengio%22+OR+%22Stuart+Russell%22%29+AI+says&format=rss&setlang=en&cc=US
+voix | https://www.bing.com/news/search?q=%28%22Fei-Fei+Li%22+OR+%22Ilya+Sutskever%22+OR+%22Andrej+Karpathy%22+OR+%22Andrew+Ng%22%29+AI+says&format=rss&setlang=en&cc=US
