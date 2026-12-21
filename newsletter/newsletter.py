@@ -73,6 +73,7 @@ DEFAULT_CONFIG = {
     "duree": "",                 # durée de lecture visée (défaut : selon la fréquence)
     "max_par_flux": 8,           # articles gardés par flux
     "max_articles": 70,          # articles transmis à Gemini au total
+    "objet": "",                 # objet de l'e-mail ({titre}, {date}, {date_courte})
 }
 MAX_PER_FEED = 8
 MAX_ITEMS_TOTAL = 70
@@ -704,7 +705,9 @@ def main(argv):
         (theme.dir / "apercu.html").write_text(page, encoding="utf-8")
         log(f"DRY_RUN : pas d'envoi, aperçu dans {theme.name}/apercu.html")
     else:
-        subject = f"{'[TEST] ' if test else ''}{title} — {date_txt}"
+        objet = theme.config.get("objet") or "{titre} — {date}"
+        subject = ("[TEST] " if test else "") + objet.format(
+            titre=title, date=date_txt, date_courte=f"{today.day} {MOIS[today.month - 1]} {today.year}")
         send_mail(title, subject, page, html_to_text(body))
     if test:
         log("Mode test : archives et historique non modifiés")
