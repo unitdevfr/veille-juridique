@@ -1,25 +1,29 @@
 {
   "titre": "Veille RH",
-  "lecteur": "un responsable administratif et comptable d'une structure médico-sociale associative qui gère des ESAT (travailleurs handicapés accompagnés) et des salariés de droit commun, et qui doit repérer à temps toute nouvelle obligation de l'employeur ou de l'ESAT",
-  "sujet": "les ressources humaines, le droit du travail, la paie et la protection sociale, avec une attention particulière aux ESAT et au secteur médico-social",
+  "lecteur": "un responsable administratif et comptable d'une structure associative du médico-social et de l'insertion, qui gère des salariés de droit commun, des ESAT (travailleurs handicapés accompagnés) et des ateliers et chantiers d'insertion (ACI, salariés en insertion en CDDI), et qui doit repérer à temps toute obligation nouvelle ou modifiée de l'employeur",
+  "sujet": "les ressources humaines : droit du travail et paie, ESAT, complémentaire santé et prévoyance (mutuelle), ateliers et chantiers d'insertion (ACI, IAE)",
+  "frequence": "hebdomadaire",
+  "jour_envoi": "lundi",
+  "duree": "5 à 8 minutes",
+  "max_par_flux": 15,
+  "max_articles": 110,
   "categories": {
-    "esat": "ESAT et médico-social",
-    "droit": "Droit du travail",
-    "paie": "Paie, cotisations et protection sociale",
-    "branche": "Convention collective et branche"
+    "rh": "RH",
+    "esat": "RH ESAT",
+    "mutuelle": "RH Mutuelle",
+    "aci": "RH ACI"
   },
   "rubriques": [
-    "« L'essentiel » : 3 phrases maximum sur ce qui compte aujourd'hui pour l'employeur.",
-    "« Obligations et échéances » : uniquement les textes ou annonces qui créent, modifient ou datent une obligation pour l'employeur ou pour un ESAT (loi, décret, arrêté, circulaire, taux, seuil). Pour chacun : ce qui change, qui est concerné, à partir de quand, et ce qu'il faut faire. Si rien de tel aujourd'hui, écrire simplement « Rien de nouveau aujourd'hui ».",
-    "« ESAT et médico-social » : 1 à 4 items (catégorie esat) : droits des travailleurs d'ESAT, financement, aides de l'État, réformes du secteur.",
-    "« Droit du travail » : 2 à 4 items (catégorie droit), jurisprudence comprise.",
-    "« Paie, cotisations et protection sociale » : 1 à 3 items (catégorie paie) : Urssaf, Smic, complémentaire santé, prévoyance, retraite.",
-    "« Convention collective et branche » : 0 à 2 items (catégorie branche) ; rubrique omise s'il n'y a rien.",
-    "« À vérifier chez nous » : une vérification concrète à faire dans la structure, tirée d'un article de cette édition (par exemple : notre contrat de mutuelle ESAT couvre-t-il bien tous les travailleurs ?)."
+    "« L'essentiel de la semaine » : 3 phrases maximum, en commençant par ce qui est le plus important pour l'employeur.",
+    "« 🔴 Obligatoire — à faire » : uniquement les obligations nouvelles ou modifiées (loi, décret, arrêté, circulaire, taux, seuil, déclaration) et les échéances proches, classées de la plus urgente à la moins urgente. Chaque item commence par son domaine entre crochets ([RH], [RH ESAT], [RH Mutuelle] ou [RH ACI]) puis précise : ce qui change, qui est concerné, à partir de quand, et ce qu'il faut faire.",
+    "« 🟠 À anticiper » : textes en préparation, réformes annoncées, échéances des prochains mois, classés par importance, avec le domaine entre crochets au début.",
+    "« 🟢 Bon à savoir » : informations utiles sans obligation immédiate (jurisprudence, bonnes pratiques, aides, chiffres), classées par importance, avec le domaine entre crochets au début. 4 à 8 items.",
+    "« Calendrier » : liste à puces des dates clés citées dans les articles de cette édition (date — ce qui se passe — domaine), dans l'ordre chronologique. Aucune date qui ne figure pas dans les articles.",
+    "« À vérifier chez nous » : 1 à 3 vérifications concrètes à faire dans la structure, tirées des articles de cette édition, la plus importante d'abord."
   ],
   "heure_envoi": 7,
   "week_end": "aucune",
-  "recap_lundi": true,
+  "recap_lundi": false,
   "exclure": {
     "medias": [
       "Hassan KOHEN",

@@ -23,10 +23,11 @@ Variables d'environnement :
   GMAIL_USER          adresse Gmail qui envoie
   GMAIL_APP_PASSWORD  mot de passe d'application Gmail (16 caractères)
   MAIL_TO             destinataire(s), séparés par des virgules (défaut : GMAIL_USER)
+  MAIL_BCC            destinataire(s) en copie cachée (invisibles dans l'e-mail et le journal)
   GEMINI_API_KEY      clé API Gemini (facultatif mais recommandé)
 Options facultatives :
   GEMINI_MODEL        modèle Gemini (défaut : gemini-3.5-flash, puis d'autres en secours)
-  HOURS_BACK          fenêtre de recherche en heures (défaut : 48, 72 le lundi)
+  HOURS_BACK          fenêtre de recherche en heures (défaut : 48, 72 le lundi, 192 en hebdo)
   SCHEDULED=1         lancement automatique : n'envoie qu'à partir de heure_envoi (heure de
                       Paris) et une seule fois par jour (voir le workflow)
   TEST_MODE=1         envoi de test : édition complète, sans archive ni historique
@@ -65,6 +66,11 @@ DEFAULT_CONFIG = {
     "week_end": "courte",      # "normale", "courte" ou "aucune"
     "recap_lundi": True,       # le lundi : 72 h d'articles + « La semaine en bref »
     "exclure": {"medias": [], "mots": []},  # médias et mots à écarter avant Gemini
+    "frequence": "quotidienne",  # ou "hebdomadaire" (une édition par semaine)
+    "jour_envoi": "lundi",       # jour de l'édition hebdomadaire
+    "duree": "",                 # durée de lecture visée (défaut : selon la fréquence)
+    "max_par_flux": 8,           # articles gardés par flux
+    "max_articles": 70,          # articles transmis à Gemini au total
 }
 MAX_PER_FEED = 8
 MAX_ITEMS_TOTAL = 70
@@ -269,8 +275,14 @@ def collect(sources, hours_back, already_sent, exclusions=None):
 
 # ---------------------------------------------------------------- édition du jour
 
+def is_weekly(theme):
+    return str(theme.config.get("frequence", "")).lower().startswith("hebdo")
+
+
 def edition_kind(theme, day):
-    """'normale', 'courte' (week-end) ou 'lundi' (récap de la semaine)."""
+    """'normale', 'courte' (week-end), 'lundi' (récap de la semaine) ou 'hebdo'."""
+    if is_weekly(theme):
+        return "hebdo"
     if day.weekday() >= 5 and theme.config["week_end"] == "courte":
         return "courte"
     if day.weekday() == 0 and theme.config["recap_lundi"]:
@@ -310,13 +322,13 @@ def recent_topics(theme, day, days=3, limit=40):
 
 # ---------------------------------------------------------------- rédaction
 
-PROMPT = """Tu es le rédacteur de la newsletter quotidienne « {titre} » sur {sujet},
+PROMPT = """Tu es le rédacteur de la newsletter {periodicite} « {titre} » sur {sujet},
 pour {lecteur}.
 
 Voici les articles publiés récemment (JSON). Chaque article a une catégorie : {cats}.
 {articles}
 {recap_block}{deja_block}
-Rédige la newsletter du {date}, en français, lisible en {duree}, avec ces rubriques :
+Rédige la newsletter {du_quand}, en français, lisible en {duree}, avec ces rubriques :
 {rubriques}
 
 Règles strictes :
@@ -331,7 +343,7 @@ Règles strictes :
   Méfie-toi d'une source inconnue qui annonce un fait spectaculaire que rien d'autre ne confirme.
 - Choisis les articles les plus importants ; regroupe les doublons ; ignore ceux sans rapport
   avec {sujet}.
-- Si une rubrique n'a aucun article pertinent, écris simplement « Rien de marquant aujourd'hui. »
+- Si une rubrique n'a aucun article pertinent, écris simplement « Rien de marquant {periode}. »
 - Paraphrase, pas de longues citations.
 
 Format de sortie : uniquement un fragment HTML (pas de <html>, <head> ni <body>, pas de ``` ),
@@ -347,7 +359,7 @@ def build_prompt(theme, items, date_txt, kind, recap, deja=()):
         duree = "1 à 2 minutes (édition du week-end)"
     else:
         rubriques = list(theme.config["rubriques"])
-        duree = "3 à 5 minutes"
+        duree = theme.config.get("duree") or ("5 à 8 minutes" if kind == "hebdo" else "3 à 5 minutes")
     recap_block = ""
     if kind == "lundi" and recap:
         rubriques.append("« La semaine en bref » : 3 à 5 puces qui résument la semaine écoulée, "
@@ -362,7 +374,9 @@ def build_prompt(theme, items, date_txt, kind, recap, deja=()):
         titre=theme.config["titre"], sujet=theme.config["sujet"],
         lecteur=theme.config["lecteur"], cats=", ".join(theme.categories),
         articles=articles_for_prompt(items), recap_block=recap_block, deja_block=deja_block,
-        date=date_txt, duree=duree,
+        du_quand=(f"de la semaine (édition du {date_txt})" if kind == "hebdo" else f"du {date_txt}"),
+        periodicite="hebdomadaire" if kind == "hebdo" else "quotidienne",
+        periode="cette semaine" if kind == "hebdo" else "aujourd'hui", duree=duree,
         rubriques="\n".join(f"{n}. {r}" for n, r in enumerate(rubriques, 1)))
 
 
@@ -526,6 +540,8 @@ def send_mail(sender_name, subject, html_body, text_body):
     user = os.environ["GMAIL_USER"].strip()
     password = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
     to = [a.strip() for a in os.environ.get("MAIL_TO", "").split(",") if a.strip()] or [user]
+    # Copie cachée : absente des en-têtes (personne ne la voit) et jamais écrite dans le journal
+    bcc = [a.strip() for a in os.environ.get("MAIL_BCC", "").split(",") if a.strip()]
     host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
     port = int(os.environ.get("SMTP_PORT", "465"))
 
@@ -540,15 +556,15 @@ def send_mail(sender_name, subject, html_body, text_body):
     if port == 465:
         with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=60) as s:
             s.login(user, password)
-            s.sendmail(user, to, msg.as_string())
+            s.sendmail(user, to + bcc, msg.as_string())
     else:
         with smtplib.SMTP(host, port, timeout=60) as s:
             if s.has_extn("starttls"):
                 s.starttls(context=ssl.create_default_context())
             if password:
                 s.login(user, password)
-            s.sendmail(user, to, msg.as_string())
-    log(f"  e-mail envoyé à {', '.join(to)}")
+            s.sendmail(user, to + bcc, msg.as_string())
+    log(f"  e-mail envoyé à {', '.join(to)}" + (f" + {len(bcc)} en copie cachée" if bcc else ""))
 
 
 # ---------------------------------------------------------------- état
@@ -576,6 +592,7 @@ def _flag(name):
 
 
 def main(argv):
+    global MAX_PER_FEED, MAX_ITEMS_TOTAL
     if len(argv) < 2:
         raise SystemExit("Usage : python newsletter/newsletter.py <dossier-du-thème>")
     theme = Theme(argv[1])
@@ -587,11 +604,18 @@ def main(argv):
     scheduled = _flag("SCHEDULED") and not test
     date_txt = date_fr(now)
     kind = edition_kind(theme, today)
+    MAX_PER_FEED = int(theme.config.get("max_par_flux") or MAX_PER_FEED)
+    MAX_ITEMS_TOTAL = int(theme.config.get("max_articles") or MAX_ITEMS_TOTAL)
 
     log(f"== {title} — {date_txt} (édition {kind}) ==")
 
     if scheduled:
-        if theme.config["week_end"] == "aucune" and today.weekday() >= 5:
+        if kind == "hebdo":
+            jour = str(theme.config.get("jour_envoi", "lundi")).lower()
+            if JOURS[today.weekday()] != jour:
+                log(f"Édition hebdomadaire : envoi le {jour} seulement")
+                return 0
+        elif theme.config["week_end"] == "aucune" and today.weekday() >= 5:
             log("Pas d'édition le week-end (config.json : week_end = aucune)")
             return 0
         if now.hour < int(theme.config["heure_envoi"]):
@@ -602,7 +626,7 @@ def main(argv):
             log("Édition du jour déjà envoyée : rien à faire")
             return 0
 
-    default_hours = 72 if kind == "lundi" else 48
+    default_hours = {"lundi": 72, "hebdo": 192}.get(kind, 48)
     hours = int(os.environ.get("HOURS_BACK") or default_hours)
     sources = load_sources(theme)
     log(f"{len(sources)} flux à lire (articles des {hours} dernières heures)")
@@ -620,7 +644,7 @@ def main(argv):
         if api_key:
             try:
                 recap = week_recap(theme, today) if kind == "lundi" else ""
-                deja = recent_topics(theme, today)
+                deja = recent_topics(theme, today, days=10 if kind == "hebdo" else 3)
                 if deja:
                     log(f"  {len(deja)} sujet(s) déjà traité(s) ces derniers jours transmis à Gemini")
                 prompt = build_prompt(theme, items, date_txt, kind, recap, deja)

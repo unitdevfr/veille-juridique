@@ -39,10 +39,13 @@ jobs:
       matrix:
         include:
           # theme : dossier du thème     destinataires : nom du secret (adresses séparées par des virgules)
+          # copie_cachee : nom du secret des adresses en copie cachée (facultatif)
           - theme: veille-ia
             destinataires: VEILLE_IA_TO
+            copie_cachee: VEILLE_IA_BCC
           - theme: veille-rh
             destinataires: VEILLE_RH_TO
+            copie_cachee: VEILLE_RH_BCC
     steps:
       - uses: actions/checkout@v4
         if: inputs.theme == '' || inputs.theme == matrix.theme
@@ -61,6 +64,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Destinataires propres à chaque newsletter (sinon : l'adresse EMAIL_SENDER)
           MAIL_TO: ${{ secrets[matrix.destinataires] }}
+          MAIL_BCC: ${{ secrets[matrix.copie_cachee] }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           TEST_MODE: ${{ inputs.test }}
           SCHEDULED: ${{ github.event_name == 'schedule' }}

@@ -25,7 +25,9 @@ chaque matin pour chaque thème.
                destinataires: VEILLE_RH_TO
    ```
 
-5. *(Facultatif)* créer le secret `VEILLE_RH_TO` avec les adresses des destinataires.
+5. *(Facultatif)* créer le secret `VEILLE_RH_TO` avec les adresses des destinataires,
+   et `VEILLE_RH_BCC` pour des adresses en copie cachée (invisibles dans l'e-mail et le journal ;
+   ajouter `copie_cachee: VEILLE_RH_BCC` sur la ligne du thème dans le workflow).
    Sans lui, l'e-mail part vers l'adresse `EMAIL_SENDER`.
 6. Tester : *Actions* → *Newsletters de veille* → *Run workflow*, thème `veille-rh`, case « test » cochée.
 
