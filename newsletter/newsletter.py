@@ -43,7 +43,9 @@ import re
 import smtplib
 import ssl
 import sys
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
@@ -75,6 +77,8 @@ DEFAULT_CONFIG = {
 MAX_PER_FEED = 8
 MAX_ITEMS_TOTAL = 70
 RECAP_MAX_CHARS = 9000
+FEED_PAUSE = float(os.environ.get("FEED_PAUSE", "3"))  # secondes entre deux appels au même site
+RETRY_DELAYS = (15, 45, 90)
 USER_AGENT = "Mozilla/5.0 (compatible; VeilleNewsletter/2.0; +https://github.com)"
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
@@ -213,10 +217,35 @@ def parse_feed(data, category, feed_url):
     return items
 
 
-def fetch(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+_last_call = {}
+_refused = set()  # sites qui ont tout refusé : un seul nouvel essai ensuite
+
+
+def fetch(url, timeout=20, retries=3):
+    """Télécharge un flux. Google Actualités limite les appels en rafale depuis les serveurs
+    GitHub : on espace les appels vers un même site et on réessaie après un refus (429, 5xx)."""
+    host = urllib.parse.urlsplit(url).netloc
+    if host in _refused:
+        retries = min(retries, 1)
+    for attempt in range(retries + 1):
+        wait = FEED_PAUSE - (time.monotonic() - _last_call.get(host, -1e9))
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[host] = time.monotonic()
+        req = urllib.request.Request(url, headers={
+            "User-Agent": USER_AGENT, "Accept-Language": "fr-FR,fr;q=0.9"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as exc:
+            if attempt < retries and (exc.code == 429 or exc.code >= 500):
+                delay = RETRY_DELAYS[min(attempt, len(RETRY_DELAYS) - 1)]
+                log(f"  … refus HTTP {exc.code}, nouvel essai dans {delay} s")
+                time.sleep(delay)
+                continue
+            if exc.code == 429 or exc.code >= 500:
+                _refused.add(host)
+            raise
 
 
 def title_key(title):
@@ -242,12 +271,14 @@ def is_excluded(item, exclusions):
 def collect(sources, hours_back, already_sent, exclusions=None):
     since = datetime.now(timezone.utc) - timedelta(hours=hours_back)
     seen_links, seen_titles, out = set(already_sent), set(already_sent), []
-    excluded = 0
+    excluded = failed = 0
     for cat, url, prio in sources:
         try:
             items = parse_feed(fetch(url), cat, url)
         except Exception as exc:  # un flux en panne ne bloque pas les autres
-            log(f"  ! flux ignoré ({exc.__class__.__name__}) : {url}")
+            code = getattr(exc, "code", "")
+            log(f"  ! flux ignoré ({exc.__class__.__name__}{' ' + str(code) if code else ''}) : {url}")
+            failed += 1
             continue
         kept = 0
         for it in items:
@@ -269,6 +300,12 @@ def collect(sources, hours_back, already_sent, exclusions=None):
         log(f"  {kept:2d} article(s){' [prioritaire]' if prio else ''} : {url}")
     if excluded:
         log(f"  {excluded} article(s) écarté(s) par les exclusions de config.json")
+    if sources and failed == len(sources):
+        # Aucun flux lisible : on n'envoie pas une édition vide. L'échec déclenche l'alerte
+        # par e-mail et, en lancement automatique, le lancement suivant réessaie.
+        raise SystemExit("Aucun flux n'a pu être lu : pas d'envoi (nouvel essai au prochain lancement)")
+    if failed > len(sources) // 2:
+        log(f"  ! attention : {failed} flux sur {len(sources)} n'ont pas pu être lus")
     out.sort(key=lambda i: i["date"] or since, reverse=True)
     return out[:MAX_ITEMS_TOTAL]
 
