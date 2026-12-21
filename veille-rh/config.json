@@ -1,6 +1,8 @@
 {
-  "titre": "Veille RH",
-  "objet": "{titre} hebdo — RH · ESAT · Mutuelle · ACI — semaine du {date_courte}",
+  "titre": "Veille RH hebdo",
+  "objet": "{titre}",
+  "mise_en_page": "magazine",
+  "pastilles": true,
   "lecteur": "un responsable administratif et comptable d'une structure associative du médico-social et de l'insertion, qui gère des salariés de droit commun, des ESAT (travailleurs handicapés accompagnés) et des ateliers et chantiers d'insertion (ACI, salariés en insertion en CDDI), et qui doit repérer à temps toute obligation nouvelle ou modifiée de l'employeur",
   "sujet": "les ressources humaines : droit du travail et paie, ESAT, complémentaire santé et prévoyance (mutuelle), ateliers et chantiers d'insertion (ACI, IAE)",
   "frequence": "hebdomadaire",

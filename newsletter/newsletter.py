@@ -74,6 +74,8 @@ DEFAULT_CONFIG = {
     "max_par_flux": 8,           # articles gardés par flux
     "max_articles": 70,          # articles transmis à Gemini au total
     "objet": "",                 # objet de l'e-mail ({titre}, {date}, {date_courte})
+    "mise_en_page": "",          # "" (sobre) ou "magazine" (rubriques en cartes colorées)
+    "pastilles": False,          # magazine : catégories affichées en pastilles sous le titre
 }
 MAX_PER_FEED = 8
 MAX_ITEMS_TOTAL = 70
@@ -516,7 +518,9 @@ def simple_digest(theme, items):
     return "\n".join(parts), listed
 
 
-def wrap_html(title, date_txt, body, archives_url=""):
+def wrap_html(title, date_txt, body, archives_url="", layout="", subtitle="", tags=()):
+    if layout == "magazine":
+        return wrap_magazine(title, date_txt, body, archives_url, subtitle, tags)
     archives = (f' Toutes les éditions : <a href="{html.escape(archives_url, quote=True)}">'
                 f'{html.escape(archives_url)}</a>' if archives_url else "")
     return f"""<!DOCTYPE html>
@@ -534,6 +538,90 @@ font-family:Georgia,'Times New Roman',serif;color:#1d1d1f;line-height:1.55;font-
 <p style="font-family:Arial,sans-serif;font-size:12px;color:#8a8a92;margin-top:32px;">
 Généré automatiquement à partir de flux RSS. Vérifiez les informations importantes à la source.{archives}</p>
 </div></body></html>"""
+
+
+
+# ---------------------------------------------------------------- mise en page « magazine »
+# Styles en ligne et tableaux : c'est ce qu'Outlook et Gmail affichent le plus fidèlement.
+
+SANS = "font-family:'Segoe UI',Helvetica,Arial,sans-serif;"
+SECTION_STYLES = [  # (mots repérés dans le titre de rubrique, couleur, fond)
+    (("obligatoire", "à faire", "🔴"), "#c62828", "#fdf1f1"),
+    (("anticiper", "🟠"), "#e07800", "#fff6ea"),
+    (("bon à savoir", "🟢"), "#2e7d32", "#f0f8f0"),
+    (("calendrier", "échéance"), "#1565c0", "#eef4fc"),
+    (("vérifier",), "#6a1b9a", "#f6effa"),
+    (("essentiel",), "#16324f", "#eef2f7"),
+]
+TAG_COLORS = {"RH": "#16324f", "RH ESAT": "#00796b", "RH MUTUELLE": "#ad1457", "RH ACI": "#ef6c00"}
+
+
+def _section_style(heading):
+    low = heading.lower()
+    for keys, color, bg in SECTION_STYLES:
+        if any(k in low for k in keys):
+            return color, bg
+    return "#16324f", "#f5f6f8"
+
+
+def _tag(m):
+    label = m.group(1).strip()
+    color = TAG_COLORS.get(label.upper(), "#455a64")
+    return (f'<span style="display:inline-block;{SANS}font-size:11px;font-weight:700;letter-spacing:.5px;'
+            f'text-transform:uppercase;color:#ffffff;background:{color};border-radius:10px;'
+            f'padding:2px 9px;margin-right:6px;vertical-align:1px;">{html.escape(label)}</span>')
+
+
+def style_magazine(body):
+    """Découpe le fragment de Gemini en rubriques et les met en forme (cartes colorées)."""
+    body = re.sub(r"\[(RH(?:\s+(?:ESAT|Mutuelle|ACI))?)\]", _tag, body, flags=re.I)
+    body = re.sub(r"<ul[^>]*>", '<ul style="margin:0;padding:0 0 0 18px;">', body)
+    body = re.sub(r"<li[^>]*>", '<li style="margin:0 0 16px;padding:0 0 0 2px;">', body)
+    body = re.sub(r"<p[^>]*>", '<p style="margin:0 0 12px;">', body)
+    body = re.sub(r"<strong[^>]*>", '<strong style="color:#16324f;">', body)
+    body = re.sub(r'<a href="([^"]+)"[^>]*>(.*?)</a>',
+                  r'<a href="\1" style="color:#1565c0;font-weight:600;text-decoration:none;'
+                  r'border-bottom:1px solid #b6cdee;">\2&nbsp;→</a>', body, flags=re.S)
+    parts = re.split(r"<h2[^>]*>(.*?)</h2>", body, flags=re.S)
+    out = [parts[0]] if parts[0].strip() else []
+    for heading, content in zip(parts[1::2], parts[2::2]):
+        color, bg = _section_style(html.unescape(re.sub(r"<[^>]+>", "", heading)))
+        out.append(f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;">
+<tr><td style="background:{bg};border-left:5px solid {color};border-radius:6px;padding:20px 22px;">
+<h2 style="{SANS}font-size:19px;line-height:1.3;color:{color};margin:0 0 14px;">{heading}</h2>
+<div style="{SANS}font-size:15px;line-height:1.65;color:#2b2b30;">{content.strip()}</div>
+</td></tr></table>""")
+    return "\n".join(out)
+
+
+def wrap_magazine(title, date_txt, body, archives_url="", subtitle="", tags=()):
+    chips = "".join(
+        f'<span style="display:inline-block;{SANS}font-size:11px;font-weight:700;letter-spacing:.5px;'
+        f'text-transform:uppercase;color:#16324f;background:#ffffff;border-radius:10px;padding:3px 10px;'
+        f'margin:0 6px 6px 0;">{html.escape(t)}</span>' for t in tags)
+    archives = (f'<br><a href="{html.escape(archives_url, quote=True)}" style="color:#6b7a8c;">'
+                f'Toutes les éditions</a>' if archives_url else "")
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>{html.escape(title)} — {html.escape(date_txt)}</title></head>
+<body style="margin:0;padding:0;background:#e9edf2;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#e9edf2;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:660px;">
+<tr><td style="background:#16324f;border-radius:10px 10px 0 0;padding:30px 28px 24px;">
+<div style="{SANS}font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9fb6d1;">{html.escape(subtitle or date_txt)}</div>
+<h1 style="{SANS}font-size:30px;line-height:1.2;color:#ffffff;margin:6px 0 16px;">{html.escape(title)}</h1>
+{chips}
+</td></tr>
+<tr><td style="background:#ffffff;padding:26px 22px 8px;border-radius:0 0 10px 10px;">
+{style_magazine(body)}
+</td></tr>
+<tr><td style="padding:18px 10px;{SANS}font-size:12px;line-height:1.6;color:#6b7a8c;text-align:center;">
+Généré automatiquement à partir de flux d'actualité. Vérifiez les informations importantes à la source.{archives}
+</td></tr>
+</table></td></tr></table></body></html>"""
 
 
 def write_index(theme):
@@ -704,7 +792,11 @@ def main(argv):
         if not body:
             body, sent = simple_digest(theme, items)
 
-    page = wrap_html(title, date_txt, body, theme.pages_url)
+    subtitle = (f"Semaine du {today.day} {MOIS[today.month - 1]} {today.year}"
+                if kind == "hebdo" else date_txt)
+    page = wrap_html(title, date_txt, body, theme.pages_url,
+                     layout=theme.config.get("mise_en_page", ""), subtitle=subtitle,
+                     tags=list(theme.categories.values()) if theme.config.get("pastilles") else ())
     if not test:
         theme.archive_dir.mkdir(parents=True, exist_ok=True)
         theme.archive_path(today).write_text(page, encoding="utf-8")
