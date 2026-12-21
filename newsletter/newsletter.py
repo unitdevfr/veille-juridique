@@ -574,12 +574,17 @@ def html_to_text(fragment):
 
 # ---------------------------------------------------------------- envoi
 
+def split_addresses(text):
+    """Adresses séparées par des virgules, points-virgules, espaces ou retours à la ligne."""
+    return [a.strip("<>") for a in re.split(r"[,;\s]+", text or "") if "@" in a]
+
+
 def send_mail(sender_name, subject, html_body, text_body):
     user = os.environ["GMAIL_USER"].strip()
     password = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
-    to = [a.strip() for a in os.environ.get("MAIL_TO", "").split(",") if a.strip()] or [user]
+    to = split_addresses(os.environ.get("MAIL_TO", "")) or [user]
     # Copie cachée : absente des en-têtes (personne ne la voit) et jamais écrite dans le journal
-    bcc = [a.strip() for a in os.environ.get("MAIL_BCC", "").split(",") if a.strip()]
+    bcc = split_addresses(os.environ.get("MAIL_BCC", ""))
     host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
     port = int(os.environ.get("SMTP_PORT", "465"))
 
@@ -594,15 +599,19 @@ def send_mail(sender_name, subject, html_body, text_body):
     if port == 465:
         with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=60) as s:
             s.login(user, password)
-            s.sendmail(user, to + bcc, msg.as_string())
+            refused = s.sendmail(user, to + bcc, msg.as_string())
     else:
         with smtplib.SMTP(host, port, timeout=60) as s:
             if s.has_extn("starttls"):
                 s.starttls(context=ssl.create_default_context())
             if password:
                 s.login(user, password)
-            s.sendmail(user, to + bcc, msg.as_string())
+            refused = s.sendmail(user, to + bcc, msg.as_string())
     log(f"  e-mail envoyé à {', '.join(to)}" + (f" + {len(bcc)} en copie cachée" if bcc else ""))
+    if refused:
+        # Adresses refusées par le serveur : on le signale sans écrire les adresses cachées
+        details = [f"{a if a in to else 'copie cachée'} ({code})" for a, (code, _) in refused.items()]
+        raise RuntimeError("Adresse(s) refusée(s) par le serveur d'envoi : " + ", ".join(details))
 
 
 # ---------------------------------------------------------------- état
