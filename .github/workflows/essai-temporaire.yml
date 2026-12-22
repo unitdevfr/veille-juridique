@@ -1,0 +1,21 @@
+name: Essai temporaire (sans e-mail)
+on:
+  push:
+    branches: [essai-helium]
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: "1"
+          TEST_MODE: "1"
+        run: |
+          python -u newsletter/newsletter.py veille-ia
+          grep -o "Rédigé par [^<]*" veille-ia/apercu.html; grep -c "<li" veille-ia/apercu.html
