@@ -1,5 +1,84 @@
 [
   {
+    "title": "CELEX:32026R2839R(01): Rectificatif à la décision d’exécution (PESC) 2026/2839 du Conseil du 18 décembre 2026 mettant en œuvre le règlement (CE) n° 1183/2005 concernant des mesures restrictives en raison de la situation en République démocratique du Congo (JO L, 2026/2839, 21.12.2026)",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2839R(01)",
+    "source": "EUR-Lex Actualités",
+    "category": "ANTICOR",
+    "impact": "CRITIQUE",
+    "summary": "Mise à jour des mesures restrictives (sanctions internationales) concernant la RDC et la Russie.",
+    "action_requise": "Mettre à jour les listes de filtrage des tiers et partenaires commerciaux.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-21T23:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026R2841: Règlement d’exécution (UE) 2026/2841 du Conseil du 18 décembre 2026 mettant en œuvre le règlement (UE) 2024/2642 concernant des mesures restrictives eu égard aux activités déstabilisatrices menées par la Russie",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2841"
+      }
+    ]
+  },
+  {
+    "title": "Nouveau règlement général d’exemption par catégorie en matière d’aides d’État - CMS.law",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSUY4SUt3bS1VZFdHYjNhcVBSdWI3bGxSY0t5ZVpEOTBfUmEtejc1LXQtWmlLLTRrbzBkVmQzaDdaWmpFVFJSbEhubGxrNUJOVWVJeHluUDRwOHRsLVA3WlJDQWNHT1UtNFhMMkVTZWlvMjVTcmZBczFZSmV6b0dqMWo5SUpUUkVMUk9qeTYyVkU5NW95TlFYQ1Bidno3bmFza0M2VDBWSEp0ZHdMYVpTc0dpdUk?oc=5",
+    "source": "CMS Law",
+    "category": "AUTRE",
+    "impact": "IMPORTANT",
+    "summary": "Publication d'un nouveau règlement général d'exemption par catégorie (RGEC) concernant les aides d'État.",
+    "action_requise": "Vérifier si les subventions ou aides reçues par l'entreprise entrent dans le nouveau champ d'exemption.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-17T15:27:37+00:00"
+  },
+  {
+    "title": "RGPD et AI Act - La clé pour unifier vos processus de conformité - EQS Group",
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQT1oxSVpTc3FzNFhpWUVlbWNtYTVBSFRMekt2YUVsSkN2cXgyTVB3TlR5Qmd0RnJrNllaUUl4eVo4azMxRzQyTGRGWkc0dDNId1o5dUJTYVVXMlRmS2l3Y2oxc0k3TTl6b1RFdjRuZHRzZUgxVFA3aFhMbG45TGYxZnp6b1ZRUkFCYWVSMkQ1a0RMYW5DR2R3QXU4cFQ5ZmEtaFczQkJvd3I?oc=5",
+    "source": "EQS - The Fine Print",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Nécessité d'aligner les processus de conformité entre le RGPD et l'AI Act.",
+    "action_requise": "Réaliser une cartographie croisée des traitements de données et des systèmes d'IA.",
+    "echeance": "",
+    "cible": "DPO",
+    "pub_date": "2026-12-19T06:49:14+00:00"
+  },
+  {
+    "title": "CELEX:32026D2821: Décision (UE) 2026/2821 du Conseil du 14 décembre 2026 relative à la position à prendre, au nom de l’Union européenne, au sein du comité de la sécurité maritime (MSC) de l’Organisation maritime internationale, lors de sa 112e session, en ce qui concerne l’adoption d’amendements à la convention internationale de 1974 pour la sauvegarde de la vie humaine en mer (SOLAS), d’un projet de résolution sur les normes de performance pour les radiobalises de localisation des sinistres et d’un projet de résolution MSC sur les normes de performance pour les récepteurs en mode de télémétrie embarqués",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2821",
+    "source": "EUR-Lex Actualités",
+    "category": "AUTRE",
+    "impact": "IMPORTANT",
+    "summary": "Adoption d'amendements à la convention SOLAS sur la sécurité maritime et les équipements de radiocommunication.",
+    "action_requise": "Vérifier la conformité des équipements de sécurité pour les activités logistiques maritimes.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-21T23:00:00+00:00"
+  },
+  {
+    "title": "CELEX:32026L2824: Directive (UE) 2026/2824 du Parlement européen et du Conseil du 16 décembre 2026 modifiant les directives 2014/65/UE et (UE) 2022/2557 en ce qui concerne l’extension aux petites entreprises à moyenne capitalisation de certaines mesures d’atténuation disponibles pour les petites et moyennes entreprises à des fins de simplification (Texte présentant de l'intérêt pour l'EEE)",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026L2824",
+    "source": "EUR-Lex Actualités",
+    "category": "AUTRE",
+    "impact": "IMPORTANT",
+    "summary": "Extension aux entreprises à moyenne capitalisation de mesures de simplification initialement prévues pour les PME.",
+    "action_requise": "Évaluer si l'entreprise est éligible aux nouvelles mesures d'allègement réglementaire.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-21T23:00:00+00:00"
+  },
+  {
+    "title": "CELEX:32026R2699: Règlement (UE) 2026/2699 du Parlement européen et du Conseil du 25 novembre 2026 relatif à la compétence, la loi applicable, la reconnaissance et l’exécution des mesures et la coopération en matière de protection des adultes",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2699",
+    "source": "EUR-Lex Actualités",
+    "category": "AUTRE",
+    "impact": "IMPORTANT",
+    "summary": "Nouveau règlement européen relatif à la protection des adultes et à la coopération judiciaire.",
+    "action_requise": "Analyser l'impact sur les procédures de gestion des mandats de protection ou tutelles si applicable.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-20T23:00:00+00:00"
+  },
+  {
     "title": "Vulnérabilité dans Sonicwall Secure Mobile Access 1000 (18 décembre 2026)",
     "link": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024/",
     "source": "ANSSI (CERT-FR)",
@@ -2549,77 +2628,5 @@
     "echeance": "",
     "cible": "RSSI",
     "pub_date": "2026-12-02T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Mattermost Server (02 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1657/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Plusieurs vulnérabilités ont été découvertes dans Mattermost Server, portant atteinte à la sécurité globale de l'application de messagerie. Des patchs correctifs ont été mis à disposition par l'éditeur.",
-    "action_requise": "Mettre à jour Mattermost Server vers la dernière version sécurisée.",
-    "echeance": "",
-    "cible": "RSSI",
-    "pub_date": "2026-12-02T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Laravel (02 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1658/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Le framework Laravel présente plusieurs vulnérabilités exposant les applications web à des attaques en déni de service et des fuites de données. Les développeurs et administrateurs doivent procéder aux mises à jour requises.",
-    "action_requise": "Mettre à jour les dépendances du framework Laravel dans les projets d'applications web internes et exposés.",
-    "echeance": "",
-    "cible": "RSSI",
-    "pub_date": "2026-12-02T00:00:00+00:00"
-  },
-  {
-    "title": "Vulnérabilité dans FreeBSD (03 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1665/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Une vulnérabilité affectant les systèmes d'exploitation FreeBSD permet à un attaquant local d'obtenir une élévation de privilèges. Un correctif est disponible auprès de l'éditeur.",
-    "action_requise": "Appliquer la mise à jour de sécurité sur l'ensemble des serveurs hébergés sous FreeBSD.",
-    "echeance": "",
-    "cible": "RSSI",
-    "pub_date": "2026-12-03T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans les produits Shibboleth (03 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1664/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Des vulnérabilités dans les solutions d'authentification Shibboleth permettent l'exécution de code arbitraire, le contournement des politiques de sécurité et l'accès non autorisé aux données. Une mise à niveau des briques d'identité est recommandée.",
-    "action_requise": "Mettre à jour les instances Shibboleth Identity Provider et Service Provider.",
-    "echeance": "",
-    "cible": "RSSI",
-    "pub_date": "2026-12-03T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Redmine (03 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1667/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "L'outil de gestion de projet Redmine est touché par des vulnérabilités de déni de service, d'atteinte à la confidentialité et d'injection de code indirecte (XSS). L'ANSSI invite à mettre à jour les instances concernées.",
-    "action_requise": "Mettre à jour Redmine vers une version révisée pour neutraliser les failles XSS et de fuite d'information.",
-    "echeance": "",
-    "cible": "RSSI",
-    "pub_date": "2026-12-03T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Synology Secure SignIn Service pour DSM (03 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1660/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "IMPORTANT",
-    "summary": "Le service Synology Secure SignIn pour DSM souffre de plusieurs failles pouvant entraîner des dénis de service et des atteintes à l'intégrité et la confidentialité des données. La mise à jour du paquet est recommandée par l'ANSSI.",
-    "action_requise": "Mettre à jour le paquet Synology Secure SignIn Service sur les NAS et serveurs DSM.",
-    "echeance": "",
-    "cible": "RSSI",
-    "pub_date": "2026-12-03T00:00:00+00:00"
   }
 ]
