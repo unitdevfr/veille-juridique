@@ -36,7 +36,7 @@ concurrency:
 jobs:
   envoyer:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       max-parallel: 1   # une à la fois, pour que les archives s'enregistrent sans conflit

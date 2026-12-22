@@ -26,7 +26,7 @@ Variables d'environnement :
   MAIL_BCC            destinataire(s) en copie cachée (invisibles dans l'e-mail et le journal)
   GEMINI_API_KEY      clé API Gemini (facultatif mais recommandé)
 Options facultatives :
-  GEMINI_MODEL        modèle Gemini (défaut : gemini-3.5-flash, puis d'autres en secours)
+  GEMINI_MODEL        modèle Gemini (défaut : gemini-helium, puis d'autres en secours)
   HOURS_BACK          fenêtre de recherche en heures (défaut : 48, 72 le lundi, 192 en hebdo)
   SCHEDULED=1         lancement automatique : n'envoie qu'à partir de heure_envoi (heure de
                       Paris) et une seule fois par jour (voir le workflow)
@@ -485,9 +485,18 @@ GEMINI_TIMEOUT = int(os.environ.get("GEMINI_TIMEOUT", "180"))  # secondes par es
 GEMINI_ROUNDS = (0, 90, 240)  # attente avant chaque tour de tous les modèles (Gemini saturé)
 
 
+BUSY_RETRY_WAIT = 30  # secondes avant le 2e essai du modèle préféré quand il est saturé
+MODELE_UTILISE = ""   # modèle qui a rédigé l'édition (affiché en bas de l'e-mail)
+
+
+def model_note():
+    return f" Rédigé par {html.escape(MODELE_UTILISE)}." if MODELE_UTILISE else ""
+
+
 def call_gemini(prompt, api_key):
+    global MODELE_UTILISE
     models = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(),
-                          "gemini-3.5-flash", "gemini-3.1-flash-lite",
+                          "gemini-helium", "gemini-3.5-flash", "gemini-3.1-flash-lite",
                           "gemini-flash-latest"] if m]
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"temperature": 0.4}}).encode()
@@ -496,7 +505,13 @@ def call_gemini(prompt, api_key):
         if pause:
             log(f"  … Gemini indisponible, nouveau tour dans {pause} s ({n}/{len(GEMINI_ROUNDS)})")
             time.sleep(pause)
-        for model in dict.fromkeys(models):
+        order = list(dict.fromkeys(models))
+        busy = False
+        for k, model in enumerate(order[:1] + order):
+            if k == 1:  # 2e essai du modèle préféré, seulement s'il a répondu « saturé »
+                if not busy:
+                    continue
+                time.sleep(BUSY_RETRY_WAIT)
             req = urllib.request.Request(
                 f"{GEMINI_URL}/{model}:generateContent", data=body, method="POST",
                 headers={"Content-Type": "application/json", "x-goog-api-key": api_key})
@@ -508,10 +523,12 @@ def call_gemini(prompt, api_key):
                 text = re.sub(r"^\s*```(?:html)?\s*|\s*```\s*$", "", text.strip())
                 if text:
                     log(f"  rédigé par {model}")
+                    MODELE_UTILISE = model
                     return text
                 last_error = f"{model} : réponse vide"
             except urllib.error.HTTPError as exc:
                 last_error = f"{model} : HTTP {exc.code} {exc.read()[:200]!r}"
+                busy = exc.code in (429, 503)
                 if exc.code == 404:  # modèle retiré : inutile de le réessayer
                     models = [m for m in models if m != model]
             except Exception as exc:
@@ -557,7 +574,7 @@ font-family:Georgia,'Times New Roman',serif;color:#1d1d1f;line-height:1.55;font-
 <style>h2{{font-family:Arial,sans-serif;font-size:18px;border-top:1px solid #e3e3e8;padding-top:16px;margin-top:24px}} a{{color:#1a5fb4}}</style>
 {body}
 <p style="font-family:Arial,sans-serif;font-size:12px;color:#8a8a92;margin-top:32px;">
-Généré automatiquement à partir de flux RSS. Vérifiez les informations importantes à la source.{archives}</p>
+Généré automatiquement à partir de flux RSS. Vérifiez les informations importantes à la source.{model_note()}{archives}</p>
 </div></body></html>"""
 
 
@@ -640,7 +657,7 @@ def wrap_magazine(title, date_txt, body, archives_url="", subtitle="", tags=()):
 {style_magazine(body)}
 </td></tr>
 <tr><td style="padding:18px 10px;{SANS}font-size:12px;line-height:1.6;color:#6b7a8c;text-align:center;">
-Généré automatiquement à partir de flux d'actualité. Vérifiez les informations importantes à la source.{archives}
+Généré automatiquement à partir de flux d'actualité. Vérifiez les informations importantes à la source.{model_note()}{archives}
 </td></tr>
 </table></td></tr></table></body></html>"""
 
