@@ -16,6 +16,8 @@ chaque matin pour chaque thème.
    - `rubriques` : la liste des rubriques et leur consigne, dans l'ordre
    - facultatif : `consignes` (règles de rédaction), `personnalites` (déclarations suivies),
      `rubriques_week_end` (rubriques de l'édition courte)
+   - facultatif : `mise_en_page` (`mobile` = une carte par info, `magazine` = rubriques en cartes),
+     `format_item` (longueur et forme de chaque info), `objet` (`{une}` = titre de la première info)
    - `heure_envoi` (heure de Paris), `week_end` (`courte`, `normale`, `aucune`), `recap_lundi`
 3. **Remplir `sources.txt`** : une ligne `catégorie | adresse du flux RSS`.
    Toute recherche Google Actualités devient un flux :

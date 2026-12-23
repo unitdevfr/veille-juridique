@@ -76,8 +76,10 @@ DEFAULT_CONFIG = {
     "duree": "",                 # durée de lecture visée (défaut : selon la fréquence)
     "max_par_flux": 8,           # articles gardés par flux
     "max_articles": 70,          # articles transmis à Gemini au total
-    "objet": "",                 # objet de l'e-mail ({titre}, {date}, {date_courte})
-    "mise_en_page": "",          # "" (sobre) ou "magazine" (rubriques en cartes colorées)
+    "objet": "",                 # objet de l'e-mail ({titre}, {date}, {date_courte}, {une})
+    "format_item": "un titre court en gras, 2 phrases en français (traduis si besoin)",
+    "mise_en_page": "",          # "" (sobre), "magazine" (rubriques en cartes colorées)
+                                 # ou "mobile" (une carte par info, pour le téléphone)
     "pastilles": False,          # magazine : catégories affichées en pastilles sous le titre
 }
 MAX_PER_FEED = 8
@@ -376,7 +378,7 @@ Rédige la newsletter {du_quand}, en français, lisible en {duree}, avec ces rub
 
 Règles strictes :
 - Utilise UNIQUEMENT les articles fournis. N'invente aucun fait, chiffre, date ni lien.
-- Chaque item : un titre court en gras, 2 phrases en français (traduis si besoin), puis un lien
+- Chaque item : {format_item}, puis un lien
   « Lire l'article » et le nom de la source.
 - Les liens : chaque article a un identifiant court (champ "id", par exemple A7). Dans href, mets
   UNIQUEMENT cet identifiant, exactement : <a href="A7">Lire l'article</a>. Jamais d'adresse web.
@@ -420,6 +422,7 @@ def build_prompt(theme, items, date_txt, kind, recap, deja=()):
                          + " ; ".join(theme.config["personnalites"]) + ".")
     return PROMPT.format(
         consignes="".join(f"- {c}\n" for c in consignes),
+        format_item=theme.config["format_item"],
         titre=theme.config["titre"], sujet=theme.config["sujet"],
         lecteur=theme.config["lecteur"], cats=", ".join(theme.categories),
         articles=articles_for_prompt(items), recap_block=recap_block, deja_block=deja_block,
@@ -559,6 +562,8 @@ def simple_digest(theme, items):
 def wrap_html(title, date_txt, body, archives_url="", layout="", subtitle="", tags=()):
     if layout == "magazine":
         return wrap_magazine(title, date_txt, body, archives_url, subtitle, tags)
+    if layout == "mobile":
+        return wrap_mobile(title, date_txt, body, archives_url, subtitle)
     archives = (f' Toutes les éditions : <a href="{html.escape(archives_url, quote=True)}">'
                 f'{html.escape(archives_url)}</a>' if archives_url else "")
     return f"""<!DOCTYPE html>
@@ -662,6 +667,240 @@ Généré automatiquement à partir de flux d'actualité. Vérifiez les informat
 </table></td></tr></table></body></html>"""
 
 
+# ---------------------------------------------------------------- mise en page « mobile »
+# Pensée pour le téléphone : une carte par info, un titre, une phrase, un lien.
+
+INK, GREY, PAPER = "#14213d", "#5d6678", "#f1f3f7"
+MOBILE_STYLES = [  # (mots repérés dans le titre de rubrique, genre, couleur, fond clair, pictogramme)
+    (("essentiel",), "essentiel", "#ffc93c", "#22335c", ""),
+    (("ils ont dit",), "voix", "#0f766e", "#dff3ef", "💬"),
+    (("modèle", "outil"), "infos", "#1d5fd1", "#e3edfd", "🧰"),
+    (("tester",), "tester", "#14213d", "#ffd45e", "👉"),
+    (("semaine en bref",), "liste", "#14213d", "#e6e9f0", ""),
+]
+_EMOJI = re.compile(r"^\s*([\u2190-\u2bff\U0001F000-\U0001FAFF][\u2190-\u2bff\U0001F000-\U0001FAFF\ufe0f\u200d]*)\s*")
+
+
+def _plain(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment or ""))).strip()
+
+
+def _mobile_style(heading):
+    low = heading.lower().replace("’", "'")
+    for keys, genre, color, bg, picto in MOBILE_STYLES:
+        if any(k in low for k in keys):
+            return genre, color, bg, picto
+    return "infos", "#d9431f", "#fdeae4", "📰"
+
+
+def parse_item(fragment):
+    """Découpe un item de Gemini : pictogramme, titre, phrase, lien, source.
+
+    Accepte les variantes habituelles (« <strong>Titre</strong>. Texte <a>Lire</a> — Source »,
+    « (Source) », lien sans titre en gras…). Tout ce qui n'est pas reconnu reste dans le texte.
+    """
+    links = list(_A_TAG.finditer(fragment))
+    link, source, before = "", "", fragment
+    if links:
+        last = links[-1]
+        link = html.unescape(last.group(1))
+        before, source = fragment[:last.start()], _plain(fragment[last.end():])
+        source = re.sub(r"^[\s—–\-(:,.]+", "", source).strip()
+        if source.endswith(")") and source.count("(") < source.count(")"):
+            source = source[:-1]
+        source = re.sub(r"\s+[–|]\s+[^,]+", "", source).rstrip(" .")  # « Média – Rubrique » → « Média »
+    m = re.search(r"<(strong|b)\b[^>]*>(.*?)</\1>", before, re.S | re.I)
+    if m:
+        lead, title = _plain(before[:m.start()]), _plain(m.group(2))
+        text = _plain(before[m.end():])
+        if lead and not _EMOJI.fullmatch(lead):
+            text = f"{lead} {text}"
+        elif lead:
+            title = f"{lead} {title}"
+    elif links and not _plain(before):  # liste de secours : le lien est le titre
+        title, text = _plain(links[-1].group(2)), ""
+    else:
+        title, text = "", _plain(before)
+    text = re.sub(r"^[\s.:—–-]+", "", text)
+    text = re.sub(r"[\s(—–-]+$", "", text)
+    emoji = _EMOJI.match(title)
+    if emoji:
+        title = title[emoji.end():]
+    return {"picto": emoji.group(1) if emoji else "", "titre": title.strip().rstrip(":. "),
+            "texte": text, "lien": link, "source": source}
+
+
+def _items(content):
+    found = re.findall(r"<li\b[^>]*>(.*?)</li>", content, re.S | re.I)
+    if not found:
+        found = [p for p in re.findall(r"<p\b[^>]*>(.*?)</p>", content, re.S | re.I) if _plain(p)]
+    return [parse_item(f) for f in found]
+
+
+def _esc(text):
+    text = re.sub(r" ([:;?!»])", "\u00a0\\1", text).replace("« ", "«\u00a0")  # pas de « : » seul en début de ligne
+    return html.escape(text, quote=True)
+
+
+def _card(inner, bg="#ffffff", pad="16px"):
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+            f'style="margin:0 0 10px;"><tr><td bgcolor="{bg}" style="background:{bg};border-radius:14px;'
+            f'padding:{pad};">{inner}</td></tr></table>')
+
+
+def _row(left, right, gap=12):
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+            f'<td width="40" valign="top" style="width:40px;padding-right:{gap}px;">{left}</td>'
+            f'<td valign="top">{right}</td></tr></table>')
+
+
+def _badge(text, color, bg, radius, size):
+    return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+            f'<td width="40" height="40" align="center" valign="middle" bgcolor="{bg}" style="width:40px;'
+            f'height:40px;background:{bg};border-radius:{radius}px;{SANS}font-size:{size}px;font-weight:700;'
+            f'color:{color};line-height:1;">{_esc(text)}</td></tr></table>')
+
+
+def _title(it, size=17, color=INK):
+    label = f'<strong style="font-weight:700;color:{color};">{_esc(it["titre"])}</strong>'
+    if it["lien"]:
+        label = f'<a href="{_esc(it["lien"])}" style="color:{color};text-decoration:none;">{label}</a>'
+    return f'<div style="{SANS}font-size:{size}px;line-height:1.3;color:{color};">{label}</div>'
+
+
+def _text(text, color="#3a4356", size=15):
+    return (f'<div style="{SANS}font-size:{size}px;line-height:1.5;color:{color};padding-top:5px;">'
+            f'{_esc(text)}</div>' if text else "")
+
+
+def _foot(it, color):
+    if not it["lien"]:
+        return ""
+    source = f'<span style="color:{GREY};">{_esc(it["source"])} &nbsp;·&nbsp; </span>' if it["source"] else ""
+    return (f'<div style="{SANS}font-size:13px;line-height:1.4;padding-top:9px;">{source}'
+            f'<a href="{_esc(it["lien"])}" style="color:{color};font-weight:700;text-decoration:none;'
+            f'white-space:nowrap;">Lire&nbsp;→</a></div>')
+
+
+def _initials(name):
+    words = [w for w in re.split(r"[\s-]+", name) if w[:1].isalpha()]
+    return (words[0][0] + words[-1][0]).upper() if len(words) > 1 else name[:2].upper()
+
+
+def _mobile_section(heading, content):
+    genre, color, bg, picto = _mobile_style(heading)
+    items = [i for i in _items(content) if i["titre"] or i["texte"]]
+    head = (f'<h2 style="{SANS}font-size:21px;line-height:1.25;font-weight:800;color:{color};'
+            f'margin:26px 4px 12px;">{_esc(heading)}</h2>')
+    if not items:
+        rest = _plain(content)
+        return head + _card(_text(rest)) if rest else ""
+
+    if genre == "essentiel":
+        rows = "".join(
+            f'<tr><td width="26" valign="top" style="width:26px;{SANS}font-size:19px;line-height:1.4;'
+            f'font-weight:800;color:{color};padding:0 0 12px;">{n}</td><td valign="top" style="{SANS}'
+            f'font-size:17px;line-height:1.45;color:#ffffff;padding:0 0 12px;">'
+            f'{_esc(" : ".join(x for x in (i["titre"], i["texte"]) if x))}</td></tr>'
+            for n, i in enumerate(items, 1))
+        if len(items) == 1:  # paragraphe unique : pas de numéro
+            rows = (f'<tr><td style="{SANS}font-size:16px;line-height:1.5;color:#ffffff;padding:0 0 12px;">'
+                    f'{_esc(items[0]["texte"] or items[0]["titre"])}</td></tr>')
+        return _card(f'<h2 style="{SANS}font-size:15px;font-weight:700;color:{color};margin:0 0 12px;">'
+                     f'{_esc(heading)}</h2><table role="presentation" width="100%" cellpadding="0" '
+                     f'cellspacing="0" border="0">{rows}</table>', INK, "20px 18px 8px")
+
+    if genre == "tester":
+        inner = f'<h2 style="{SANS}font-size:15px;font-weight:700;color:{INK};margin:0 0 6px;">{_esc(heading)}</h2>'
+        for it in items:
+            inner += (_title(it, 20) if it["titre"] else "") + _text(it["texte"], INK, 16)
+            if it["lien"]:
+                src = (f'<div style="{SANS}font-size:13px;color:{INK};padding-top:10px;">{_esc(it["source"])}</div>'
+                       if it["source"] else "")
+                inner += (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" '
+                          f'style="margin-top:14px;"><tr><td bgcolor="{INK}" style="background:{INK};'
+                          f'border-radius:22px;"><a href="{_esc(it["lien"])}" style="display:inline-block;'
+                          f'{SANS}font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;'
+                          f'padding:12px 22px;">Voir&nbsp;comment&nbsp;→</a></td></tr></table>{src}')
+        return '<div style="height:16px;line-height:16px;">&nbsp;</div>' + _card(inner, bg, "20px 18px")
+
+    if genre == "liste" or not any(i["lien"] or i["titre"] for i in items):
+        lines = "".join(f'<div style="{SANS}font-size:15px;line-height:1.5;color:#3a4356;padding:'
+                        f'{"0" if n == 0 else "10px"} 0 0;">{_esc(" : ".join(x for x in (i["titre"], i["texte"]) if x))}'
+                        f'</div>' for n, i in enumerate(items))
+        return head + _card(lines)
+
+    if genre == "voix":
+        cells = []
+        for n, it in enumerate(items):
+            m = re.match(r"(.+?)\s*\((.+)\)$", it["titre"])
+            name, role = (m.group(1), m.group(2)) if m else (it["titre"], "")
+            who = _title({**it, "titre": name}, 16)
+            if role:
+                who += f'<div style="{SANS}font-size:13px;line-height:1.35;color:{GREY};">{_esc(role)}</div>'
+            line = "" if n == 0 else "border-top:1px solid #e6e9f0;"
+            cells.append(f'<tr><td style="{line}padding:{"0" if n == 0 else "14px"} 0 14px;">'
+                         + _row(_badge(_initials(name), color, bg, 20, 14),
+                                who + _text(it["texte"], INK, 16) + _foot(it, color)) + "</td></tr>")
+        return head + _card('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+                            f'border="0">{"".join(cells)}</table>', "#ffffff", "16px 16px 2px")
+
+    cards = []
+    for it in items:
+        body = (_title(it) if it["titre"] else "") + _text(it["texte"]) + _foot(it, color)
+        cards.append(_card(_row(_badge(it["picto"] or picto, color, bg, 11, 20), body)))
+    return head + "".join(cards)
+
+
+def _sections(body):
+    parts = re.split(r"<h2[^>]*>(.*?)</h2>", body, flags=re.S)
+    return parts[0], [(_plain(h), c) for h, c in zip(parts[1::2], parts[2::2])]
+
+
+def headline(body):
+    """Titre de la première info de l'édition (pour l'objet de l'e-mail)."""
+    for heading, content in _sections(body)[1]:
+        if _mobile_style(heading)[0] == "infos":
+            for it in _items(content):
+                if it["titre"] and it["lien"]:
+                    return it["titre"]
+    return ""
+
+
+def wrap_mobile(title, date_txt, body, archives_url="", subtitle=""):
+    intro, sections = _sections(body)
+    html_sections = (_card(_text(_plain(intro))) if _plain(intro) else "") + "\n".join(
+        _mobile_section(h, c) for h, c in sections)
+    n = sum(1 for h, c in sections if _mobile_style(h)[0] in ("infos", "voix")
+            for i in _items(c) if i["lien"])
+    minutes = max(1, round(len(_plain(re.sub(r"</?(?:li|p|h2)\b[^>]*>", " ", body)).split()) / 220))
+    facts = (f"{n} info{'s' if n > 1 else ''}, " if n else "") + f"{minutes} min de lecture"
+    # Aperçu affiché par le téléphone sous l'objet : le début de « L'essentiel »
+    first = next((c for h, c in sections if _mobile_style(h)[0] == "essentiel"), intro)
+    preview = " · ".join(" : ".join(x for x in (i["titre"], i["texte"]) if x) for i in _items(first))[:180]
+    archives = (f'<br><a href="{_esc(archives_url)}" style="color:{GREY};">Toutes les éditions</a>'
+                if archives_url else "")
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>{_esc(title)} — {_esc(date_txt)}</title></head>
+<body style="margin:0;padding:0;background:{PAPER};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{PAPER};font-size:1px;line-height:1px;">{_esc(preview)}{"&nbsp;&zwnj;" * 60}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background:{PAPER};">
+<tr><td align="center" style="padding:20px 10px 28px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;text-align:left;">
+<tr><td>
+<div style="padding:0 4px 16px;">
+<h1 style="{SANS}font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.5px;color:{INK};margin:0;">{_esc(title)}</h1>
+<div style="{SANS}font-size:14px;line-height:1.5;color:{GREY};padding-top:4px;">{_esc((subtitle or date_txt)[:1].upper() + (subtitle or date_txt)[1:])}. {facts}</div>
+</div>
+{html_sections}
+<div style="{SANS}font-size:12px;line-height:1.6;color:{GREY};text-align:center;padding:18px 10px 0;">
+Généré automatiquement à partir de flux d'actualité. Vérifiez les informations importantes à la source.{model_note()}{archives}</div>
+</td></tr></table></td></tr></table></body></html>"""
+
+
 def write_index(theme):
     """docs/<thème>/index.html : la liste de toutes les éditions."""
     files = sorted((f for f in theme.archive_dir.glob("????-??-??.html")), reverse=True)
@@ -693,7 +932,7 @@ def html_to_text(fragment):
     t = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', r"\2 (\1)", fragment, flags=re.S)
     t = re.sub(r"<h2[^>]*>(.*?)</h2>", r"\n\n== \1 ==\n", t, flags=re.S)
     t = re.sub(r"<li[^>]*>", "\n- ", t)
-    t = re.sub(r"</p>|<br\s*/?>", "\n", t)
+    t = re.sub(r"</(?:p|div|td)>|<br\s*/?>", "\n", t)
     t = html.unescape(re.sub(r"<[^>]+>", "", t))
     return re.sub(r"\n{3,}", "\n\n", t).strip()
 
@@ -851,7 +1090,8 @@ def main(argv):
     else:
         objet = theme.config.get("objet") or "{titre} — {date}"
         subject = ("[TEST] " if test else "") + objet.format(
-            titre=title, date=date_txt, date_courte=f"{today.day} {MOIS[today.month - 1]} {today.year}")
+            titre=title, date=date_txt, date_courte=f"{today.day} {MOIS[today.month - 1]} {today.year}",
+            une=headline(body) or date_txt)
         send_mail(title, subject, page, html_to_text(body))
     if test:
         log("Mode test : archives et historique non modifiés")

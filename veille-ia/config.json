@@ -2,22 +2,26 @@
   "titre": "Veille IA",
   "lecteur": "un lecteur francophone curieux de l'intelligence artificielle, qui n'est pas développeur",
   "sujet": "l'intelligence artificielle",
+  "mise_en_page": "mobile",
+  "objet": "{titre} : {une}",
+  "duree": "2 minutes, sur un téléphone",
+  "format_item": "un titre en gras de 8 mots maximum précédé d'un emoji qui illustre le sujet (l'emoji est dans le gras, différent pour chaque item ; pas d'emoji dans « Ils ont dit »), puis UNE seule phrase en français de 25 mots maximum, simple et concrète, qui ne répète pas le titre (traduis si besoin)",
   "categories": {
     "actu": "Actualités",
     "voix": "Ils ont dit",
     "outils": "Nouveaux modèles et outils"
   },
   "rubriques": [
-    "« L'essentiel » : 3 phrases maximum sur ce qui compte aujourd'hui.",
+    "« L'essentiel » : une liste <ul> de 3 puces, une par fait marquant du jour. 15 mots maximum par puce, sans gras ni lien, compréhensible sans lire la suite.",
     "« Actualités » : 3 à 5 items, sans répéter ce qui est dans « Ils ont dit ».",
-    "« Ils ont dit » : 3 à 6 items, un item par personne, uniquement parmi les personnalités suivies, et seulement si un article fourni (quelle que soit sa catégorie) rapporte ce qu'elle a elle-même dit ou écrit récemment sur l'IA. En gras : le nom, avec sa fonction ; puis l'idée en 1 à 2 phrases, attribuée à la personne (« Il estime que… », « Elle critique… »), sans rien ajouter à ce que disent le titre et le résumé de l'article. Après le nom de la source, écris « article du JJ/MM » : c'est la date de l'article, ne la présente jamais comme celle de la déclaration. Si l'article évoque une réaction collective, n'attribue à une personne que ce qui lui est nommément attribué. Varie les points de vue. N'inclus ni les articles qui parlent d'une personne sans rapporter ses propos, ni la vie privée, la fortune ou la Bourse. Ne cite pas les absents.",
+    "« Ils ont dit » : 3 à 6 items, un item par personne, uniquement parmi les personnalités suivies, et seulement si un article fourni (quelle que soit sa catégorie) rapporte ce qu'elle a elle-même dit ou écrit récemment sur l'IA. En gras : le nom, avec sa fonction ; puis l'idée en une seule phrase de 25 mots maximum, attribuée à la personne (« Il estime que… », « Elle critique… »), sans rien ajouter à ce que disent le titre et le résumé de l'article. Après le nom de la source, écris « article du JJ/MM » : c'est la date de l'article, ne la présente jamais comme celle de la déclaration. Si l'article évoque une réaction collective, n'attribue à une personne que ce qui lui est nommément attribué. Varie les points de vue. N'inclus ni les articles qui parlent d'une personne sans rapporter ses propos, ni la vie privée, la fortune ou la Bourse. Ne cite pas les absents.",
     "« Nouveaux modèles et outils » : 2 à 4 items (catégorie outils).",
-    "« À tester aujourd'hui » : une suggestion pratique et simple avec un outil d'IA."
+    "« À tester aujourd'hui » : une seule suggestion pratique et simple avec un outil d'IA, dans un <p> : un titre en gras qui commence par un verbe, puis 2 phrases courtes, puis le lien."
   ],
   "rubriques_week_end": [
-    "« L'essentiel » : 2 phrases maximum.",
+    "« L'essentiel » : une liste <ul> de 2 puces, une par fait marquant du jour. 15 mots maximum par puce, sans gras ni lien, compréhensible sans lire la suite.",
     "« À retenir ce week-end » : 3 à 4 items au total, les plus importants.",
-    "« Ils ont dit » : 2 à 3 items, un item par personne, uniquement parmi les personnalités suivies, et seulement si un article fourni (quelle que soit sa catégorie) rapporte ce qu'elle a elle-même dit ou écrit récemment sur l'IA. En gras : le nom, avec sa fonction ; puis l'idée en 1 à 2 phrases, attribuée à la personne (« Il estime que… », « Elle critique… »), sans rien ajouter à ce que disent le titre et le résumé de l'article. Après le nom de la source, écris « article du JJ/MM » : c'est la date de l'article, ne la présente jamais comme celle de la déclaration. Si l'article évoque une réaction collective, n'attribue à une personne que ce qui lui est nommément attribué. Varie les points de vue. N'inclus ni les articles qui parlent d'une personne sans rapporter ses propos, ni la vie privée, la fortune ou la Bourse. Ne cite pas les absents."
+    "« Ils ont dit » : 2 à 3 items, un item par personne, uniquement parmi les personnalités suivies, et seulement si un article fourni (quelle que soit sa catégorie) rapporte ce qu'elle a elle-même dit ou écrit récemment sur l'IA. En gras : le nom, avec sa fonction ; puis l'idée en une seule phrase de 25 mots maximum, attribuée à la personne (« Il estime que… », « Elle critique… »), sans rien ajouter à ce que disent le titre et le résumé de l'article. Après le nom de la source, écris « article du JJ/MM » : c'est la date de l'article, ne la présente jamais comme celle de la déclaration. Si l'article évoque une réaction collective, n'attribue à une personne que ce qui lui est nommément attribué. Varie les points de vue. N'inclus ni les articles qui parlent d'une personne sans rapporter ses propos, ni la vie privée, la fortune ou la Bourse. Ne cite pas les absents."
   ],
   "consignes": [
     "Uniquement de l'IA : écarte tout article dont l'intelligence artificielle n'est pas le sujet principal (cybersécurité, fuite de données, high-tech, bourse, logiciels de gestion ou RH où l'IA n'est qu'évoquée), même si une rubrique reste courte. Cette règle vaut aussi pour « La semaine en bref ».",
