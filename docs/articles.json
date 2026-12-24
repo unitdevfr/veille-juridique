@@ -1,5 +1,113 @@
 [
   {
+    "title": "CELEX:32026R2859: Règlement (UE) 2026/2859 du Parlement européen et du Conseil du 18 décembre 2026 suspendant l’application des règles relatives à la désignation d’un mandataire pour le régime de responsabilité élargie des producteurs en ce qui concerne les emballages et les déchets d’emballage au titre du règlement (UE) 2025/40 (Texte présentant de l'intérêt pour l'EEE)",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2859",
+    "source": "EUR-Lex Actualités",
+    "category": "INSTITUTIONNEL",
+    "impact": "IMPORTANT",
+    "summary": "Le règlement (UE) 2026/2859 suspend temporairement l'obligation de désigner un mandataire pour la responsabilité élargie des producteurs (REP) concernant les emballages.",
+    "action_requise": "Vérifier si cette suspension impacte les obligations déclaratives de l'entreprise en matière d'emballages.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-22T23:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans Evidian Web Access Manager (23 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1751/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Découverte de vulnérabilités critiques dans Evidian Web Access Manager, MongoDB Ops Manager et Apache Tomcat permettant un contournement de la politique de sécurité.",
+    "action_requise": "Appliquer les correctifs de sécurité fournis par les éditeurs dès leur disponibilité.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-23T00:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "ANSSI (CERT-FR)",
+        "title": "Vulnérabilité dans MongoDB Ops Manager (23 décembre 2026)",
+        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1752/"
+      },
+      {
+        "source": "ANSSI (CERT-FR)",
+        "title": "Vulnérabilité dans Apache Tomcat (24 décembre 2026)",
+        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/"
+      }
+    ]
+  },
+  {
+    "title": "Multiples vulnérabilités dans les produits Papercut (24 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Annonce anticipée d'une mise à jour de sécurité majeure pour les produits PaperCut NG et MF prévue pour le 29 décembre 2026.",
+    "action_requise": "Préparer le déploiement de la mise à jour de sécurité dès sa publication.",
+    "echeance": "29 décembre 2026",
+    "cible": "RSSI",
+    "pub_date": "2026-12-24T00:00:00+00:00"
+  },
+  {
+    "title": "CELEX:32026D2858: Décision (UE) 2026/2858 du Conseil du 15 décembre 2026 autorisant la participation aux négociations au sein des Nations unies, au nom de l’Union européenne, en vue d’un éventuel projet de protocole additionnel à la convention des Nations unies contre la cybercriminalité; renforcement de la coopération internationale pour la lutte contre certaines infractions commises au moyen de systèmes d’information et de communication et pour la communication de preuves sous forme électronique d’infractions graves",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2858",
+    "source": "EUR-Lex Actualités",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "L'UE autorise des négociations pour un protocole additionnel à la convention des Nations unies contre la cybercriminalité. L'objectif est de renforcer la coopération internationale pour la lutte contre les infractions via systèmes d'information et l'accès aux preuves électroniques.",
+    "action_requise": "Surveiller l'évolution des négociations pour anticiper les futures obligations de coopération judiciaire internationale.",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-22T23:00:00+00:00"
+  },
+  {
+    "title": "CELEX:32026R2839: Règlement d’exécution (PESC) 2026/2839 du Conseil du 18 décembre 2026 mettant en œuvre le règlement (CE) no 1183/2005 concernant des mesures restrictives en raison de la situation en République démocratique du Congo",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2839",
+    "source": "EUR-Lex Actualités",
+    "category": "ANTICOR",
+    "impact": "IMPORTANT",
+    "summary": "Mise en œuvre de mesures restrictives (sanctions) à l'encontre de personnes ou entités liées à la situation en République démocratique du Congo.",
+    "action_requise": "Vérifier que les partenaires commerciaux ou bénéficiaires ne figurent pas sur les listes de sanctions mises à jour.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-20T23:00:00+00:00"
+  },
+  {
+    "title": "Indemnités de rupture du contrat de travail et de cessation de fonctions - texte N° 289",
+    "link": "http://www.senat.fr/leg/ppl26-289.html",
+    "source": "Sénat - Textes récents",
+    "category": "INSTITUTIONNEL",
+    "impact": "INFORMATIF",
+    "summary": "Proposition de loi déposée au Sénat visant à clarifier le régime fiscal applicable aux indemnités de rupture de contrat de travail. Ce texte pourrait impacter les calculs de charges sociales et fiscales lors des départs.",
+    "action_requise": "Surveiller l'évolution législative pour anticiper d'éventuels changements dans les procédures de rupture.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-24T02:08:04+00:00"
+  },
+  {
+    "title": "N° 3693 - Proposition de loi constitutionnelle de Mme Laure Miller visant à garantir le respect de la dignité de la personne humaine dans l'environnement numérique",
+    "link": "https://www.assemblee-nationale.fr/17/propositions/pion3693.asp",
+    "source": "Assemblée Nationale",
+    "category": "CYBER",
+    "impact": "INFORMATIF",
+    "summary": "Proposition de loi constitutionnelle visant à renforcer la protection de la dignité humaine dans l'espace numérique. Le texte souligne une volonté politique de régulation accrue des contenus en ligne.",
+    "action_requise": "",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-24T00:00:00+00:00"
+  },
+  {
+    "title": "N° 3689 - Proposition de résolution de M. Matthieu Bloch invitant le Gouvernement de la République française à faire de la lutte contre l'usurpation d'identité et de la protection des victimes une priorité nationale",
+    "link": "https://www.assemblee-nationale.fr/17/propositions/pion3689.asp",
+    "source": "Assemblée Nationale",
+    "category": "CYBER",
+    "impact": "INFORMATIF",
+    "summary": "Proposition de résolution visant à faire de la lutte contre l'usurpation d'identité une priorité nationale.",
+    "action_requise": "",
+    "echeance": "",
+    "cible": "RSSI",
+    "pub_date": "2026-12-23T00:00:00+00:00"
+  },
+  {
     "title": "Multiples vulnérabilités dans les produits Apple (22 décembre 2026)",
     "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1748/",
     "source": "ANSSI (CERT-FR)",
@@ -2532,101 +2640,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-12-03T11:49:01+00:00"
-  },
-  {
-    "title": "Soupçons de prise illégale d’intérêt à l’encontre de l’ex-maire de Nice : le point sur les éléments constitutifs de l’infraction - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNSmtJcGxYeTBqb2VBRW5QT0NJcThrRUNEcGZSaXZ1dHQ0T0FpNWZIN1I0UGZiRXhzWEhQQTN5Q1FuZlRheVdITFBmMjVtNjBTbWxBelpIcGhiSFpSWEhsaDQ4U0x3MlB2eUJiZ0pFTnB1S2o3ZDJwc05kdDBaRUZHemNhY2Q2djRUU1V0dW5GLUNsMS1zWW41cGQ3bXJLZC1HbVJvRUgzN2tINlFDSURHcDFNV0JIYWVUTU9Jem5hMzdOOHlPbV9vdDlOMnY0MUphclBfVlZtbm9lZjFTSldZbVpSZFpnTUYyZEdJNjF3WkVwa2FScV9oamJMVEd2SlFh?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Soupçons de prise illégale d’intérêt à l’encontre de l’ex-maire de Nice : le point sur les éléments constitutifs de l’infraction &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T13:49:01+00:00"
-  },
-  {
-    "title": "Écrits antisémites : ouverture d’une enquête suite la plainte pour faux et usage de faux contre Mediapart par Jordan Bardella - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxORTRlTHBscF9EejBXb0JoTG9wdjhucUI3cEFmT0FxX1M3cEtQa2ZQenlnQjhWel96QW5ULXdBUGZVbm5pX1A0VzRISDBMcmoxc3BNZVVMelgwUHZBbm1qdDg5S1NicGdKUXJzUW1qelU0NF9PRXRnaDZjeHhiYVNXOThaRkk1MEhJbndlSWFCSm5iYzA4QThQNEV1U3NFT2FJZWo3RU9BRjNWRG9uam1TaVFlY3dSNFdIMEZvVjdmMDljWlR4eUlRZXNKMV9jdExGaFl4ZDZnQUlFR0JNYmFxNXROTW9jTzVjWm12alRhMjNYb0NMa0ZidzVZVGlTYlVx?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Écrits antisémites : ouverture d’une enquête suite la plainte pour faux et usage de faux contre Mediapart par Jordan Bardella &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-02T12:28:38+00:00"
-  },
-  {
-    "title": "Procès d’Émilie König, ex-djihadiste : condamnée à seize ans de réclusion criminelle - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZjNSVVZ1UVpKMmRCRmFLTXlWR2t1cTdtSm1fbFZ5XzM3QkxISDh1MnNBNE9OWG1SVHhsWU8xVHV2OTlRQkxydEZYc19RdExxTGpIdGVzSGlzRnJaY05Fank4MWY5Vko3ZXZMT2FkbmlFSzdkTnJvUEl2bC14UFNDZ3pZT2ZlTEh3Rk9HTWY3YklXS0dhSHJpWnVUYW5JckZRNUF3WVhWT3cyRkFEM1RkaURsZ1hCUHRESzhlYkRNWFRhSTFqRlBRUg?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Procès d’Émilie König, ex-djihadiste : condamnée à seize ans de réclusion criminelle &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-01T09:26:15+00:00"
-  },
-  {
-    "title": "Une semaine de jurisprudence sociale à la Cour de cassation - Open Lefebvre Dalloz",
-    "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTkUtQzVIOHM4Rko5NlRaXzRKZ3RQdHdnbGprVTB3WHNXbjkzUE4wVUkzSThObUpMZDBMRGQyOWJRSDB6YnEtQWVFcTBTcUhmYnFiQ0Z5S1NFWGdndG5fc1JxSjBDa2dxTXVscjhGcU1IYjBkclB5MWhfcjBlTEEzUUY5ZXVQSEhzYUFyV01nMG1vX0gtVERWWi03ejNqV0JkMEEzYkRhSnE5ZVE5eDByX29Sa2Q0NWJtakJFTTRkV0Y3MmRxLXRlRFJveEJoX1Rob09VSA?oc=5",
-    "source": "Lefebvre Dalloz",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Une semaine de jurisprudence sociale à la Cour de cassation &nbsp;&nbsp; Open Lefebvre Dalloz",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-05T17:42:58+00:00"
-  },
-  {
-    "title": "Budget formation : 5 astuces pour faire plus avec moins - Lefebvre Dalloz Compétences",
-    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdzVHZWxwdXhYOHk5TDkxNXdHWUsyTkl0WTNNR3hBTWxpVEZMWHhiNmJhUGNwRGFOeHZlR01mZmt3dGQ2SkZqNmxaUGV1YW1EUXh3MS1PdEJzcUpIY1ZzLTUzREpMbmhMaFhCYmE0TlVvTkJWUkduSUp5THQyWlItQ1VQaFNlZ3RJbFZlZ3BCQlFrcE83T2lMczJmR3l6QWh1eVE?oc=5",
-    "source": "Lefebvre Dalloz",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Budget formation : 5 astuces pour faire plus avec moins &nbsp;&nbsp; Lefebvre Dalloz Compétences",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-11-30T09:09:36+00:00"
-  },
-  {
-    "title": "Un dirigeant peut agir en responsabilité contre un tiers pour la perte de sa rémunération future - Open Lefebvre Dalloz",
-    "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPMEFJR2d0RDRaQTZ3RkpXRjhMVTVCY2dTN0ZNTlFzMHhaZ3h1QzNhN1hLb0FYYUs5RUZqUFh2SkZlNXFzMk1QbVEyZUhDM21yU3NQbTBEWnFYM3c3TG5qWnpmMnh2MVFaSDZDY1ltbEZ3Wm5MZU9pZnFfYXl0WkNVaTdXT2haWkxjT1U0bWpqZDJqWThZTWdqZFdESGlNVlNkSFkyYVMtT1h6Mm0wNXA4Vno4VHBIcGg5MExKajRXVXRKTnlfVkIxYlY0QWpuYjE1bldsQjNDR190SUUxaGhlVWhiYkoxQjJIVXNrbkxETHNKSE5EVVk4?oc=5",
-    "source": "Lefebvre Dalloz",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Un dirigeant peut agir en responsabilité contre un tiers pour la perte de sa rémunération future &nbsp;&nbsp; Open Lefebvre Dalloz",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-06T00:06:06+00:00"
-  },
-  {
-    "title": "Pourquoi j'ai rejoint le Cercle : Matthieu Guérineau - Cercle Montesquieu",
-    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdzdVWEhvb283U1dRem9OUnBkemZYVEZWN096eC1lZHIxeTdnZEZLVHdhcDlaclhwWXlYcC1DeDF4ak1kMVN0UUpBd3BXeHlVN3ozRFJkN0ZOei1NUjk0SGlLT2ExN2xTSzhrOVpWbnFXS1FWZ1k3WlFrSEZNRHVla1ZtbmpXcHRSZ2ZUc2NwRXQ4WXNBMHJwZmh2MWc?oc=5",
-    "source": "Cercle Montesquieu",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Pourquoi j'ai rejoint le Cercle : Matthieu Guérineau &nbsp;&nbsp; Cercle Montesquieu",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-05T23:49:49+00:00"
-  },
-  {
-    "title": "Pourquoi jai rejoint le Cercle – Claire Tordjman-Audouard - Cercle Montesquieu",
-    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMzl3cTVFYm5jVFcwRW9hZ1RiTFNUcVpiTFByVVR4MWdXbDIzelM5SXJTdEhXSjl3VE1zQ1F1QUtnNDA3a1NubUcxd2hXcVZoanlsZWRGNllfQWdrc29BS18xeXFQVXN1aG1jQ3BvNC1KWklRR0t5aFozTk4ybFMyRXY5S2ViS1BwSVNuT1RvYWVUMUdpNXpaY1BVcHV4WlR2WGZKTA?oc=5",
-    "source": "Cercle Montesquieu",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Pourquoi jai rejoint le Cercle – Claire Tordjman-Audouard &nbsp;&nbsp; Cercle Montesquieu",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-05T23:45:16+00:00"
   }
 ]
