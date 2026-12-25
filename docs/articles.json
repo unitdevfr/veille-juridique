@@ -1,5 +1,58 @@
 [
   {
+    "title": "Étendre les attributions du Parquet européen - texte N° 108",
+    "link": "http://www.senat.fr/leg/ppr26-108.html",
+    "source": "Sénat - Textes récents",
+    "category": "ANTICOR",
+    "impact": "IMPORTANT",
+    "summary": "Une proposition de résolution au Sénat vise à étendre les compétences du Parquet européen pour sanctionner les violations des mesures restrictives de l'UE. Cela renforcerait la répression pénale des contournements de sanctions internationales.",
+    "action_requise": "Surveiller l'évolution législative pour évaluer les risques de conformité pénale liés aux sanctions.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-23T02:07:39+00:00"
+  },
+  {
+    "title": "CELEX:32026D2840: Décision (PESC) 2026/2840 du Conseil du 18 décembre 2026 modifiant la décision (PESC) 2024/2643 concernant des mesures restrictives eu égard aux activités déstabilisatrices menées par la Russie",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2840",
+    "source": "EUR-Lex Actualités",
+    "category": "ANTICOR",
+    "impact": "IMPORTANT",
+    "summary": "Mise à jour des régimes de sanctions internationales (Russie, Guatemala, RDC) par le Conseil de l'UE. Ces mesures imposent des restrictions financières et commerciales strictes.",
+    "action_requise": "Mettre à jour les listes de filtrage des tiers et partenaires commerciaux.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-20T23:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026D2837: Décision (PESC) 2026/2837 du Conseil du 18 décembre 2026 modifiant la décision (PESC) 2024/254 concernant des mesures restrictives en raison de la situation au Guatemala",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2837"
+      },
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026R2836: Règlement d’exécution (UE) 2026/2836 du Conseil du 18 décembre 2026 mettant en œuvre le règlement (UE) 2024/287 concernant des mesures restrictives en raison de la situation au Guatemala",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2836"
+      },
+      {
+        "source": "EUR-Lex Actualités",
+        "title": "CELEX:32026D2838: Décision d’exécution (PESC) 2026/2838 du Conseil du 18 décembre 2026 mettant en œuvre la décision 2010/788/PESC concernant des mesures restrictives en raison de la situation en République démocratique du Congo",
+        "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2838"
+      }
+    ]
+  },
+  {
+    "title": "Convention judiciaire d'intérêt public et domaine de la cybercriminalité - texte N° 178",
+    "link": "http://www.senat.fr/leg/ppl26-178.html",
+    "source": "Sénat - Textes récents",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Proposition de loi visant à étendre le recours à la Convention Judiciaire d'Intérêt Public (CJIP) aux infractions de cybercriminalité. Cela permettrait une résolution transactionnelle des poursuites pour les entreprises.",
+    "action_requise": "Suivre l'avancement législatif pour anticiper une nouvelle stratégie de défense en cas d'incident cyber.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-23T02:07:38+00:00"
+  },
+  {
     "title": "CELEX:32026R2859: Règlement (UE) 2026/2859 du Parlement européen et du Conseil du 18 décembre 2026 suspendant l’application des règles relatives à la désignation d’un mandataire pour le régime de responsabilité élargie des producteurs en ce qui concerne les emballages et les déchets d’emballage au titre du règlement (UE) 2025/40 (Texte présentant de l'intérêt pour l'EEE)",
     "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2859",
     "source": "EUR-Lex Actualités",
@@ -2604,41 +2657,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-12-03T08:58:57+00:00"
-  },
-  {
-    "title": "Affaire libyenne : les nouvelles conséquences de la condamnation de Nicolas Sarkozy - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPNGNZR0pVZXVQdmIxUVZMRVR6QURuMlhSQi1kZWo0UW1RbjYwS25GQ0lCRWNJS2hyLThIeVlPcHVLbEJaNnFrUVB6cXdJUC0wZm1kXzBLVHFydUd3aEdkNTBldk55aU5FVXdaZ1dVdnNBSGtSbXkwaDN6T3luNm9CQU44RmhGNTNNTDlOU3EzZ09oajBDQXk2UGFpNFFRS09EWXVKZDhZTTFRM0k1dkd3ejNrdkJUTVhpbUc5RnBDMC1YcmRGZXptNzV3?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Affaire libyenne : les nouvelles conséquences de la condamnation de Nicolas Sarkozy &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T14:57:33+00:00"
-  },
-  {
-    "title": "Loi casseurs-payeurs et présomption de légitime défense : la France épinglée par le Conseil de l’Europe - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPUmJSVk5qWnJaVVFwa1pvdHl5elhJOUhnRldmNGdZcXY3eG9wZjM2QU4zWUszcHR0S3dhQnNXSU9XdmNjSDgzRjdtVVpKTWstaEVickNUUUdqWlVhZ1ExQkx0Q0tEU2xZanR6X1otVmJ5RDZSWEYxR3hCX2h5Y3FrbXBKSElaRC1PUXRkOHBMSHlYR0JnSjJjcFJFNlBPUzMzdGYtZnZvYnJaRWJKYzR0MFE4N0h3Q3lXTlV4cU1hMWVaYnc1YnBpaWxmZVhyRU5sYl9KQlViWDh2U1cwcFNvOU5uRQ?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Loi casseurs-payeurs et présomption de légitime défense : la France épinglée par le Conseil de l’Europe &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T12:19:01+00:00"
-  },
-  {
-    "title": "Lidl condamné pour concurrence déloyale et pratiques commerciales trompeuses - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxONDd5bU9BM19UakhvUGVKV2c3XzFEY0RnUFVFNkdRY1QxeGVfQURQMno1bm9HZGVQWVpua1hqWHlaMVlaZWdEOGNRVnAzSllFMWF4SHZXYjMwWllsR3R6MzlBS0xyNlExWGJkVUZwUWdHcU10VTkzc0J3U3cyaDZCMDZDYkFlTkdrVGRIV1plWWdYU1NxQ294OTVvUV9WaGJaSFJnc01QRmRlXzBsT2pDVkhORE9MRlB5THJVOENHbmtpOHc?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Lidl condamné pour concurrence déloyale et pratiques commerciales trompeuses &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T11:49:01+00:00"
   }
 ]
