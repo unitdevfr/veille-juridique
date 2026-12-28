@@ -1,5 +1,53 @@
 [
   {
+    "title": "Amende de 234 000 € prononcée à l’encontre de la société MARIONNAUD LAFAYETTE (numéro de SIRET : 34867416906651) - economie.gouv.fr",
+    "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQM0Vma0dDdUVoZmw5aTJmZlA4eEJ0VDRMR1ZFRjhzQUhOckxBUklldkxXZS03N0g3VV9BeHEzYXVyLXczZUFaWjQyY3k0bURQRnlUZ21zMG1JZHk0YjVGdWhXc0EtLXEyQ1phbHp5Vi1SWmtOd0doM0NTMEhJMm5Hd3Rfbl93VXdHUkRBcWphd29SZmxrMmRieWRkOEFxRFJETlBPQzl3TXlXRXJvN3Qwb3NZTk1TWkFGYjlBRldhemdYTExaelpLckxKSUpVak4weTFXWkZOVUNuTklMM05Wc3IycFY5SGVnVzFnUnZBSTc4eDBsZUJPRlZjbzNWYVItVTBfbQ?oc=5",
+    "source": "DGCCRF",
+    "category": "AUTRE",
+    "impact": "CRITIQUE",
+    "summary": "La DGCCRF a prononcé une amende de 234 000 € à l'encontre de la société Marionnaud Lafayette. Cette sanction souligne la sévérité des contrôles sur les pratiques commerciales et la protection des consommateurs.",
+    "action_requise": "Réviser les procédures de conformité commerciale pour éviter des risques de sanctions similaires.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-23T16:51:57+00:00"
+  },
+  {
+    "title": "40c3 - Sources and Materials",
+    "link": "https://noyb.eu/en/40c3-sources-and-materials",
+    "source": "NOYB",
+    "category": "PDP",
+    "impact": "IMPORTANT",
+    "summary": "Mise à jour par NOYB sur les éléments RGPD du 'Digital Omnibus' suite à la conférence 40c3. L'enjeu porte sur l'évolution de l'application du RGPD dans le cadre des nouvelles régulations numériques européennes.",
+    "action_requise": "Analyser le rapport Omnibus de NOYB pour identifier les risques de conformité liés aux nouvelles interprétations du RGPD.",
+    "echeance": "",
+    "cible": "DPO",
+    "pub_date": "2026-12-27T11:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans easypanel (28 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1756/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Découverte de vulnérabilités critiques (RCE) dans les solutions Forgejo, HestiaCP et easypanel. Ces failles permettent l'exécution de code arbitraire à distance sur les serveurs utilisant ces outils.",
+    "action_requise": "Vérifier l'utilisation de ces logiciels dans le SI et appliquer les correctifs de sécurité immédiatement.",
+    "echeance": "Sous 72h",
+    "cible": "RSSI",
+    "pub_date": "2026-12-28T00:00:00+00:00",
+    "related_sources": [
+      {
+        "source": "ANSSI (CERT-FR)",
+        "title": "Vulnérabilité dans HestiaCP (28 décembre 2026)",
+        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1755/"
+      },
+      {
+        "source": "ANSSI (CERT-FR)",
+        "title": "Vulnérabilité dans Forgejo (28 décembre 2026)",
+        "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/"
+      }
+    ]
+  },
+  {
     "title": "Étendre les attributions du Parquet européen - texte N° 108",
     "link": "http://www.senat.fr/leg/ppr26-108.html",
     "source": "Sénat - Textes récents",
@@ -2621,41 +2669,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-12-04T11:31:00+00:00"
-  },
-  {
-    "title": "Cosmetics Business Innovation Awards 2027",
-    "link": "https://www.cosmeticsbusiness.com/cosmetics-business-innovation-awards-2027",
-    "source": "Cosmetics Business",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "10 June 2027 | Virtual",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-04T09:52:00+00:00"
-  },
-  {
-    "title": "COSMED : une gouvernance renouvelée, un engagement renforcé à vos côtés - cosmed.fr",
-    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTjZFTzdLSDRwcFVrOVlLeWdKX3l1RS16NnQ5WDgtcTZFdGJXamhiZWJvWVlYNXFrR1lHQ01tc0pZN2lYczRhVTZJdGdyWTJWN1Z5LXpFVVVNR0hwNkZPMDlaVGJCdjlqNWcxN2NMdkNmenpLRFZiQlBkdVJYMERIRGlWYkNZR2xyeGkxZUtsdU8ydVVJdFE?oc=5",
-    "source": "COSMED",
-    "category": "COSMETIQUE",
-    "impact": "INFORMATIF",
-    "summary": "COSMED : une gouvernance renouvelée, un engagement renforcé à vos côtés &nbsp;&nbsp; cosmed.fr",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-04T13:45:03+00:00"
-  },
-  {
-    "title": "Pourquoi la Cour d’appel a-t-elle validé partiellement le renvoi de Gérard Depardieu devant une Cour criminelle pour des faits de viol - Le Club des Juristes",
-    "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPNHdZSElOS3dKaFpvNHJWQmhOakhqMUlYZzFoaDJSbG9Ld3lwa2F5TUF2SU9UcjZ2TFpyamJ4Vm5TNDA4cXpZcUptZXZ3TElpTTZieTQ5cnlOeWlIUUJMeVU5TGRXRzhObFhCNnlsNFhhVHc2eEpFWWp3R1lQRllHTHhGUHJPRDc1V2FvR3Awa0VEc1k0UkhpcE5uUUdEeldBS1pCQm5ESzNFbWRCSE1TeXdpRUJONGFlM04tbDBZemIxYXBUZTI3QjkyelUxRFlGb3hvVDRGMFJjSEp5M2hZOHJFOGp0WEFQc0JNeFdKRHI2dzNUT0hWZXRxTHpZRXBuNEJ4cmtWcGRrQW5yUEQw?oc=5",
-    "source": "Le Club des Juristes",
-    "category": "AUTRE",
-    "impact": "INFORMATIF",
-    "summary": "Pourquoi la Cour d’appel a-t-elle validé partiellement le renvoi de Gérard Depardieu devant une Cour criminelle pour des faits de viol &nbsp;&nbsp; Le Club des Juristes",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T08:58:57+00:00"
   }
 ]
