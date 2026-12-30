@@ -1,5 +1,77 @@
 [
   {
+    "title": "Multiples vulnérabilités dans les produits Systancia (30 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "L'ANSSI signale de multiples vulnérabilités dans les produits Systancia. Elles permettent à un attaquant distant d'exécuter du code arbitraire et d'élever ses privilèges sur les systèmes exposés.",
+    "action_requise": "Appliquer les patchs de sécurité éditeur sur l'ensemble des produits Systancia concernés.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-12-30T00:00:00+00:00"
+  },
+  {
+    "title": "Multiples vulnérabilités dans Meteor (30 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1758/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "L'ANSSI alerte sur des vulnérabilités au sein du framework Meteor. Leur exploitation permet l'exécution de code à distance et le contournement des politiques de sécurité.",
+    "action_requise": "Mettre à jour le framework Meteor vers la version corrigée recommandée par l'ANSSI.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-12-30T00:00:00+00:00"
+  },
+  {
+    "title": "CELEX:32026R2655: Règlement (UE) 2026/2655 du Parlement européen et du Conseil du 25 novembre 2026 modifiant les règlements (CE) n° 1272/2008, (CE) n° 1223/2009, (UE) 2019/1009 et (UE) 2024/2865 en ce qui concerne la simplification de certaines exigences et certaines procédures applicables aux produits chimiques (Texte présentant de l'intérêt pour l'EEE)",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2655",
+    "source": "EUR-Lex Actualités",
+    "category": "COSMETIQUE",
+    "impact": "IMPORTANT",
+    "summary": "Le règlement (UE) 2026/2655 simplifie diverses procédures et exigences applicables aux produits chimiques et cosmétiques, modifiant notamment le règlement (CE) n° 1223/2009. Il vise à alléger la charge administrative pour l'industrie chimique et cosmétique.",
+    "action_requise": "Évaluer l'impact des simplifications réglementaires sur les dossiers de conformité des produits.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-28T23:00:00+00:00"
+  },
+  {
+    "title": "Vulnérabilité dans Apache Perl (30 décembre 2026)",
+    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1759/",
+    "source": "ANSSI (CERT-FR)",
+    "category": "CYBER",
+    "impact": "IMPORTANT",
+    "summary": "Publication d'un avis d'information de l'ANSSI concernant une vulnérabilité dans Apache Perl. Un attaquant peut exploiter cette faille pour exécuter du code arbitraire à distance.",
+    "action_requise": "Mettre à jour le composant Apache Perl selon les correctifs disponibles.",
+    "echeance": "Dès que possible",
+    "cible": "RSSI",
+    "pub_date": "2026-12-30T00:00:00+00:00"
+  },
+  {
+    "title": "CELEX:32026R2810: Règlement (UE) 2026/2810 du Parlement européen et du Conseil du 16 décembre 2026 modifiant les règlements (UE) 2016/424, (UE) 2016/425, (UE) 2016/426, (UE) 2023/1230, (UE) 2023/1542 et (UE) 2024/1781 en ce qui concerne la numérisation et les spécifications communes (Texte présentant de l'intérêt pour l'EEE)",
+    "link": "https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026R2810",
+    "source": "EUR-Lex Actualités",
+    "category": "INSTITUTIONNEL",
+    "impact": "IMPORTANT",
+    "summary": "Ce règlement européen adapte plusieurs réglementations relatives aux produits pour promouvoir la numérisation des documentations de conformité et des spécifications communes. Il harmonise les règles relatives au format électronique des preuves de conformité.",
+    "action_requise": "Vérifier la conformité de la dématérialisation de la documentation technique et des déclarations de conformité.",
+    "echeance": "",
+    "cible": "Conformité",
+    "pub_date": "2026-12-28T23:00:00+00:00"
+  },
+  {
+    "title": "Marketing digital : répartir les responsabilités dans les contrats - Haas Avocats",
+    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONjd0aVJoWGtnZEcydUd3QjR4ZmlQZllJMERBdHVrYUVuUU1UTlRXamZBRHdvaDFlUmVBZG9QeE1QTG03OFVudHA0SDNoQ3pqd2xJMGlob2NoSnpVMW43cU1jVm5EZHdsa282WTMydFRteUxEdHdsVlhsdHRnV2J2cVZrTElGRXgyZnNXVEo2TnBLcmhpa1paaERn?oc=5",
+    "source": "HAAS Avocats",
+    "category": "PDP",
+    "impact": "INFORMATIF",
+    "summary": "Analyse juridique sur l'importance d'encadrer la répartition des responsabilités contractuelles dans les projets de marketing digital. L'article détaille les enjeux de qualification des acteurs au regard de la protection des données et de la responsabilité civile.",
+    "action_requise": "Revoir la clause de répartition des responsabilités dans les contrats avec les prestataires marketing.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-28T23:44:56+00:00"
+  },
+  {
     "title": "Amende de 50 000 € prononcée à l’encontre de la société SIEMENS ENERGY INDUSTRIAL TURBOMACHINERY LE HAVRE (numéro de SIRET : 56206026900098) - economie.gouv.fr",
     "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQSThQS05SQ21pTUJhUGhtaHNBU1dSSmkyOVExMUNJNW9NaG9vV0ZSQzdMbTJEZTJaYUZiSWZ6Ri1TazhjSVNpWC1fZVJ5dWpaRnU5TEZ5dXdIb0J4YjRNTmNhUE01TWFMOTh2cDZRNVBWYl9VV3ZuNEhJc2toMTVkX2VEdWoyR3dMV1Bfd3E5MWpsbDhzNGNNcDRRX1h2N2x4MmRjZHVLYWpSQmhOd2JWcDZISkdNRWNyYWtzRFFTaG9KLWhyUzk3SEpjRkRwVU51VFhsTzIzTHJqaXpkMlRveTRZUGU1WUtCcnBNMGxnUFdyZVdIQVU0ZHE4bXA4czJxV2NKUGgycFY?oc=5",
     "source": "DGCCRF",
@@ -2604,77 +2676,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-12-03T00:00:00+00:00"
-  },
-  {
-    "title": "Vulnérabilité dans les produits HPE Aruba Networking (03 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1666/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "INFORMATIF",
-    "summary": "Une vulnérabilité a été découverte dans les produits HPE Aruba Networking. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T00:00:00+00:00"
-  },
-  {
-    "title": "Vulnérabilité dans Splunk Observability Synthetic Monitoring (03 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1662/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "INFORMATIF",
-    "summary": "Une vulnérabilité a été découverte dans Splunk Observability Synthetic Monitoring. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T00:00:00+00:00"
-  },
-  {
-    "title": "Vulnérabilité dans Mattermost Desktop App (03 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1661/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "INFORMATIF",
-    "summary": "Une vulnérabilité a été découverte dans Mattermost Desktop App. Elle permet à un attaquant de provoquer un déni de service à distance.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans Tenable Enclave Security (03 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1663/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "INFORMATIF",
-    "summary": "De multiples vulnérabilités ont été découvertes dans Tenable Enclave Security. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans le noyau Linux de SUSE (04 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1676/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "INFORMATIF",
-    "summary": "De multiples vulnérabilités ont été découvertes dans le noyau Linux de SUSE. Certaines d'entre elles permettent à un attaquant de provoquer une élévation de privilèges, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-04T00:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans le noyau Linux de Debian LTS (04 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1679/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "INFORMATIF",
-    "summary": "De multiples vulnérabilités ont été découvertes dans le noyau Linux de Debian LTS. Certaines d'entre elles permettent à un attaquant de provoquer une élévation de privilèges, une atteinte à la confidentialité des données et un déni de service.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-04T00:00:00+00:00"
   }
 ]
