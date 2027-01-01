@@ -1,5 +1,29 @@
 [
   {
+    "title": "La société ELIOR RESTAURATION FRANCE enjointe de cesser d’induire en erreur les clients de la cantine d’un établissement scolaire - economie.gouv.fr",
+    "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQWlduSkZQZzZsc25NY2NsMlZVSXpiTzl0LXEzVWhZSV9SaU4tRnZub2dHZFpWTkNwTS10dVRvekN4NjdLQjhjVFo5NXZBc1lTLTJGQnp6cGNudUFlUTNZcUFLYm1pTWJpelZRZDJrUUJiT2pIWFo3aVUtTUdFbTdnQzA3b0R2eW9TNW5ZUlZUZVlTYk9sYnVYblkwSmRmdTBVYmJzZjBYZFJvSHRXT1ltVE82cEZ2WkZGaVVEay1SaWEtb0RjQWJFc0ZsZVk2akg4MXRBRWFyT2xKWXBPZlYzVDBBX1Jna1dOWDVRd3MxVjB3bW42bUdiTUVrc2NybXJWYWpWeg?oc=5",
+    "source": "DGCCRF",
+    "category": "AUTRE",
+    "impact": "IMPORTANT",
+    "summary": "La DGCCRF a émis une injonction administrative à l'encontre d'Elior Restauration France pour pratiques commerciales trompeuses au sein d'un établissement scolaire. Cette décision souligne l'importance de la transparence dans l'information précontractuelle et l'exécution des prestations de services.",
+    "action_requise": "Vérifier la conformité des communications commerciales et des affichages tarifaires/qualitatifs vis-à-vis des clients finaux.",
+    "echeance": "",
+    "cible": "Juriste",
+    "pub_date": "2026-12-31T11:32:32+00:00"
+  },
+  {
+    "title": "Le RGPD et la protection des mineurs - EQS Group",
+    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBjMG00eUE3NHlfa2IxQkRrbElEQWswQ0hpOHJkTERqR1RqbWM0QWxQQ28zdXRtUmtvWmNoN0lGRVBqSWpwWDlsbTVnLWFnNHh6YVBiaGlLUmJvSU1uYlppNHhXakQ1cWNLZmtIWkNBQjVncmViajM0c2dn?oc=5",
+    "source": "EQS - The Fine Print",
+    "category": "PDP",
+    "impact": "IMPORTANT",
+    "summary": "Analyse des enjeux liés au RGPD dans le cadre de la protection des données des mineurs. Le sujet souligne les exigences accrues en matière de consentement et de protection de la vie privée pour les publics vulnérables.",
+    "action_requise": "Auditer les processus de recueil de consentement si l'entreprise traite des données de mineurs.",
+    "echeance": "",
+    "cible": "DPO",
+    "pub_date": "2027-01-01T06:11:24+00:00"
+  },
+  {
     "title": "Multiples vulnérabilités dans les produits Systancia (30 décembre 2026)",
     "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/",
     "source": "ANSSI (CERT-FR)",
@@ -2652,29 +2676,5 @@
     "echeance": "",
     "cible": "",
     "pub_date": "2026-12-04T12:00:00+00:00"
-  },
-  {
-    "title": "Ordre du jour de la séance plénière du 3 décembre 2026",
-    "link": "https://www.cnil.fr/fr/ordre-du-jour-de-la-seance-pleniere-du-3-decembre-2026",
-    "source": "CNIL",
-    "category": "PDP",
-    "impact": "INFORMATIF",
-    "summary": "La Commission nationale de l'informatique et des libertés s’est réunie le jeudi 3 décembre 2026 à 9&amp;nbsp;h&amp;nbsp;30 avec l’ordre du jour suivant&amp;nbsp;:",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T12:00:00+00:00"
-  },
-  {
-    "title": "Multiples vulnérabilités dans les produits Mitel (03 décembre 2026)",
-    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1668/",
-    "source": "ANSSI (CERT-FR)",
-    "category": "CYBER",
-    "impact": "INFORMATIF",
-    "summary": "De multiples vulnérabilités ont été découvertes dans les produits Mitel. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié par l'éditeur. Mitel indique que des vulnérabilités, sans identifiants CVE, sont activement exploitées.",
-    "action_requise": "",
-    "echeance": "",
-    "cible": "",
-    "pub_date": "2026-12-03T00:00:00+00:00"
   }
 ]
